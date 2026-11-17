@@ -1,0 +1,27 @@
+pf2025 EjemploCodigoIntermedio
+decl
+/* Variables para la expresion de la rubrica */
+Ent a, b, c, resultado;
+Bool activo;
+inicio
+/* a = b * -c + b * -c */
+a := b * -c + b * -c;
+
+/* Condicional con salto y etiquetas */
+si a > b entonces
+    resultado := a - b;
+sino
+    resultado := b - a;
+finsi;
+
+/* Ciclo mientras con condicion compuesta */
+activo := verdadero;
+mientras a > 0 y activo hacer
+    a := a - 1;
+    si a == 5 entonces
+        activo := falso;
+    finsi;
+finmientras;
+
+impdig(resultado);
+fin

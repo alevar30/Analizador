@@ -1,0 +1,99 @@
+======================================================================
+     LISTA DE LEXEMAS Y TOKENS - ANALIZADOR LEXICO PF2025
+======================================================================
+
+--- TOKENS RECONOCIDOS ---
+----------------------------------------------------------------------
+Renglon: 1, Lexema: pf2025, Token: 100 PROG
+Renglon: 1, Lexema: EjemploCodigoIntermedio, Token: 600 id
+Renglon: 2, Lexema: decl, Token: 101 DECL
+Renglon: 4, Lexema: Ent, Token: 108 ENT
+Renglon: 4, Lexema: a, Token: 601 id
+Renglon: 4, Lexema: ,, Token: 501 COMA
+Renglon: 4, Lexema: b, Token: 602 id
+Renglon: 4, Lexema: ,, Token: 501 COMA
+Renglon: 4, Lexema: c, Token: 603 id
+Renglon: 4, Lexema: ,, Token: 501 COMA
+Renglon: 4, Lexema: resultado, Token: 604 id
+Renglon: 4, Lexema: ;, Token: 500 PC
+Renglon: 5, Lexema: Bool, Token: 110 BOOL
+Renglon: 5, Lexema: activo, Token: 605 id
+Renglon: 5, Lexema: ;, Token: 500 PC
+Renglon: 6, Lexema: inicio, Token: 102 INICIO
+Renglon: 8, Lexema: a, Token: 601 id
+Renglon: 8, Lexema: :=, Token: 504 ASIG
+Renglon: 8, Lexema: b, Token: 602 id
+Renglon: 8, Lexema: *, Token: 507 MUL
+Renglon: 8, Lexema: -, Token: 506 MENOS
+Renglon: 8, Lexema: c, Token: 603 id
+Renglon: 8, Lexema: +, Token: 505 MAS
+Renglon: 8, Lexema: b, Token: 602 id
+Renglon: 8, Lexema: *, Token: 507 MUL
+Renglon: 8, Lexema: -, Token: 506 MENOS
+Renglon: 8, Lexema: c, Token: 603 id
+Renglon: 8, Lexema: ;, Token: 500 PC
+Renglon: 11, Lexema: si, Token: 104 SI
+Renglon: 11, Lexema: a, Token: 601 id
+Renglon: 11, Lexema: >, Token: 509 MAYOR
+Renglon: 11, Lexema: b, Token: 602 id
+Renglon: 11, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 12, Lexema: resultado, Token: 604 id
+Renglon: 12, Lexema: :=, Token: 504 ASIG
+Renglon: 12, Lexema: a, Token: 601 id
+Renglon: 12, Lexema: -, Token: 506 MENOS
+Renglon: 12, Lexema: b, Token: 602 id
+Renglon: 12, Lexema: ;, Token: 500 PC
+Renglon: 13, Lexema: sino, Token: 106 SINO
+Renglon: 14, Lexema: resultado, Token: 604 id
+Renglon: 14, Lexema: :=, Token: 504 ASIG
+Renglon: 14, Lexema: b, Token: 602 id
+Renglon: 14, Lexema: -, Token: 506 MENOS
+Renglon: 14, Lexema: a, Token: 601 id
+Renglon: 14, Lexema: ;, Token: 500 PC
+Renglon: 15, Lexema: finsi, Token: 107 FINSI
+Renglon: 15, Lexema: ;, Token: 500 PC
+Renglon: 18, Lexema: activo, Token: 605 id
+Renglon: 18, Lexema: :=, Token: 504 ASIG
+Renglon: 18, Lexema: verdadero, Token: 116 VERDADERO
+Renglon: 18, Lexema: ;, Token: 500 PC
+Renglon: 19, Lexema: mientras, Token: 121 MIENTRAS
+Renglon: 19, Lexema: a, Token: 601 id
+Renglon: 19, Lexema: >, Token: 509 MAYOR
+Renglon: 19, Lexema: 0, Token: 700 CENT
+Renglon: 19, Lexema: y, Token: 118 Y
+Renglon: 19, Lexema: activo, Token: 605 id
+Renglon: 19, Lexema: hacer, Token: 122 HACER
+Renglon: 20, Lexema: a, Token: 601 id
+Renglon: 20, Lexema: :=, Token: 504 ASIG
+Renglon: 20, Lexema: a, Token: 601 id
+Renglon: 20, Lexema: -, Token: 506 MENOS
+Renglon: 20, Lexema: 1, Token: 701 CENT
+Renglon: 20, Lexema: ;, Token: 500 PC
+Renglon: 21, Lexema: si, Token: 104 SI
+Renglon: 21, Lexema: a, Token: 601 id
+Renglon: 21, Lexema: ==, Token: 513 EQU
+Renglon: 21, Lexema: 5, Token: 702 CENT
+Renglon: 21, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 22, Lexema: activo, Token: 605 id
+Renglon: 22, Lexema: :=, Token: 504 ASIG
+Renglon: 22, Lexema: falso, Token: 117 FALSO
+Renglon: 22, Lexema: ;, Token: 500 PC
+Renglon: 23, Lexema: finsi, Token: 107 FINSI
+Renglon: 23, Lexema: ;, Token: 500 PC
+Renglon: 24, Lexema: finmientras, Token: 123 FINMIENTRAS
+Renglon: 24, Lexema: ;, Token: 500 PC
+Renglon: 26, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 26, Lexema: (, Token: 502 PAREN
+Renglon: 26, Lexema: resultado, Token: 604 id
+Renglon: 26, Lexema: ), Token: 503 TESIS
+Renglon: 26, Lexema: ;, Token: 500 PC
+Renglon: 27, Lexema: fin, Token: 103 FIN
+
+======================================================================
+--- ERRORES ---
+----------------------------------------------------------------------
+No se encontraron errores.
+
+======================================================================
+Total de tokens: 84
+Total de errores: 0

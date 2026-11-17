@@ -1,0 +1,201 @@
+==============================================================================
+             TABLA DE CUADRUPOS - PF2025
+==============================================================================
+Formato: (op, arg1, arg2, resultado); '-' = campo no utilizado.
+Programa: EjemploCalculadora
+Total de instrucciones: 121 (97 ejecutables, 24 etiquetas)
+Temporales generados: 6
+Etiquetas generadas: 24
+
+--- TABLA DE DIRECCIONES ---
+Direccion                                Tipo     
+--------------------------------------------------
+impcad                                   nombre   
+a                                        nombre   
+leerdig                                  nombre   
+b                                        nombre   
+resultado                                nombre   
+impdig                                   nombre   
+esValido                                 nombre   
+terminado                                nombre   
+nombreUsuario                            nombre   
+leercad                                  nombre   
+"Ingrese el primer numero"               constante
+"Ingrese el segundo numero"              constante
+10                                       constante
+2                                        constante
+"El resultado de la suma es:"            constante
+"El resultado de la multiplicacion es:"  constante
+"El resultado de la resta es:"           constante
+"El resultado de la division es:"        constante
+verdadero                                constante
+falso                                    constante
+"Los numeros son iguales"                constante
+"Los numeros son diferentes"             constante
+"El primer numero es mayor"              constante
+"El segundo numero es mayor"             constante
+"El primer numero es mayor o igual"      constante
+"El segundo numero es mayor o igual"     constante
+0                                        constante
+"a es mayor y b es positivo"             constante
+"a es igual a b o b es cero"             constante
+"esValido es falso"                      constante
+"El programa continua"                   constante
+"Ingrese su nombre:"                     constante
+"Hola usuario:"                          constante
+8                                        constante
+t1                                       temporal 
+t2                                       temporal 
+t3                                       temporal 
+t4                                       temporal 
+t5                                       temporal 
+t6                                       temporal 
+L1                                       etiqueta 
+L2                                       etiqueta 
+L3                                       etiqueta 
+L4                                       etiqueta 
+L5                                       etiqueta 
+L6                                       etiqueta 
+L7                                       etiqueta 
+L8                                       etiqueta 
+L9                                       etiqueta 
+L10                                      etiqueta 
+L11                                      etiqueta 
+L12                                      etiqueta 
+L13                                      etiqueta 
+L14                                      etiqueta 
+L15                                      etiqueta 
+L16                                      etiqueta 
+L17                                      etiqueta 
+L18                                      etiqueta 
+L19                                      etiqueta 
+L20                                      etiqueta 
+L21                                      etiqueta 
+L22                                      etiqueta 
+L23                                      etiqueta 
+L24                                      etiqueta 
+
+--- TABLA DE CUADRUPOS ---
+No.  Op       Arg1                                     Arg2  Resultado  Renglon
+1    param    "Ingrese el primer numero"               -     -          10
+2    call     impcad                                   1     -          10
+3    param    a                                        -     -          11
+4    call     leerdig                                  1     -          11
+5    param    "Ingrese el segundo numero"              -     -          12
+6    call     impcad                                   1     -          12
+7    param    b                                        -     -          13
+8    call     leerdig                                  1     -          13
+9    =        10                                       -     a          15
+10   =        2                                        -     b          16
+11   +        a                                        b     t1         18
+12   =        t1                                       -     resultado  18
+13   param    "El resultado de la suma es:"            -     -          19
+14   call     impcad                                   1     -          19
+15   param    resultado                                -     -          20
+16   call     impdig                                   1     -          20
+17   *        a                                        b     t2         21
+18   =        t2                                       -     resultado  21
+19   param    "El resultado de la multiplicacion es:"  -     -          22
+20   call     impcad                                   1     -          22
+21   param    resultado                                -     -          23
+22   call     impdig                                   1     -          23
+23   -        a                                        b     t3         24
+24   =        t3                                       -     resultado  24
+25   param    "El resultado de la resta es:"           -     -          25
+26   call     impcad                                   1     -          25
+27   param    resultado                                -     -          26
+28   call     impdig                                   1     -          26
+29   /        a                                        b     t4         27
+30   =        t4                                       -     resultado  27
+31   param    "El resultado de la division es:"        -     -          28
+32   call     impcad                                   1     -          28
+33   param    resultado                                -     -          29
+34   call     impdig                                   1     -          29
+35   =        verdadero                                -     esValido   31
+36   =        falso                                    -     terminado  32
+37   if==     a                                        b     L1         34
+38   goto     -                                        -     L2         34
+39   label    -                                        -     L1         34
+40   param    "Los numeros son iguales"                -     -          35
+41   call     impcad                                   1     -          35
+42   goto     -                                        -     L3         34
+43   label    -                                        -     L2         34
+44   param    "Los numeros son diferentes"             -     -          37
+45   call     impcad                                   1     -          37
+46   label    -                                        -     L3         34
+47   if!=     a                                        b     L4         39
+48   goto     -                                        -     L5         39
+49   label    -                                        -     L4         39
+50   param    "Los numeros son diferentes"             -     -          40
+51   call     impcad                                   1     -          40
+52   label    -                                        -     L5         39
+53   if>      a                                        b     L6         42
+54   goto     -                                        -     L7         42
+55   label    -                                        -     L6         42
+56   param    "El primer numero es mayor"              -     -          43
+57   call     impcad                                   1     -          43
+58   label    -                                        -     L7         42
+59   if<      a                                        b     L8         45
+60   goto     -                                        -     L9         45
+61   label    -                                        -     L8         45
+62   param    "El segundo numero es mayor"             -     -          46
+63   call     impcad                                   1     -          46
+64   label    -                                        -     L9         45
+65   if>=     a                                        b     L10        48
+66   goto     -                                        -     L11        48
+67   label    -                                        -     L10        48
+68   param    "El primer numero es mayor o igual"      -     -          49
+69   call     impcad                                   1     -          49
+70   label    -                                        -     L11        48
+71   if<=     a                                        b     L12        51
+72   goto     -                                        -     L13        51
+73   label    -                                        -     L12        51
+74   param    "El segundo numero es mayor o igual"     -     -          52
+75   call     impcad                                   1     -          52
+76   label    -                                        -     L13        51
+77   if>      a                                        b     L14        55
+78   goto     -                                        -     L16        55
+79   label    -                                        -     L14        55
+80   if>      b                                        0     L15        55
+81   goto     -                                        -     L16        55
+82   label    -                                        -     L15        55
+83   param    "a es mayor y b es positivo"             -     -          56
+84   call     impcad                                   1     -          56
+85   label    -                                        -     L16        55
+86   if==     a                                        b     L18        58
+87   goto     -                                        -     L17        58
+88   label    -                                        -     L17        58
+89   if==     b                                        0     L18        58
+90   goto     -                                        -     L19        58
+91   label    -                                        -     L18        58
+92   param    "a es igual a b o b es cero"             -     -          59
+93   call     impcad                                   1     -          59
+94   label    -                                        -     L19        58
+95   ifFalse  esValido                                 -     L20        61
+96   goto     -                                        -     L21        61
+97   label    -                                        -     L20        61
+98   param    "esValido es falso"                      -     -          62
+99   call     impcad                                   1     -          62
+100  label    -                                        -     L21        61
+101  ifFalse  terminado                                -     L22        64
+102  goto     -                                        -     L24        64
+103  label    -                                        -     L22        64
+104  if>      a                                        0     L23        64
+105  goto     -                                        -     L24        64
+106  label    -                                        -     L23        64
+107  param    "El programa continua"                   -     -          65
+108  call     impcad                                   1     -          65
+109  label    -                                        -     L24        64
+110  param    "Ingrese su nombre:"                     -     -          68
+111  call     impcad                                   1     -          68
+112  param    nombreUsuario                            -     -          69
+113  call     leercad                                  1     -          69
+114  param    "Hola usuario:"                          -     -          70
+115  call     impcad                                   1     -          70
+116  param    nombreUsuario                            -     -          71
+117  call     impcad                                   1     -          71
+118  +        8                                        2     t5         72
+119  *        a                                        t5    t6         72
+120  =        t6                                       -     resultado  72
+121  =        resultado                                -     a          73
+==============================================================================

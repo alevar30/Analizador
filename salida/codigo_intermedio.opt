@@ -1,0 +1,70 @@
+==============================================================================
+          REPORTE DE OPTIMIZACION DE CODIGO INTERMEDIO - PF2025
+==============================================================================
+Programa : EjemploCodigoIntermedio
+Archivo  : codigo_intermedio.opt
+==============================================================================
+
+1. RESUMEN DE METRICAS (ANTES vs DESPUES)
+------------------------------------------------------------------------------
+Metrica                             Original     Optimizado   Mejora      
+------------------------------------------------------------------------------
+Instrucciones totales               35           24           -31.4%      
+Instrucciones ejecutables           26           20           -23.1%      
+Etiquetas de salto                  9            4            -55.6%      
+Temporales utilizados               8            6            2 menos     
+Bloques basicos en CFG              -            9            -           
+Total optimizaciones aplicadas      -            18           -           
+
+2. GRAFO DE FLUJO DE CONTROL (CFG) Y BLOQUES BASICOS
+------------------------------------------------------------------------------
+Bloque   Insts    Predecesores       Sucesores          Resumen               
+------------------------------------------------------------------------------
+B1       5        (inicio)           B2, B3             +, *, =               
+B2       3        B1                 B4                 goto, -, =            
+B3       3        B1                 B4                 -, label, =           
+B4       2        B2, B3             B5                 label, =              
+B5       2        B4, B7, B8         B6, B9             label, if<=           
+B6       1        B5                 B7, B9             ifFalse               
+B7       3        B6                 B5, B8             if!=, -, =            
+B8       2        B7                 B5                 goto, =               
+B9       3        B5, B6             (fin)              call, label, param    
+
+3. DETECCION DE CICLOS E INVARIANTES
+------------------------------------------------------------------------------
+   Ciclo 1: Arista de retroceso B7 -> B5 (Cabecera: B5, Cola: B7)
+            Bloques constituyentes: B5, B6, B7
+   Ciclo 2: Arista de retroceso B8 -> B5 (Cabecera: B5, Cola: B8)
+            Bloques constituyentes: B5, B6, B7, B8
+   No se detectaron expresiones invariantes candidatas a movimiento (hoisting).
+
+4. BITACORA DETALLADA DE TRANSFORMACIONES APLICADAS
+------------------------------------------------------------------------------
+  1. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if> sobre salto a if<= goto L2
+  2. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L1
+  3. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if> sobre salto a if<= goto L9
+  4. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L5
+  5. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if sobre salto a ifFalse goto L9
+  6. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L6
+  7. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if== sobre salto a if!= goto L8
+  8. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L7
+  9. [Pasada 1] Mirilla (Jump threading): Redireccion de salto L8 -> L4
+ 10. [Pasada 1] Mirilla (Etiqueta huerfana): Eliminacion de etiqueta no referenciada: L8
+ 11. [Pasada 2] Local (Eliminacion de subexpresion comun): Reutilizado t1 para uminus c None en t3
+ 12. [Pasada 2] Local (Propagacion de copia): Reemplazo t3 por t1 en *
+ 13. [Pasada 2] Local (Eliminacion de subexpresion comun): Reutilizado t2 para * b t1 en t4
+ 14. [Pasada 2] Local (Propagacion de copia): Reemplazo t4 por t2 en +
+ 15. [Pasada 2] Local (Propagacion de copia): Reemplazo a por t5 en if<=
+ 16. [Pasada 2] Local (Propagacion de copia): Reemplazo a por t8 en if!=
+ 17. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t3 = = t1
+ 18. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t4 = = t2
+
+5. EVALUACION DE COSTOS DE EJECUCION
+------------------------------------------------------------------------------
+   - Memoria (.text): Se redujo el total de instrucciones en un 31.4%,
+     disminuyendo la huella estatica y mejorando la tasa de aciertos en I-Cache.
+   - Registros: Al reducir temporales intermedios y simplificar bifurcaciones,
+     se disminuye la presion de registros y se previene el derrame (spilling) a pila.
+   - Bifurcaciones: Se eliminaron 5 etiquetas/saltos superfluos,
+     reduciendo penalizaciones por prediccion de saltos (branch misprediction).
+==============================================================================

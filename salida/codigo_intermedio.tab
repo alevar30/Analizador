@@ -1,0 +1,43 @@
+============================================================
+        TABLA DE SIMBOLOS - ANALIZADOR LEXICO PF2025
+============================================================
+No     LEXEMA                    TOKEN           REF   
+------------------------------------------------------------
+1      pf2025                    PROG            100   
+2      EjemploCodigoIntermedio   id              600   
+3      decl                      DECL            101   
+4      Ent                       ENT             108   
+5      a                         id              601   
+6      ,                         COMA            501   
+7      b                         id              602   
+8      c                         id              603   
+9      resultado                 id              604   
+10     ;                         PC              500   
+11     Bool                      BOOL            110   
+12     activo                    id              605   
+13     inicio                    INICIO          102   
+14     :=                        ASIG            504   
+15     *                         MUL             507   
+16     -                         MENOS           506   
+17     +                         MAS             505   
+18     si                        SI              104   
+19     >                         MAYOR           509   
+20     entonces                  ENTONCES        105   
+21     sino                      SINO            106   
+22     finsi                     FINSI           107   
+23     verdadero                 VERDADERO       116   
+24     mientras                  MIENTRAS        121   
+25     0                         CENT            700   
+26     y                         Y               118   
+27     hacer                     HACER           122   
+28     1                         CENT            701   
+29     ==                        EQU             513   
+30     5                         CENT            702   
+31     falso                     FALSO           117   
+32     finmientras               FINMIENTRAS     123   
+33     impdig                    IMPDIG          113   
+34     (                         PAREN           502   
+35     )                         TESIS           503   
+36     fin                       FIN             103   
+============================================================
+Total de simbolos: 36

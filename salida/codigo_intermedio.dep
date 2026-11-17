@@ -1,0 +1,20 @@
+pf2025 EjemploCodigoIntermedio
+decl
+Ent a, b, c, resultado;
+Bool activo;
+inicio
+a := b * -c + b * -c;
+si a > b entonces
+resultado := a - b;
+sino
+resultado := b - a;
+finsi;
+activo := verdadero;
+mientras a > 0 y activo hacer
+a := a - 1;
+si a == 5 entonces
+activo := falso;
+finsi;
+finmientras;
+impdig(resultado);
+fin

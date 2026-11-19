@@ -14,68 +14,76 @@ Renglon: 4, Lexema: b, Token: 602 id
 Renglon: 4, Lexema: ,, Token: 501 COMA
 Renglon: 4, Lexema: resultado, Token: 603 id
 Renglon: 4, Lexema: ;, Token: 500 PC
-Renglon: 6, Lexema: cad, Token: 109 CAD
-Renglon: 6, Lexema: nombreUsuario, Token: 604 id
-Renglon: 6, Lexema: ;, Token: 500 PC
-Renglon: 7, Lexema: Bool, Token: 110 BOOL
-Renglon: 7, Lexema: esValido, Token: 605 id
-Renglon: 7, Lexema: ,, Token: 501 COMA
-Renglon: 7, Lexema: terminado, Token: 606 id
+Renglon: 7, Lexema: cad, Token: 109 CAD
+Renglon: 7, Lexema: nombreUsuario, Token: 604 id
 Renglon: 7, Lexema: ;, Token: 500 PC
-Renglon: 8, Lexema: inicio, Token: 102 INICIO
-Renglon: 10, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 10, Lexema: (, Token: 502 PAREN
-Renglon: 10, Lexema: "Ingrese el primer numero", Token: 800 CAD_LIT
-Renglon: 10, Lexema: ), Token: 503 TESIS
-Renglon: 10, Lexema: ;, Token: 500 PC
-Renglon: 11, Lexema: leerdig, Token: 111 LEERDIG
+Renglon: 8, Lexema: Bool, Token: 110 BOOL
+Renglon: 8, Lexema: esValido, Token: 605 id
+Renglon: 8, Lexema: ,, Token: 501 COMA
+Renglon: 8, Lexema: terminado, Token: 606 id
+Renglon: 8, Lexema: ;, Token: 500 PC
+Renglon: 9, Lexema: inicio, Token: 102 INICIO
+Renglon: 11, Lexema: impcad, Token: 114 IMPCAD
 Renglon: 11, Lexema: (, Token: 502 PAREN
-Renglon: 11, Lexema: a, Token: 601 id
+Renglon: 11, Lexema: "Ingrese el primer numero", Token: 800 CAD_LIT
 Renglon: 11, Lexema: ), Token: 503 TESIS
 Renglon: 11, Lexema: ;, Token: 500 PC
-Renglon: 12, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 12, Lexema: leerdig, Token: 111 LEERDIG
 Renglon: 12, Lexema: (, Token: 502 PAREN
-Renglon: 12, Lexema: "Ingrese el segundo numero", Token: 801 CAD_LIT
+Renglon: 12, Lexema: a, Token: 601 id
 Renglon: 12, Lexema: ), Token: 503 TESIS
 Renglon: 12, Lexema: ;, Token: 500 PC
-Renglon: 13, Lexema: leerdig, Token: 111 LEERDIG
+Renglon: 13, Lexema: impcad, Token: 114 IMPCAD
 Renglon: 13, Lexema: (, Token: 502 PAREN
-Renglon: 13, Lexema: nombreUsuario, Token: 604 id
+Renglon: 13, Lexema: "Ingrese el segundo numero", Token: 801 CAD_LIT
 Renglon: 13, Lexema: ), Token: 503 TESIS
 Renglon: 13, Lexema: ;, Token: 500 PC
-Renglon: 15, Lexema: a, Token: 601 id
-Renglon: 15, Lexema: :=, Token: 504 ASIG
-Renglon: 15, Lexema: 10, Token: 700 CENT
-Renglon: 15, Lexema: ;, Token: 500 PC
-Renglon: 16, Lexema: b, Token: 602 id
+Renglon: 14, Lexema: leerdig, Token: 111 LEERDIG
+Renglon: 14, Lexema: (, Token: 502 PAREN
+Renglon: 14, Lexema: nombreUsuario, Token: 604 id
+Renglon: 14, Lexema: ), Token: 503 TESIS
+Renglon: 14, Lexema: ;, Token: 500 PC
+Renglon: 16, Lexema: a, Token: 601 id
 Renglon: 16, Lexema: :=, Token: 504 ASIG
-Renglon: 16, Lexema: 2, Token: 701 CENT
+Renglon: 16, Lexema: 10, Token: 700 CENT
 Renglon: 16, Lexema: ;, Token: 500 PC
-Renglon: 18, Lexema: resultado, Token: 603 id
-Renglon: 18, Lexema: :=, Token: 504 ASIG
-Renglon: 18, Lexema: a, Token: 601 id
-Renglon: 18, Lexema: +, Token: 505 MAS
-Renglon: 18, Lexema: b, Token: 602 id
-Renglon: 18, Lexema: ;, Token: 500 PC
-Renglon: 19, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 17, Lexema: b, Token: 602 id
+Renglon: 17, Lexema: :=, Token: 504 ASIG
+Renglon: 17, Lexema: 2, Token: 701 CENT
+Renglon: 17, Lexema: ;, Token: 500 PC
+Renglon: 19, Lexema: resultado, Token: 603 id
+Renglon: 19, Lexema: :=, Token: 504 ASIG
+Renglon: 19, Lexema: 4, Token: 702 CENT
+Renglon: 19, Lexema: *, Token: 507 MUL
 Renglon: 19, Lexema: (, Token: 502 PAREN
-Renglon: 19, Lexema: "El resultado de la suma es:", Token: 802 CAD_LIT
+Renglon: 19, Lexema: a, Token: 601 id
+Renglon: 19, Lexema: +, Token: 505 MAS
+Renglon: 19, Lexema: b, Token: 602 id
+Renglon: 19, Lexema: ), Token: 503 TESIS
+Renglon: 19, Lexema: -, Token: 506 MENOS
+Renglon: 19, Lexema: 5, Token: 703 CENT
+Renglon: 19, Lexema: /, Token: 508 DIV
+Renglon: 19, Lexema: (, Token: 502 PAREN
+Renglon: 19, Lexema: a, Token: 601 id
+Renglon: 19, Lexema: +, Token: 505 MAS
+Renglon: 19, Lexema: b, Token: 602 id
+Renglon: 19, Lexema: ), Token: 503 TESIS
+Renglon: 19, Lexema: +, Token: 505 MAS
+Renglon: 19, Lexema: (, Token: 502 PAREN
+Renglon: 19, Lexema: b, Token: 602 id
+Renglon: 19, Lexema: +, Token: 505 MAS
+Renglon: 19, Lexema: a, Token: 601 id
 Renglon: 19, Lexema: ), Token: 503 TESIS
 Renglon: 19, Lexema: ;, Token: 500 PC
-Renglon: 20, Lexema: impdig, Token: 113 IMPDIG
-Renglon: 20, Lexema: (, Token: 502 PAREN
-Renglon: 20, Lexema: resultado, Token: 603 id
-Renglon: 20, Lexema: ), Token: 503 TESIS
-Renglon: 20, Lexema: ;, Token: 500 PC
 Renglon: 21, Lexema: resultado, Token: 603 id
 Renglon: 21, Lexema: :=, Token: 504 ASIG
 Renglon: 21, Lexema: a, Token: 601 id
-Renglon: 21, Lexema: *, Token: 507 MUL
+Renglon: 21, Lexema: +, Token: 505 MAS
 Renglon: 21, Lexema: b, Token: 602 id
 Renglon: 21, Lexema: ;, Token: 500 PC
 Renglon: 22, Lexema: impcad, Token: 114 IMPCAD
 Renglon: 22, Lexema: (, Token: 502 PAREN
-Renglon: 22, Lexema: "El resultado de la multiplicacion es:", Token: 803 CAD_LIT
+Renglon: 22, Lexema: "El resultado de la suma es:", Token: 802 CAD_LIT
 Renglon: 22, Lexema: ), Token: 503 TESIS
 Renglon: 22, Lexema: ;, Token: 500 PC
 Renglon: 23, Lexema: impdig, Token: 113 IMPDIG
@@ -86,12 +94,12 @@ Renglon: 23, Lexema: ;, Token: 500 PC
 Renglon: 24, Lexema: resultado, Token: 603 id
 Renglon: 24, Lexema: :=, Token: 504 ASIG
 Renglon: 24, Lexema: a, Token: 601 id
-Renglon: 24, Lexema: -, Token: 506 MENOS
+Renglon: 24, Lexema: *, Token: 507 MUL
 Renglon: 24, Lexema: b, Token: 602 id
 Renglon: 24, Lexema: ;, Token: 500 PC
 Renglon: 25, Lexema: impcad, Token: 114 IMPCAD
 Renglon: 25, Lexema: (, Token: 502 PAREN
-Renglon: 25, Lexema: "El resultado de la resta es:", Token: 804 CAD_LIT
+Renglon: 25, Lexema: "El resultado de la multiplicacion es:", Token: 803 CAD_LIT
 Renglon: 25, Lexema: ), Token: 503 TESIS
 Renglon: 25, Lexema: ;, Token: 500 PC
 Renglon: 26, Lexema: impdig, Token: 113 IMPDIG
@@ -102,207 +110,212 @@ Renglon: 26, Lexema: ;, Token: 500 PC
 Renglon: 27, Lexema: resultado, Token: 603 id
 Renglon: 27, Lexema: :=, Token: 504 ASIG
 Renglon: 27, Lexema: a, Token: 601 id
-Renglon: 27, Lexema: /, Token: 508 DIV
+Renglon: 27, Lexema: -, Token: 506 MENOS
 Renglon: 27, Lexema: b, Token: 602 id
 Renglon: 27, Lexema: ;, Token: 500 PC
-Renglon: 29, Lexema: resultado, Token: 603 id
-Renglon: 29, Lexema: :=, Token: 504 ASIG
-Renglon: 29, Lexema: a, Token: 601 id
-Renglon: 29, Lexema: /, Token: 508 DIV
+Renglon: 28, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 28, Lexema: (, Token: 502 PAREN
+Renglon: 28, Lexema: "El resultado de la resta es:", Token: 804 CAD_LIT
+Renglon: 28, Lexema: ), Token: 503 TESIS
+Renglon: 28, Lexema: ;, Token: 500 PC
+Renglon: 29, Lexema: impdig, Token: 113 IMPDIG
 Renglon: 29, Lexema: (, Token: 502 PAREN
-Renglon: 29, Lexema: b, Token: 602 id
-Renglon: 29, Lexema: -, Token: 506 MENOS
-Renglon: 29, Lexema: 2, Token: 701 CENT
+Renglon: 29, Lexema: resultado, Token: 603 id
 Renglon: 29, Lexema: ), Token: 503 TESIS
 Renglon: 29, Lexema: ;, Token: 500 PC
-Renglon: 31, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 31, Lexema: (, Token: 502 PAREN
-Renglon: 31, Lexema: "El resultado de la division es:", Token: 805 CAD_LIT
-Renglon: 31, Lexema: ), Token: 503 TESIS
-Renglon: 31, Lexema: ;, Token: 500 PC
-Renglon: 32, Lexema: impdig, Token: 113 IMPDIG
-Renglon: 32, Lexema: (, Token: 502 PAREN
-Renglon: 32, Lexema: resultado, Token: 603 id
-Renglon: 32, Lexema: ), Token: 503 TESIS
-Renglon: 32, Lexema: ;, Token: 500 PC
-Renglon: 34, Lexema: esValido, Token: 605 id
-Renglon: 34, Lexema: :=, Token: 504 ASIG
-Renglon: 34, Lexema: verdadero, Token: 116 VERDADERO
+Renglon: 30, Lexema: resultado, Token: 603 id
+Renglon: 30, Lexema: :=, Token: 504 ASIG
+Renglon: 30, Lexema: a, Token: 601 id
+Renglon: 30, Lexema: /, Token: 508 DIV
+Renglon: 30, Lexema: b, Token: 602 id
+Renglon: 30, Lexema: ;, Token: 500 PC
+Renglon: 33, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 33, Lexema: (, Token: 502 PAREN
+Renglon: 33, Lexema: "El resultado de la division es:", Token: 805 CAD_LIT
+Renglon: 33, Lexema: ), Token: 503 TESIS
+Renglon: 33, Lexema: ;, Token: 500 PC
+Renglon: 34, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 34, Lexema: (, Token: 502 PAREN
+Renglon: 34, Lexema: resultado, Token: 603 id
+Renglon: 34, Lexema: ), Token: 503 TESIS
 Renglon: 34, Lexema: ;, Token: 500 PC
-Renglon: 35, Lexema: terminado, Token: 606 id
-Renglon: 35, Lexema: :=, Token: 504 ASIG
-Renglon: 35, Lexema: falso, Token: 117 FALSO
-Renglon: 35, Lexema: ;, Token: 500 PC
-Renglon: 37, Lexema: si, Token: 104 SI
-Renglon: 37, Lexema: a, Token: 601 id
-Renglon: 37, Lexema: ==, Token: 513 EQU
-Renglon: 37, Lexema: b, Token: 602 id
-Renglon: 37, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 38, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 38, Lexema: (, Token: 502 PAREN
-Renglon: 38, Lexema: "Los numeros son iguales", Token: 806 CAD_LIT
-Renglon: 38, Lexema: ), Token: 503 TESIS
-Renglon: 38, Lexema: ;, Token: 500 PC
-Renglon: 39, Lexema: sino, Token: 106 SINO
+Renglon: 36, Lexema: esValido, Token: 605 id
+Renglon: 36, Lexema: :=, Token: 504 ASIG
+Renglon: 36, Lexema: verdadero, Token: 116 VERDADERO
+Renglon: 36, Lexema: ;, Token: 500 PC
+Renglon: 37, Lexema: terminado, Token: 606 id
+Renglon: 37, Lexema: :=, Token: 504 ASIG
+Renglon: 37, Lexema: falso, Token: 117 FALSO
+Renglon: 37, Lexema: ;, Token: 500 PC
+Renglon: 39, Lexema: si, Token: 104 SI
+Renglon: 39, Lexema: a, Token: 601 id
+Renglon: 39, Lexema: ==, Token: 513 EQU
+Renglon: 39, Lexema: b, Token: 602 id
+Renglon: 39, Lexema: entonces, Token: 105 ENTONCES
 Renglon: 40, Lexema: impcad, Token: 114 IMPCAD
 Renglon: 40, Lexema: (, Token: 502 PAREN
-Renglon: 40, Lexema: "Los numeros son diferentes", Token: 807 CAD_LIT
+Renglon: 40, Lexema: "Los numeros son iguales", Token: 806 CAD_LIT
 Renglon: 40, Lexema: ), Token: 503 TESIS
 Renglon: 40, Lexema: ;, Token: 500 PC
-Renglon: 41, Lexema: finsi, Token: 107 FINSI
-Renglon: 41, Lexema: ;, Token: 500 PC
-Renglon: 42, Lexema: si, Token: 104 SI
-Renglon: 42, Lexema: a, Token: 601 id
-Renglon: 42, Lexema: !=, Token: 514 DIF
-Renglon: 42, Lexema: b, Token: 602 id
-Renglon: 42, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 43, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 43, Lexema: (, Token: 502 PAREN
-Renglon: 43, Lexema: "Los numeros son diferentes", Token: 807 CAD_LIT
-Renglon: 43, Lexema: ), Token: 503 TESIS
+Renglon: 41, Lexema: sino, Token: 106 SINO
+Renglon: 42, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 42, Lexema: (, Token: 502 PAREN
+Renglon: 42, Lexema: "Los numeros son diferentes", Token: 807 CAD_LIT
+Renglon: 42, Lexema: ), Token: 503 TESIS
+Renglon: 42, Lexema: ;, Token: 500 PC
+Renglon: 43, Lexema: finsi, Token: 107 FINSI
 Renglon: 43, Lexema: ;, Token: 500 PC
-Renglon: 44, Lexema: finsi, Token: 107 FINSI
-Renglon: 44, Lexema: ;, Token: 500 PC
-Renglon: 45, Lexema: si, Token: 104 SI
-Renglon: 45, Lexema: a, Token: 601 id
-Renglon: 45, Lexema: >, Token: 509 MAYOR
-Renglon: 45, Lexema: b, Token: 602 id
-Renglon: 45, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 46, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 46, Lexema: (, Token: 502 PAREN
-Renglon: 46, Lexema: "El primer numero es mayor", Token: 808 CAD_LIT
-Renglon: 46, Lexema: ), Token: 503 TESIS
+Renglon: 44, Lexema: si, Token: 104 SI
+Renglon: 44, Lexema: a, Token: 601 id
+Renglon: 44, Lexema: !=, Token: 514 DIF
+Renglon: 44, Lexema: b, Token: 602 id
+Renglon: 44, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 45, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 45, Lexema: (, Token: 502 PAREN
+Renglon: 45, Lexema: "Los numeros son diferentes", Token: 807 CAD_LIT
+Renglon: 45, Lexema: ), Token: 503 TESIS
+Renglon: 45, Lexema: ;, Token: 500 PC
+Renglon: 46, Lexema: finsi, Token: 107 FINSI
 Renglon: 46, Lexema: ;, Token: 500 PC
-Renglon: 47, Lexema: finsi, Token: 107 FINSI
-Renglon: 47, Lexema: ;, Token: 500 PC
-Renglon: 48, Lexema: si, Token: 104 SI
-Renglon: 48, Lexema: a, Token: 601 id
-Renglon: 48, Lexema: <, Token: 510 MENOR
-Renglon: 48, Lexema: b, Token: 602 id
-Renglon: 48, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 49, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 49, Lexema: (, Token: 502 PAREN
-Renglon: 49, Lexema: "El segundo numero es mayor", Token: 809 CAD_LIT
-Renglon: 49, Lexema: ), Token: 503 TESIS
+Renglon: 47, Lexema: si, Token: 104 SI
+Renglon: 47, Lexema: a, Token: 601 id
+Renglon: 47, Lexema: >, Token: 509 MAYOR
+Renglon: 47, Lexema: b, Token: 602 id
+Renglon: 47, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 48, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 48, Lexema: (, Token: 502 PAREN
+Renglon: 48, Lexema: "El primer numero es mayor", Token: 808 CAD_LIT
+Renglon: 48, Lexema: ), Token: 503 TESIS
+Renglon: 48, Lexema: ;, Token: 500 PC
+Renglon: 49, Lexema: finsi, Token: 107 FINSI
 Renglon: 49, Lexema: ;, Token: 500 PC
-Renglon: 50, Lexema: finsi, Token: 107 FINSI
-Renglon: 50, Lexema: ;, Token: 500 PC
-Renglon: 51, Lexema: si, Token: 104 SI
-Renglon: 51, Lexema: a, Token: 601 id
-Renglon: 51, Lexema: >=, Token: 511 MAYIG
-Renglon: 51, Lexema: b, Token: 602 id
-Renglon: 51, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 52, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 52, Lexema: (, Token: 502 PAREN
-Renglon: 52, Lexema: "El primer numero es mayor o igual", Token: 810 CAD_LIT
-Renglon: 52, Lexema: ), Token: 503 TESIS
+Renglon: 50, Lexema: si, Token: 104 SI
+Renglon: 50, Lexema: a, Token: 601 id
+Renglon: 50, Lexema: <, Token: 510 MENOR
+Renglon: 50, Lexema: b, Token: 602 id
+Renglon: 50, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 51, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 51, Lexema: (, Token: 502 PAREN
+Renglon: 51, Lexema: "El segundo numero es mayor", Token: 809 CAD_LIT
+Renglon: 51, Lexema: ), Token: 503 TESIS
+Renglon: 51, Lexema: ;, Token: 500 PC
+Renglon: 52, Lexema: finsi, Token: 107 FINSI
 Renglon: 52, Lexema: ;, Token: 500 PC
-Renglon: 53, Lexema: finsi, Token: 107 FINSI
-Renglon: 53, Lexema: ;, Token: 500 PC
-Renglon: 54, Lexema: si, Token: 104 SI
-Renglon: 54, Lexema: a, Token: 601 id
-Renglon: 54, Lexema: <=, Token: 512 MENIG
-Renglon: 54, Lexema: b, Token: 602 id
-Renglon: 54, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 55, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 55, Lexema: (, Token: 502 PAREN
-Renglon: 55, Lexema: "El segundo numero es mayor o igual", Token: 811 CAD_LIT
-Renglon: 55, Lexema: ), Token: 503 TESIS
+Renglon: 53, Lexema: si, Token: 104 SI
+Renglon: 53, Lexema: a, Token: 601 id
+Renglon: 53, Lexema: >=, Token: 511 MAYIG
+Renglon: 53, Lexema: b, Token: 602 id
+Renglon: 53, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 54, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 54, Lexema: (, Token: 502 PAREN
+Renglon: 54, Lexema: "El primer numero es mayor o igual", Token: 810 CAD_LIT
+Renglon: 54, Lexema: ), Token: 503 TESIS
+Renglon: 54, Lexema: ;, Token: 500 PC
+Renglon: 55, Lexema: finsi, Token: 107 FINSI
 Renglon: 55, Lexema: ;, Token: 500 PC
-Renglon: 56, Lexema: finsi, Token: 107 FINSI
-Renglon: 56, Lexema: ;, Token: 500 PC
-Renglon: 58, Lexema: si, Token: 104 SI
-Renglon: 58, Lexema: a, Token: 601 id
-Renglon: 58, Lexema: >, Token: 509 MAYOR
-Renglon: 58, Lexema: b, Token: 602 id
-Renglon: 58, Lexema: y, Token: 118 Y
-Renglon: 58, Lexema: b, Token: 602 id
-Renglon: 58, Lexema: >, Token: 509 MAYOR
-Renglon: 58, Lexema: 0, Token: 702 CENT
-Renglon: 58, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 59, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 59, Lexema: (, Token: 502 PAREN
-Renglon: 59, Lexema: "a es mayor y b es positivo", Token: 812 CAD_LIT
-Renglon: 59, Lexema: ), Token: 503 TESIS
-Renglon: 59, Lexema: ;, Token: 500 PC
-Renglon: 60, Lexema: finsi, Token: 107 FINSI
-Renglon: 60, Lexema: ;, Token: 500 PC
-Renglon: 61, Lexema: si, Token: 104 SI
-Renglon: 61, Lexema: a, Token: 601 id
-Renglon: 61, Lexema: ==, Token: 513 EQU
-Renglon: 61, Lexema: b, Token: 602 id
-Renglon: 61, Lexema: o, Token: 119 O
-Renglon: 61, Lexema: b, Token: 602 id
-Renglon: 61, Lexema: ==, Token: 513 EQU
-Renglon: 61, Lexema: 0, Token: 702 CENT
-Renglon: 61, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 62, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 62, Lexema: (, Token: 502 PAREN
-Renglon: 62, Lexema: "a es igual a b o b es cero", Token: 813 CAD_LIT
-Renglon: 62, Lexema: ), Token: 503 TESIS
+Renglon: 56, Lexema: si, Token: 104 SI
+Renglon: 56, Lexema: a, Token: 601 id
+Renglon: 56, Lexema: <=, Token: 512 MENIG
+Renglon: 56, Lexema: b, Token: 602 id
+Renglon: 56, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 57, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 57, Lexema: (, Token: 502 PAREN
+Renglon: 57, Lexema: "El segundo numero es mayor o igual", Token: 811 CAD_LIT
+Renglon: 57, Lexema: ), Token: 503 TESIS
+Renglon: 57, Lexema: ;, Token: 500 PC
+Renglon: 58, Lexema: finsi, Token: 107 FINSI
+Renglon: 58, Lexema: ;, Token: 500 PC
+Renglon: 60, Lexema: si, Token: 104 SI
+Renglon: 60, Lexema: a, Token: 601 id
+Renglon: 60, Lexema: >, Token: 509 MAYOR
+Renglon: 60, Lexema: b, Token: 602 id
+Renglon: 60, Lexema: y, Token: 118 Y
+Renglon: 60, Lexema: b, Token: 602 id
+Renglon: 60, Lexema: >, Token: 509 MAYOR
+Renglon: 60, Lexema: 0, Token: 704 CENT
+Renglon: 60, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 61, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 61, Lexema: (, Token: 502 PAREN
+Renglon: 61, Lexema: "a es mayor y b es positivo", Token: 812 CAD_LIT
+Renglon: 61, Lexema: ), Token: 503 TESIS
+Renglon: 61, Lexema: ;, Token: 500 PC
+Renglon: 62, Lexema: finsi, Token: 107 FINSI
 Renglon: 62, Lexema: ;, Token: 500 PC
-Renglon: 63, Lexema: finsi, Token: 107 FINSI
-Renglon: 63, Lexema: ;, Token: 500 PC
-Renglon: 64, Lexema: si, Token: 104 SI
-Renglon: 64, Lexema: no, Token: 120 NO
-Renglon: 64, Lexema: esValido, Token: 605 id
-Renglon: 64, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 65, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 65, Lexema: (, Token: 502 PAREN
-Renglon: 65, Lexema: "esValido es falso", Token: 814 CAD_LIT
-Renglon: 65, Lexema: ), Token: 503 TESIS
+Renglon: 63, Lexema: si, Token: 104 SI
+Renglon: 63, Lexema: a, Token: 601 id
+Renglon: 63, Lexema: ==, Token: 513 EQU
+Renglon: 63, Lexema: b, Token: 602 id
+Renglon: 63, Lexema: o, Token: 119 O
+Renglon: 63, Lexema: b, Token: 602 id
+Renglon: 63, Lexema: ==, Token: 513 EQU
+Renglon: 63, Lexema: 0, Token: 704 CENT
+Renglon: 63, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 64, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 64, Lexema: (, Token: 502 PAREN
+Renglon: 64, Lexema: "a es igual a b o b es cero", Token: 813 CAD_LIT
+Renglon: 64, Lexema: ), Token: 503 TESIS
+Renglon: 64, Lexema: ;, Token: 500 PC
+Renglon: 65, Lexema: finsi, Token: 107 FINSI
 Renglon: 65, Lexema: ;, Token: 500 PC
-Renglon: 66, Lexema: finsi, Token: 107 FINSI
-Renglon: 66, Lexema: ;, Token: 500 PC
-Renglon: 67, Lexema: si, Token: 104 SI
-Renglon: 67, Lexema: no, Token: 120 NO
-Renglon: 67, Lexema: terminado, Token: 606 id
-Renglon: 67, Lexema: y, Token: 118 Y
-Renglon: 67, Lexema: a, Token: 601 id
-Renglon: 67, Lexema: >, Token: 509 MAYOR
-Renglon: 67, Lexema: 0, Token: 702 CENT
-Renglon: 67, Lexema: entonces, Token: 105 ENTONCES
-Renglon: 68, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 68, Lexema: (, Token: 502 PAREN
-Renglon: 68, Lexema: "El programa continua", Token: 815 CAD_LIT
-Renglon: 68, Lexema: ), Token: 503 TESIS
+Renglon: 66, Lexema: si, Token: 104 SI
+Renglon: 66, Lexema: no, Token: 120 NO
+Renglon: 66, Lexema: esValido, Token: 605 id
+Renglon: 66, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 67, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 67, Lexema: (, Token: 502 PAREN
+Renglon: 67, Lexema: "esValido es falso", Token: 814 CAD_LIT
+Renglon: 67, Lexema: ), Token: 503 TESIS
+Renglon: 67, Lexema: ;, Token: 500 PC
+Renglon: 68, Lexema: finsi, Token: 107 FINSI
 Renglon: 68, Lexema: ;, Token: 500 PC
-Renglon: 69, Lexema: finsi, Token: 107 FINSI
-Renglon: 69, Lexema: ;, Token: 500 PC
-Renglon: 71, Lexema: impcad, Token: 114 IMPCAD
-Renglon: 71, Lexema: (, Token: 502 PAREN
-Renglon: 71, Lexema: "Ingrese su nombre:", Token: 816 CAD_LIT
-Renglon: 71, Lexema: ), Token: 503 TESIS
+Renglon: 69, Lexema: si, Token: 104 SI
+Renglon: 69, Lexema: no, Token: 120 NO
+Renglon: 69, Lexema: terminado, Token: 606 id
+Renglon: 69, Lexema: y, Token: 118 Y
+Renglon: 69, Lexema: a, Token: 601 id
+Renglon: 69, Lexema: >, Token: 509 MAYOR
+Renglon: 69, Lexema: 0, Token: 704 CENT
+Renglon: 69, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 70, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 70, Lexema: (, Token: 502 PAREN
+Renglon: 70, Lexema: "El programa continua", Token: 815 CAD_LIT
+Renglon: 70, Lexema: ), Token: 503 TESIS
+Renglon: 70, Lexema: ;, Token: 500 PC
+Renglon: 71, Lexema: finsi, Token: 107 FINSI
 Renglon: 71, Lexema: ;, Token: 500 PC
-Renglon: 72, Lexema: leercad, Token: 112 LEERCAD
-Renglon: 72, Lexema: (, Token: 502 PAREN
-Renglon: 72, Lexema: nombreUsuario, Token: 604 id
-Renglon: 72, Lexema: ), Token: 503 TESIS
-Renglon: 72, Lexema: ;, Token: 500 PC
 Renglon: 73, Lexema: impcad, Token: 114 IMPCAD
 Renglon: 73, Lexema: (, Token: 502 PAREN
-Renglon: 73, Lexema: "Hola usuario:", Token: 817 CAD_LIT
+Renglon: 73, Lexema: "Ingrese su nombre:", Token: 816 CAD_LIT
 Renglon: 73, Lexema: ), Token: 503 TESIS
 Renglon: 73, Lexema: ;, Token: 500 PC
-Renglon: 74, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 74, Lexema: leercad, Token: 112 LEERCAD
 Renglon: 74, Lexema: (, Token: 502 PAREN
 Renglon: 74, Lexema: nombreUsuario, Token: 604 id
 Renglon: 74, Lexema: ), Token: 503 TESIS
 Renglon: 74, Lexema: ;, Token: 500 PC
-Renglon: 75, Lexema: resultado, Token: 603 id
-Renglon: 75, Lexema: :=, Token: 504 ASIG
-Renglon: 75, Lexema: a, Token: 601 id
-Renglon: 75, Lexema: +, Token: 505 MAS
-Renglon: 75, Lexema: b, Token: 602 id
+Renglon: 75, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 75, Lexema: (, Token: 502 PAREN
+Renglon: 75, Lexema: "Hola usuario:", Token: 817 CAD_LIT
+Renglon: 75, Lexema: ), Token: 503 TESIS
 Renglon: 75, Lexema: ;, Token: 500 PC
-Renglon: 76, Lexema: fin, Token: 103 FIN
+Renglon: 76, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 76, Lexema: (, Token: 502 PAREN
+Renglon: 76, Lexema: nombreUsuario, Token: 604 id
+Renglon: 76, Lexema: ), Token: 503 TESIS
+Renglon: 76, Lexema: ;, Token: 500 PC
+Renglon: 77, Lexema: resultado, Token: 603 id
+Renglon: 77, Lexema: :=, Token: 504 ASIG
+Renglon: 77, Lexema: a, Token: 601 id
+Renglon: 77, Lexema: +, Token: 505 MAS
+Renglon: 77, Lexema: b, Token: 602 id
+Renglon: 77, Lexema: ;, Token: 500 PC
+Renglon: 78, Lexema: fin, Token: 103 FIN
 
 ======================================================================
 --- ERRORES ---
 ----------------------------------------------------------------------
-Renglon: 13, Columna: 9, Tipo de error: Tipo incompatible en lectura, Tipo de dato: esperado: ent; obtenido: cad, Se esperaba ent, se obtuvo cad
-Renglon: 29, Columna: 16, Tipo de error: Division por cero, Tipo de dato: esperado: divisor distinto de cero; obtenido: 0, Division por cero: no se puede dividir entre cero
+Renglon: 14, Columna: 9, Tipo de error: Tipo incompatible en lectura, Tipo de dato: esperado: ent; obtenido: cad, Se esperaba ent, se obtuvo cad
 
 ======================================================================
-Total de tokens: 292
-Total de errores: 2
+Total de tokens: 306
+Total de errores: 1

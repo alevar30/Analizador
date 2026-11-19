@@ -1,0 +1,37 @@
+==============================================================================
+                  TABLA DE TRIPLOS - PF2025
+==============================================================================
+Formato: (indice)  op  arg1  arg2
+Los temporales se referencian por el indice del triplo que los produce.
+Programa: EjemploCodigoIntermedio
+Total de triplos: 26
+
+No.  instruccion  op      arg1       arg2
+------------------------------------------------------------------------------
+0    (0)          uminus  c          -
+1    (1)          *       b          (0)
+2    (2)          uminus  c          -
+3    (3)          *       b          (2)
+4    (4)          +       (1)        (3)
+5    (5)          =       (4)        -
+6    (6)          if>     a          b goto (8)
+7    (7)          goto    -          (11)
+8    (8)          -       a          b
+9    (9)          =       (8)        -
+10   (10)         goto    -          (13)
+11   (11)         -       b          a
+12   (12)         =       (11)       -
+13   (13)         =       verdadero  -
+14   (14)         if>     a          0 goto (16)
+15   (15)         goto    -          (24)
+16   (16)         if      activo     (18)
+17   (17)         goto    -          (24)
+18   (18)         -       a          1
+19   (19)         =       (18)       -
+20   (20)         if==    a          5 goto (22)
+21   (21)         goto    -          (23)
+22   (22)         =       falso      -
+23   (23)         goto    -          (14)
+24   (24)         param   resultado  -
+25   (25)         call    impdig     1
+==============================================================================

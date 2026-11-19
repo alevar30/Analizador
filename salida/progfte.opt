@@ -9,48 +9,13 @@ Archivo  : progfte.opt
 ------------------------------------------------------------------------------
 Metrica                             Original     Optimizado   Mejora      
 ------------------------------------------------------------------------------
-Instrucciones totales               121          91           -24.8%      
-Instrucciones ejecutables           97           79           -18.6%      
+Instrucciones totales               127          91           -28.3%      
+Instrucciones ejecutables           103          79           -23.3%      
 Etiquetas de salto                  24           12           -50.0%      
-Temporales utilizados               6            1            5 menos     
-Bloques basicos en CFG              -            25           -           
-Total optimizaciones aplicadas      -            55           -           
+Temporales utilizados               12           1            11 menos    
+Total optimizaciones aplicadas      -            78           -           
 
-2. GRAFO DE FLUJO DE CONTROL (CFG) Y BLOQUES BASICOS
-------------------------------------------------------------------------------
-Bloque   Insts    Predecesores       Sucesores          Resumen               
-------------------------------------------------------------------------------
-B1       33       (inicio)           B2, B3             =, if!=, param        
-B2       3        B1                 B4                 goto, param, call     
-B3       3        B1                 B4                 label, param, call    
-B4       2        B2, B3             B5, B6             label, if==           
-B5       2        B4                 B6                 param, call           
-B6       2        B4, B5             B7, B8             if<=, label           
-B7       2        B6                 B8                 param, call           
-B8       2        B6, B7             B10, B9            label, if>=           
-B9       2        B8                 B10                param, call           
-B10      2        B8, B9             B11, B12           label, if<            
-B11      2        B10                B12                param, call           
-B12      2        B10, B11           B13, B14           label, if>            
-B13      2        B12                B14                param, call           
-B14      2        B12, B13           B15, B17           if<=, label           
-B15      1        B14                B16, B17           if<=                  
-B16      2        B15                B17                param, call           
-B17      2        B14, B15, B16      B18, B19           label, if==           
-B18      1        B17                B19, B20           if!=                  
-B19      3        B17, B18           B20                label, param, call    
-B20      2        B18, B19           B21, B22           label, if             
-B21      2        B20                B22                param, call           
-B22      2        B20, B21           B23, B25           label, if             
-B23      1        B22                B24, B25           if<=                  
-B24      2        B23                B25                param, call           
-B25      12       B22, B23, B24      (fin)              label, param, call    
-
-3. DETECCION DE CICLOS E INVARIANTES
-------------------------------------------------------------------------------
-   No se detectaron ciclos en la estructura del programa.
-
-4. BITACORA DETALLADA DE TRANSFORMACIONES APLICADAS
+2. BITACORA DETALLADA DE TRANSFORMACIONES APLICADAS
 ------------------------------------------------------------------------------
   1. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if== sobre salto a if!= goto L2
   2. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L1
@@ -80,40 +45,55 @@ B25      12       B22, B23, B24      (fin)              label, param, call
  26. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en +
  27. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en +
  28. [Pasada 2] Local (Plegado de constantes): 10 + 2 -> 12 en t1
- 29. [Pasada 2] Local (Propagacion de constante): Reemplazo t1 por constante 12 en =
- 30. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 12 en param
- 31. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en *
- 32. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en *
- 33. [Pasada 2] Local (Plegado de constantes): 10 * 2 -> 20 en t2
- 34. [Pasada 2] Local (Propagacion de constante): Reemplazo t2 por constante 20 en =
- 35. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 20 en param
- 36. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en -
- 37. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en -
- 38. [Pasada 2] Local (Plegado de constantes): 10 - 2 -> 8 en t3
- 39. [Pasada 2] Local (Propagacion de constante): Reemplazo t3 por constante 8 en =
- 40. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 8 en param
- 41. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en /
- 42. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en /
- 43. [Pasada 2] Local (Plegado de constantes): 10 / 2 -> 5 en t4
- 44. [Pasada 2] Local (Propagacion de constante): Reemplazo t4 por constante 5 en =
- 45. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 5 en param
- 46. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en if!=
- 47. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en if!=
- 48. [Pasada 2] Local (Plegado de constantes): 8 + 2 -> 10 en t5
- 49. [Pasada 2] Local (Propagacion de constante): Reemplazo t5 por constante 10 en *
- 50. [Pasada 2] Local (Propagacion de copia): Reemplazo resultado por t6 en =
- 51. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t1 = = 12
- 52. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t2 = = 20
- 53. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t3 = = 8
- 54. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t4 = = 5
- 55. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t5 = = 10
+ 29. [Pasada 2] Local (Propagacion de constante): Reemplazo t1 por constante 12 en *
+ 30. [Pasada 2] Local (Plegado de constantes): 4 * 12 -> 48 en t2
+ 31. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en +
+ 32. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en +
+ 33. [Pasada 2] Local (Plegado de constantes): 10 + 2 -> 12 en t3
+ 34. [Pasada 2] Local (Propagacion de constante): Reemplazo t3 por constante 12 en /
+ 35. [Pasada 2] Local (Plegado de constantes): 5 / 12 -> 0 en t4
+ 36. [Pasada 2] Local (Propagacion de constante): Reemplazo t2 por constante 48 en -
+ 37. [Pasada 2] Local (Propagacion de constante): Reemplazo t4 por constante 0 en -
+ 38. [Pasada 2] Local (Plegado de constantes): 48 - 0 -> 48 en t5
+ 39. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en +
+ 40. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en +
+ 41. [Pasada 2] Local (Plegado de constantes): 2 + 10 -> 12 en t6
+ 42. [Pasada 2] Local (Propagacion de constante): Reemplazo t5 por constante 48 en +
+ 43. [Pasada 2] Local (Propagacion de constante): Reemplazo t6 por constante 12 en +
+ 44. [Pasada 2] Local (Plegado de constantes): 48 + 12 -> 60 en t7
+ 45. [Pasada 2] Local (Propagacion de constante): Reemplazo t7 por constante 60 en =
+ 46. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en +
+ 47. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en +
+ 48. [Pasada 2] Local (Plegado de constantes): 10 + 2 -> 12 en t8
+ 49. [Pasada 2] Local (Propagacion de constante): Reemplazo t8 por constante 12 en =
+ 50. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 12 en param
+ 51. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en *
+ 52. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en *
+ 53. [Pasada 2] Local (Plegado de constantes): 10 * 2 -> 20 en t9
+ 54. [Pasada 2] Local (Propagacion de constante): Reemplazo t9 por constante 20 en =
+ 55. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 20 en param
+ 56. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en -
+ 57. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en -
+ 58. [Pasada 2] Local (Plegado de constantes): 10 - 2 -> 8 en t10
+ 59. [Pasada 2] Local (Propagacion de constante): Reemplazo t10 por constante 8 en =
+ 60. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 8 en param
+ 61. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en /
+ 62. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en /
+ 63. [Pasada 2] Local (Plegado de constantes): 10 / 2 -> 5 en t11
+ 64. [Pasada 2] Local (Propagacion de constante): Reemplazo t11 por constante 5 en =
+ 65. [Pasada 2] Local (Propagacion de constante): Reemplazo resultado por constante 5 en param
+ 66. [Pasada 2] Local (Propagacion de constante): Reemplazo a por constante 10 en if!=
+ 67. [Pasada 2] Local (Propagacion de constante): Reemplazo b por constante 2 en if!=
+ 68. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t1 = = 12
+ 69. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t2 = = 48
+ 70. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t3 = = 12
+ 71. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t4 = = 0
+ 72. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t5 = = 48
+ 73. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t6 = = 12
+ 74. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t7 = = 60
+ 75. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t8 = = 12
+ 76. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t9 = = 20
+ 77. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t10 = = 8
+ 78. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t11 = = 5
 
-5. EVALUACION DE COSTOS DE EJECUCION
-------------------------------------------------------------------------------
-   - Memoria (.text): Se redujo el total de instrucciones en un 24.8%,
-     disminuyendo la huella estatica y mejorando la tasa de aciertos en I-Cache.
-   - Registros: Al reducir temporales intermedios y simplificar bifurcaciones,
-     se disminuye la presion de registros y se previene el derrame (spilling) a pila.
-   - Bifurcaciones: Se eliminaron 12 etiquetas/saltos superfluos,
-     reduciendo penalizaciones por prediccion de saltos (branch misprediction).
 ==============================================================================

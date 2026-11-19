@@ -20,15 +20,15 @@ Total optimizaciones aplicadas      -            18           -
 ------------------------------------------------------------------------------
 Bloque   Insts    Predecesores       Sucesores          Resumen               
 ------------------------------------------------------------------------------
-B1       5        (inicio)           B2, B3             +, *, =               
-B2       3        B1                 B4                 goto, -, =            
-B3       3        B1                 B4                 -, label, =           
-B4       2        B2, B3             B5                 label, =              
-B5       2        B4, B7, B8         B6, B9             label, if<=           
+B1       5        (inicio)           B2, B3             if<=, *, +            
+B2       3        B1                 B4                 -, =, goto            
+B3       3        B1                 B4                 -, =, label           
+B4       2        B2, B3             B5                 =, label              
+B5       2        B4, B7, B8         B6, B9             if<=, label           
 B6       1        B5                 B7, B9             ifFalse               
 B7       3        B6                 B5, B8             if!=, -, =            
-B8       2        B7                 B5                 goto, =               
-B9       3        B5, B6             (fin)              call, label, param    
+B8       2        B7                 B5                 =, goto               
+B9       3        B5, B6             (fin)              param, call, label    
 
 3. DETECCION DE CICLOS E INVARIANTES
 ------------------------------------------------------------------------------

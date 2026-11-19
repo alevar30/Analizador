@@ -4,7 +4,7 @@
 Formato: (indice)  op  arg1  arg2
 Los temporales se referencian por el indice del triplo que los produce.
 Programa: EjemploCalculadora
-Total de triplos: 98
+Total de triplos: 103
 
 No.  instruccion  op       arg1                                     arg2
 ------------------------------------------------------------------------------
@@ -14,96 +14,101 @@ No.  instruccion  op       arg1                                     arg2
 3    (3)          call     leerdig                                  1
 4    (4)          param    "Ingrese el segundo numero"              -
 5    (5)          call     impcad                                   1
-6    (6)          param    b                                        -
+6    (6)          param    nombreUsuario                            -
 7    (7)          call     leerdig                                  1
 8    (8)          =        10                                       -
 9    (9)          =        2                                        -
 10   (10)         +        a                                        b
-11   (11)         =        (10)                                     -
-12   (12)         param    "El resultado de la suma es:"            -
-13   (13)         call     impcad                                   1
-14   (14)         param    resultado                                -
-15   (15)         call     impdig                                   1
-16   (16)         *        a                                        b
+11   (11)         *        4                                        (10)
+12   (12)         +        a                                        b
+13   (13)         /        5                                        (12)
+14   (14)         -        (11)                                     (13)
+15   (15)         +        b                                        a
+16   (16)         +        (14)                                     (15)
 17   (17)         =        (16)                                     -
-18   (18)         param    "El resultado de la multiplicacion es:"  -
-19   (19)         call     impcad                                   1
-20   (20)         param    resultado                                -
-21   (21)         call     impdig                                   1
-22   (22)         -        a                                        b
-23   (23)         =        (22)                                     -
-24   (24)         param    "El resultado de la resta es:"           -
-25   (25)         call     impcad                                   1
-26   (26)         param    resultado                                -
-27   (27)         call     impdig                                   1
-28   (28)         /        a                                        b
-29   (29)         =        (28)                                     -
-30   (30)         param    "El resultado de la division es:"        -
-31   (31)         call     impcad                                   1
-32   (32)         param    resultado                                -
-33   (33)         call     impdig                                   1
-34   (34)         =        verdadero                                -
-35   (35)         =        falso                                    -
-36   (36)         if==     a                                        b goto (38)
-37   (37)         goto     -                                        (41)
-38   (38)         param    "Los numeros son iguales"                -
+18   (18)         +        a                                        b
+19   (19)         =        (18)                                     -
+20   (20)         param    "El resultado de la suma es:"            -
+21   (21)         call     impcad                                   1
+22   (22)         param    resultado                                -
+23   (23)         call     impdig                                   1
+24   (24)         *        a                                        b
+25   (25)         =        (24)                                     -
+26   (26)         param    "El resultado de la multiplicacion es:"  -
+27   (27)         call     impcad                                   1
+28   (28)         param    resultado                                -
+29   (29)         call     impdig                                   1
+30   (30)         -        a                                        b
+31   (31)         =        (30)                                     -
+32   (32)         param    "El resultado de la resta es:"           -
+33   (33)         call     impcad                                   1
+34   (34)         param    resultado                                -
+35   (35)         call     impdig                                   1
+36   (36)         /        a                                        b
+37   (37)         =        (36)                                     -
+38   (38)         param    "El resultado de la division es:"        -
 39   (39)         call     impcad                                   1
-40   (40)         goto     -                                        (43)
-41   (41)         param    "Los numeros son diferentes"             -
-42   (42)         call     impcad                                   1
-43   (43)         if!=     a                                        b goto (45)
-44   (44)         goto     -                                        (47)
-45   (45)         param    "Los numeros son diferentes"             -
-46   (46)         call     impcad                                   1
-47   (47)         if>      a                                        b goto (49)
+40   (40)         param    resultado                                -
+41   (41)         call     impdig                                   1
+42   (42)         =        verdadero                                -
+43   (43)         =        falso                                    -
+44   (44)         if==     a                                        b goto (46)
+45   (45)         goto     -                                        (49)
+46   (46)         param    "Los numeros son iguales"                -
+47   (47)         call     impcad                                   1
 48   (48)         goto     -                                        (51)
-49   (49)         param    "El primer numero es mayor"              -
+49   (49)         param    "Los numeros son diferentes"             -
 50   (50)         call     impcad                                   1
-51   (51)         if<      a                                        b goto (53)
+51   (51)         if!=     a                                        b goto (53)
 52   (52)         goto     -                                        (55)
-53   (53)         param    "El segundo numero es mayor"             -
+53   (53)         param    "Los numeros son diferentes"             -
 54   (54)         call     impcad                                   1
-55   (55)         if>=     a                                        b goto (57)
+55   (55)         if>      a                                        b goto (57)
 56   (56)         goto     -                                        (59)
-57   (57)         param    "El primer numero es mayor o igual"      -
+57   (57)         param    "El primer numero es mayor"              -
 58   (58)         call     impcad                                   1
-59   (59)         if<=     a                                        b goto (61)
+59   (59)         if<      a                                        b goto (61)
 60   (60)         goto     -                                        (63)
-61   (61)         param    "El segundo numero es mayor o igual"     -
+61   (61)         param    "El segundo numero es mayor"             -
 62   (62)         call     impcad                                   1
-63   (63)         if>      a                                        b goto (65)
-64   (64)         goto     -                                        (69)
-65   (65)         if>      b                                        0 goto (67)
-66   (66)         goto     -                                        (69)
-67   (67)         param    "a es mayor y b es positivo"             -
-68   (68)         call     impcad                                   1
-69   (69)         if==     a                                        b goto (73)
-70   (70)         goto     -                                        (71)
-71   (71)         if==     b                                        0 goto (73)
-72   (72)         goto     -                                        (75)
-73   (73)         param    "a es igual a b o b es cero"             -
-74   (74)         call     impcad                                   1
-75   (75)         ifFalse  esValido                                 (77)
-76   (76)         goto     -                                        (79)
-77   (77)         param    "esValido es falso"                      -
-78   (78)         call     impcad                                   1
-79   (79)         ifFalse  terminado                                (81)
-80   (80)         goto     -                                        (85)
-81   (81)         if>      a                                        0 goto (83)
-82   (82)         goto     -                                        (85)
-83   (83)         param    "El programa continua"                   -
-84   (84)         call     impcad                                   1
-85   (85)         param    "Ingrese su nombre:"                     -
+63   (63)         if>=     a                                        b goto (65)
+64   (64)         goto     -                                        (67)
+65   (65)         param    "El primer numero es mayor o igual"      -
+66   (66)         call     impcad                                   1
+67   (67)         if<=     a                                        b goto (69)
+68   (68)         goto     -                                        (71)
+69   (69)         param    "El segundo numero es mayor o igual"     -
+70   (70)         call     impcad                                   1
+71   (71)         if>      a                                        b goto (73)
+72   (72)         goto     -                                        (77)
+73   (73)         if>      b                                        0 goto (75)
+74   (74)         goto     -                                        (77)
+75   (75)         param    "a es mayor y b es positivo"             -
+76   (76)         call     impcad                                   1
+77   (77)         if==     a                                        b goto (81)
+78   (78)         goto     -                                        (79)
+79   (79)         if==     b                                        0 goto (81)
+80   (80)         goto     -                                        (83)
+81   (81)         param    "a es igual a b o b es cero"             -
+82   (82)         call     impcad                                   1
+83   (83)         ifFalse  esValido                                 (85)
+84   (84)         goto     -                                        (87)
+85   (85)         param    "esValido es falso"                      -
 86   (86)         call     impcad                                   1
-87   (87)         param    nombreUsuario                            -
-88   (88)         call     leercad                                  1
-89   (89)         param    "Hola usuario:"                          -
-90   (90)         call     impcad                                   1
-91   (91)         param    nombreUsuario                            -
+87   (87)         ifFalse  terminado                                (89)
+88   (88)         goto     -                                        (93)
+89   (89)         if>      a                                        0 goto (91)
+90   (90)         goto     -                                        (93)
+91   (91)         param    "El programa continua"                   -
 92   (92)         call     impcad                                   1
-93   (93)         +        a                                        b
-94   (94)         *        (93)                                     2
-95   (95)         -        (94)                                     4
-96   (96)         =        (95)                                     -
-97   (97)         =        resultado                                -
+93   (93)         param    "Ingrese su nombre:"                     -
+94   (94)         call     impcad                                   1
+95   (95)         param    nombreUsuario                            -
+96   (96)         call     leercad                                  1
+97   (97)         param    "Hola usuario:"                          -
+98   (98)         call     impcad                                   1
+99   (99)         param    nombreUsuario                            -
+100  (100)        call     impcad                                   1
+101  (101)        +        a                                        b
+102  (102)        =        (101)                                    -
 ==============================================================================

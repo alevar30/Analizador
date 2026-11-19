@@ -3,6 +3,7 @@ decl
 /* Comentario: Declaracion de variables enteras */
 Ent a, b, resultado;
 
+
 cad nombreUsuario;
 Bool esValido, terminado;
 inicio
@@ -15,6 +16,8 @@ leerdig(nombreUsuario);
 a := 10;
 b := 2;
 /* ---- Seccion 2: Operaciones aritmeticas ---- */
+resultado := 4 * (a + b) - 5/ (a + b) + (b + a);
+
 resultado := a + b;
 impcad("El resultado de la suma es:");
 impdig(resultado);
@@ -26,7 +29,6 @@ impcad("El resultado de la resta es:");
 impdig(resultado);
 resultado := a / b;
 
-resultado := a / (b - 2);
 
 impcad("El resultado de la division es:");
 impdig(resultado);

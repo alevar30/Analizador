@@ -27,44 +27,46 @@ No     LEXEMA                    TOKEN           REF
 22     :=                        ASIG            504   
 23     10                        CENT            700   
 24     2                         CENT            701   
-25     +                         MAS             505   
-26     "El resultado de la suma es:" CAD_LIT         802   
-27     impdig                    IMPDIG          113   
-28     *                         MUL             507   
-29     "El resultado de la multiplicacion es:" CAD_LIT         803   
-30     -                         MENOS           506   
-31     "El resultado de la resta es:" CAD_LIT         804   
-32     /                         DIV             508   
-33     "El resultado de la division es:" CAD_LIT         805   
-34     verdadero                 VERDADERO       116   
-35     falso                     FALSO           117   
-36     si                        SI              104   
-37     ==                        EQU             513   
-38     entonces                  ENTONCES        105   
-39     "Los numeros son iguales" CAD_LIT         806   
-40     sino                      SINO            106   
-41     "Los numeros son diferentes" CAD_LIT         807   
-42     finsi                     FINSI           107   
-43     !=                        DIF             514   
-44     >                         MAYOR           509   
-45     "El primer numero es mayor" CAD_LIT         808   
-46     <                         MENOR           510   
-47     "El segundo numero es mayor" CAD_LIT         809   
-48     >=                        MAYIG           511   
-49     "El primer numero es mayor o igual" CAD_LIT         810   
-50     <=                        MENIG           512   
-51     "El segundo numero es mayor o igual" CAD_LIT         811   
-52     y                         Y               118   
-53     0                         CENT            702   
-54     "a es mayor y b es positivo" CAD_LIT         812   
-55     o                         O               119   
-56     "a es igual a b o b es cero" CAD_LIT         813   
-57     no                        NO              120   
-58     "esValido es falso"       CAD_LIT         814   
-59     "El programa continua"    CAD_LIT         815   
-60     "Ingrese su nombre:"      CAD_LIT         816   
-61     leercad                   LEERCAD         112   
-62     "Hola usuario:"           CAD_LIT         817   
-63     fin                       FIN             103   
+25     4                         CENT            702   
+26     *                         MUL             507   
+27     +                         MAS             505   
+28     -                         MENOS           506   
+29     5                         CENT            703   
+30     /                         DIV             508   
+31     "El resultado de la suma es:" CAD_LIT         802   
+32     impdig                    IMPDIG          113   
+33     "El resultado de la multiplicacion es:" CAD_LIT         803   
+34     "El resultado de la resta es:" CAD_LIT         804   
+35     "El resultado de la division es:" CAD_LIT         805   
+36     verdadero                 VERDADERO       116   
+37     falso                     FALSO           117   
+38     si                        SI              104   
+39     ==                        EQU             513   
+40     entonces                  ENTONCES        105   
+41     "Los numeros son iguales" CAD_LIT         806   
+42     sino                      SINO            106   
+43     "Los numeros son diferentes" CAD_LIT         807   
+44     finsi                     FINSI           107   
+45     !=                        DIF             514   
+46     >                         MAYOR           509   
+47     "El primer numero es mayor" CAD_LIT         808   
+48     <                         MENOR           510   
+49     "El segundo numero es mayor" CAD_LIT         809   
+50     >=                        MAYIG           511   
+51     "El primer numero es mayor o igual" CAD_LIT         810   
+52     <=                        MENIG           512   
+53     "El segundo numero es mayor o igual" CAD_LIT         811   
+54     y                         Y               118   
+55     0                         CENT            704   
+56     "a es mayor y b es positivo" CAD_LIT         812   
+57     o                         O               119   
+58     "a es igual a b o b es cero" CAD_LIT         813   
+59     no                        NO              120   
+60     "esValido es falso"       CAD_LIT         814   
+61     "El programa continua"    CAD_LIT         815   
+62     "Ingrese su nombre:"      CAD_LIT         816   
+63     leercad                   LEERCAD         112   
+64     "Hola usuario:"           CAD_LIT         817   
+65     fin                       FIN             103   
 ============================================================
-Total de simbolos: 63
+Total de simbolos: 65

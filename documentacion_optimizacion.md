@@ -1,6 +1,8 @@
 # Investigación Teórica e Implementación: Optimización de Código PF2025
 **Asignatura:** Lenguajes y Autómatas II | **Unidad IV:** Optimización de Código  
 **Lenguaje Fuente:** PF2025 | **Representación:** Código de Tres Direcciones (TAC) y Cuádruplos  
+**Integrantes:** Hannia Elena Concepción Cárdenas Magaña (23290773), Jesús Alejandro Vargas Chávez (23290528)  
+**Profesor:** Marco Antonio Guzmán S. | **Institución:** TecNM — Instituto Tecnológico de Ciudad Guzmán  
 **Fecha:** Noviembre de 2026
 
 ---

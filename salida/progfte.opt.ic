@@ -2,101 +2,101 @@
    CODIGO INTERMEDIO DE TRES DIRECCIONES (TAC) OPTIMIZADO - PF2025
 ==============================================================================
 Programa: EjemploCalculadora
-Instrucciones optimizadas: 91 (antes: 121, reduccion: 24.8%)
+Instrucciones optimizadas: 91 (antes: 127, reduccion: 28.3%)
 
 Reng.   No.  Instruccion
 ------------------------------------------------------------------------------
-   10     1  param "Ingrese el primer numero"
-   10     2  call impcad, 1
-   11     3  param a
-   11     4  call leerdig, 1
-   12     5  param "Ingrese el segundo numero"
-   12     6  call impcad, 1
-   13     7  param b
-   13     8  call leerdig, 1
-   15     9  a = 10
-   16    10  b = 2
-   18    11  resultado = 12
-   19    12  param "El resultado de la suma es:"
-   19    13  call impcad, 1
-   20    14  param 12
-   20    15  call impdig, 1
-   21    16  resultado = 20
-   22    17  param "El resultado de la multiplicacion es:"
-   22    18  call impcad, 1
-   23    19  param 20
-   23    20  call impdig, 1
-   24    21  resultado = 8
-   25    22  param "El resultado de la resta es:"
-   25    23  call impcad, 1
-   26    24  param 8
-   26    25  call impdig, 1
-   27    26  resultado = 5
-   28    27  param "El resultado de la division es:"
-   28    28  call impcad, 1
-   29    29  param 5
-   29    30  call impdig, 1
-   31    31  esValido = verdadero
-   32    32  terminado = falso
-   34    33  if 10 != 2 goto L2
-   35    34  param "Los numeros son iguales"
-   35    35  call impcad, 1
-   34    36  goto L3
-   34    37  L2:
-   37    38  param "Los numeros son diferentes"
-   37    39  call impcad, 1
-   34    40  L3:
-   39    41  if a == b goto L5
-   40    42  param "Los numeros son diferentes"
-   40    43  call impcad, 1
-   39    44  L5:
-   42    45  if a <= b goto L7
-   43    46  param "El primer numero es mayor"
-   43    47  call impcad, 1
-   42    48  L7:
-   45    49  if a >= b goto L9
-   46    50  param "El segundo numero es mayor"
-   46    51  call impcad, 1
-   45    52  L9:
-   48    53  if a < b goto L11
-   49    54  param "El primer numero es mayor o igual"
-   49    55  call impcad, 1
-   48    56  L11:
-   51    57  if a > b goto L13
-   52    58  param "El segundo numero es mayor o igual"
-   52    59  call impcad, 1
-   51    60  L13:
-   55    61  if a <= b goto L16
-   55    62  if b <= 0 goto L16
-   56    63  param "a es mayor y b es positivo"
-   56    64  call impcad, 1
-   55    65  L16:
-   58    66  if a == b goto L18
-   58    67  if b != 0 goto L19
-   58    68  L18:
-   59    69  param "a es igual a b o b es cero"
-   59    70  call impcad, 1
-   58    71  L19:
-   61    72  if esValido goto L21
-   62    73  param "esValido es falso"
-   62    74  call impcad, 1
-   61    75  L21:
-   64    76  if terminado goto L24
-   64    77  if a <= 0 goto L24
-   65    78  param "El programa continua"
-   65    79  call impcad, 1
-   64    80  L24:
-   68    81  param "Ingrese su nombre:"
-   68    82  call impcad, 1
-   69    83  param nombreUsuario
-   69    84  call leercad, 1
-   70    85  param "Hola usuario:"
-   70    86  call impcad, 1
-   71    87  param nombreUsuario
-   71    88  call impcad, 1
-   72    89  t6 = a * 10
-   72    90  resultado = t6
-   73    91  a = t6
+   11     1  param "Ingrese el primer numero"
+   11     2  call impcad, 1
+   12     3  param a
+   12     4  call leerdig, 1
+   13     5  param "Ingrese el segundo numero"
+   13     6  call impcad, 1
+   14     7  param nombreUsuario
+   14     8  call leerdig, 1
+   16     9  a = 10
+   17    10  b = 2
+   19    11  resultado = 60
+   21    12  resultado = 12
+   22    13  param "El resultado de la suma es:"
+   22    14  call impcad, 1
+   23    15  param 12
+   23    16  call impdig, 1
+   24    17  resultado = 20
+   25    18  param "El resultado de la multiplicacion es:"
+   25    19  call impcad, 1
+   26    20  param 20
+   26    21  call impdig, 1
+   27    22  resultado = 8
+   28    23  param "El resultado de la resta es:"
+   28    24  call impcad, 1
+   29    25  param 8
+   29    26  call impdig, 1
+   30    27  resultado = 5
+   33    28  param "El resultado de la division es:"
+   33    29  call impcad, 1
+   34    30  param 5
+   34    31  call impdig, 1
+   36    32  esValido = verdadero
+   37    33  terminado = falso
+   39    34  if 10 != 2 goto L2
+   40    35  param "Los numeros son iguales"
+   40    36  call impcad, 1
+   39    37  goto L3
+   39    38  L2:
+   42    39  param "Los numeros son diferentes"
+   42    40  call impcad, 1
+   39    41  L3:
+   44    42  if a == b goto L5
+   45    43  param "Los numeros son diferentes"
+   45    44  call impcad, 1
+   44    45  L5:
+   47    46  if a <= b goto L7
+   48    47  param "El primer numero es mayor"
+   48    48  call impcad, 1
+   47    49  L7:
+   50    50  if a >= b goto L9
+   51    51  param "El segundo numero es mayor"
+   51    52  call impcad, 1
+   50    53  L9:
+   53    54  if a < b goto L11
+   54    55  param "El primer numero es mayor o igual"
+   54    56  call impcad, 1
+   53    57  L11:
+   56    58  if a > b goto L13
+   57    59  param "El segundo numero es mayor o igual"
+   57    60  call impcad, 1
+   56    61  L13:
+   60    62  if a <= b goto L16
+   60    63  if b <= 0 goto L16
+   61    64  param "a es mayor y b es positivo"
+   61    65  call impcad, 1
+   60    66  L16:
+   63    67  if a == b goto L18
+   63    68  if b != 0 goto L19
+   63    69  L18:
+   64    70  param "a es igual a b o b es cero"
+   64    71  call impcad, 1
+   63    72  L19:
+   66    73  if esValido goto L21
+   67    74  param "esValido es falso"
+   67    75  call impcad, 1
+   66    76  L21:
+   69    77  if terminado goto L24
+   69    78  if a <= 0 goto L24
+   70    79  param "El programa continua"
+   70    80  call impcad, 1
+   69    81  L24:
+   73    82  param "Ingrese su nombre:"
+   73    83  call impcad, 1
+   74    84  param nombreUsuario
+   74    85  call leercad, 1
+   75    86  param "Hola usuario:"
+   75    87  call impcad, 1
+   76    88  param nombreUsuario
+   76    89  call impcad, 1
+   77    90  t12 = a + b
+   77    91  resultado = t12
 ==============================================================================
 Temporales: 1; etiquetas: 12
-Optimizaciones aplicadas: 55
+Optimizaciones aplicadas: 78

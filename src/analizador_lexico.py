@@ -9,33 +9,13 @@
  Materia: Lenguajes y Automatas 1
  Profesor: Marco Antonio Guzman S.
 
- Descripcion:
- Este programa implementa un analizador lexico para el lenguaje de
- programacion PF2025. Lee un archivo fuente (progfte.txt), elimina
- comentarios y espacios innecesarios, genera el codigo depurado
- (progfte.dep), la tabla de simbolos (progfte.tab) y la lista de
- tokens (progfte.tok).
-
- Tokens reconocidos:
-   - Palabras reservadas: pf2025, decl, inicio, fin, si, entonces, sino,
-     finsi, Ent, cad, Bool, leerdig, leercad, impdig, impcad, verdadero,
-     falso, y, o, no
-   - Operadores aritmeticos: +, -, *, /
-   - Operadores relacionales: >, <, >=, <=, ==, !=
-   - Operador de asignacion: :=
-   - Operadores logicos: y (and), o (or), no (not)
-   - Simbolos especiales: (, ), ;, ,
-   - Identificadores: letra(letra|digito)*
-   - Constantes enteras: digito+
-   - Cadenas literales: "..."
-   - Comentarios: /* ... */ (se eliminan, no generan token)
-
 ==============================================================================
 """
 
 import re
 import os
 import json
+import argparse
 
 # ===========================================================================
 # DEFINICION DE TOKENS Y TABLA DE SIMBOLOS
@@ -973,6 +953,620 @@ class AnalizadorSemantico:
             json.dump(self.ast, f, ensure_ascii=False, indent=2)
 
 
+# ===========================================================================
+# GENERADOR DE CODIGO INTERMEDIO - LENGUAJE PF2025
+# ===========================================================================
+
+class GeneradorCodigoIntermedio:
+    """Traduce el AST anotado a codigo de tres direcciones y cuadruplos.
+
+    Direcciones del lenguaje:
+      - nombre: variable declarada en PF2025.
+      - constante: entero, cadena o booleano literal.
+      - temporal: valor generado por el compilador (t1, t2, ...).
+      - etiqueta: destino de salto (L1, L2, ...).
+
+    Instrucciones emitidas:
+      x = y op z, x = op y, x = y, goto L, if x goto L,
+      ifFalse x goto L, if x relop y goto L, param x y call f, n.
+    """
+
+    RELACIONALES = ('==', '!=', '>', '<', '>=', '<=')
+    OPS_SALTO_RELACIONAL = {'if==', 'if!=', 'if>', 'if<', 'if>=', 'if<='}
+
+    def __init__(self, ast):
+        self.ast = ast if isinstance(ast, dict) else {}
+        self.cuadruplos = []
+        self.direcciones = {}       # valor -> nombre/constante/temporal/etiqueta
+        declaraciones = self.ast.get('declaraciones') or []
+        self.declarados = {d.get('lexema') for d in declaraciones
+                           if isinstance(d, dict) and d.get('lexema')}
+        self.contador_temp = 0
+        self.contador_etiqueta = 0
+        self.renglon = 1
+        self.nombre_programa = self.ast.get('nombre') or '(sin nombre)'
+
+    # ------------------------------------------------------------------
+    # Direcciones y emision de cuadruplos
+    # ------------------------------------------------------------------
+    def _nuevo_temp(self):
+        """Genera un temporal que no choque con una variable declarada."""
+        while True:
+            self.contador_temp += 1
+            nombre = f't{self.contador_temp}'
+            if nombre not in self.declarados:
+                self.direcciones.setdefault(nombre, 'temporal')
+                return nombre
+
+    def _nueva_etiqueta(self):
+        """Genera una etiqueta que no choque con una variable declarada."""
+        while True:
+            self.contador_etiqueta += 1
+            nombre = f'L{self.contador_etiqueta}'
+            if nombre not in self.declarados:
+                self.direcciones.setdefault(nombre, 'etiqueta')
+                return nombre
+
+    def _tipo_direccion(self, valor):
+        if valor in self.direcciones:
+            return self.direcciones[valor]
+        if valor in self.declarados:
+            return 'nombre'
+        if re.fullmatch(r'-?\d+', valor) or valor in ('verdadero', 'falso'):
+            return 'constante'
+        if len(valor) >= 2 and valor.startswith('"') and valor.endswith('"'):
+            return 'constante'
+        return 'nombre'
+
+    def _emitir(self, op, arg1=None, arg2=None, resultado=None):
+        """Agrega un cuadruplo y registra las direcciones que utiliza."""
+        cuadruplo = {
+            'numero': len(self.cuadruplos) + 1,
+            'op': op,
+            'arg1': arg1,
+            'arg2': arg2,
+            'resultado': resultado,
+            'renglon': self.renglon,
+        }
+        self.cuadruplos.append(cuadruplo)
+        valores = (arg1, resultado) if op == 'call' else (arg1, arg2, resultado)
+        for valor in valores:
+            if valor is not None:
+                self.direcciones.setdefault(valor, self._tipo_direccion(valor))
+        return cuadruplo
+
+    # ------------------------------------------------------------------
+    # Recorrido del AST
+    # ------------------------------------------------------------------
+    def generar(self):
+        """Recorre las sentencias del programa y construye los cuadruplos."""
+        for sentencia in self.ast.get('cuerpo') or []:
+            self._sentencia(sentencia)
+        self._renumerar_etiquetas()
+        return self.cuadruplos
+
+    def _renumerar_etiquetas(self):
+        """Numera las etiquetas en el orden en que se definen en el listado."""
+        definidas = []
+        for cuadruplo in self.cuadruplos:
+            if (cuadruplo['op'] == 'label'
+                    and cuadruplo['resultado'] not in definidas):
+                definidas.append(cuadruplo['resultado'])
+        if not definidas:
+            return
+
+        mapa = {}
+        numero = 0
+        for vieja in definidas:
+            while True:
+                numero += 1
+                nueva = f'L{numero}'
+                if nueva not in self.declarados:
+                    break
+            mapa[vieja] = nueva
+
+        # Se construye una lista nueva para que un intercambio de nombres
+        # (por ejemplo, L2 -> L1 y L1 -> L2) no se aplique dos veces.
+        nuevos = []
+        for cuadruplo in self.cuadruplos:
+            copia = dict(cuadruplo)
+            for campo in ('arg1', 'arg2', 'resultado'):
+                if copia.get(campo) in mapa:
+                    copia[campo] = mapa[copia[campo]]
+            nuevos.append(copia)
+        self.cuadruplos = nuevos
+
+        nuevas_direcciones = {valor: clase
+                              for valor, clase in self.direcciones.items()
+                              if clase != 'etiqueta'}
+        for vieja in definidas:
+            nuevas_direcciones[mapa[vieja]] = 'etiqueta'
+        self.direcciones = nuevas_direcciones
+        self.contador_etiqueta = len(definidas)
+
+    def _sentencia(self, nodo):
+        if not isinstance(nodo, dict):
+            return
+        self.renglon = nodo.get('renglon') or self.renglon
+        clase = nodo.get('clase')
+        if clase == 'Asignacion':
+            self._asignacion(nodo)
+        elif clase == 'Llamada':
+            self._llamada(nodo)
+        elif clase == 'Si':
+            self._si(nodo)
+        elif clase == 'Mientras':
+            self._mientras(nodo)
+        # Declaracion y Error no producen instrucciones ejecutables.
+
+    def _asignacion(self, nodo):
+        destino = nodo.get('lexema')
+        valor = self._expresion(nodo.get('expresion'))
+        if destino:
+            self._emitir('=', valor, None, destino)
+
+    def _llamada(self, nodo):
+        """Las funciones de E/S se traducen como llamada con un parametro."""
+        nombre = nodo.get('lexema') or 'desconocida'
+        valor = self._expresion(nodo.get('argumento'))
+        self._emitir('param', valor, None, None)
+        self._emitir('call', nombre, '1', None)
+
+    def _si(self, nodo):
+        renglon = nodo.get('renglon') or self.renglon
+        self.renglon = renglon
+        ltrue = self._nueva_etiqueta()
+        lfalse = self._nueva_etiqueta()
+        cuerpo = nodo.get('cuerpo') or []
+        alternativo = nodo.get('alternativo') or []
+        lend = self._nueva_etiqueta() if alternativo else None
+
+        self._condicion(nodo.get('condicion'), ltrue, lfalse)
+        self._emitir('label', None, None, ltrue)
+        for sentencia in cuerpo:
+            self._sentencia(sentencia)
+
+        if alternativo:
+            self.renglon = renglon
+            self._emitir('goto', None, None, lend)
+            self._emitir('label', None, None, lfalse)
+            for sentencia in alternativo:
+                self._sentencia(sentencia)
+            self.renglon = renglon
+            self._emitir('label', None, None, lend)
+        else:
+            self.renglon = renglon
+            self._emitir('label', None, None, lfalse)
+
+    def _mientras(self, nodo):
+        renglon = nodo.get('renglon') or self.renglon
+        self.renglon = renglon
+        linicio = self._nueva_etiqueta()
+        lcuerpo = self._nueva_etiqueta()
+        lfin = self._nueva_etiqueta()
+
+        self._emitir('label', None, None, linicio)
+        self._condicion(nodo.get('condicion'), lcuerpo, lfin)
+        self._emitir('label', None, None, lcuerpo)
+        for sentencia in nodo.get('cuerpo') or []:
+            self._sentencia(sentencia)
+        self.renglon = renglon
+        self._emitir('goto', None, None, linicio)
+        self._emitir('label', None, None, lfin)
+
+    # ------------------------------------------------------------------
+    # Expresiones: producen una direccion con el valor del subarbol
+    # ------------------------------------------------------------------
+    def _expresion(self, nodo):
+        if not isinstance(nodo, dict):
+            return '0'  # neutraliza un subarbol ya reportado como error
+        clase = nodo.get('clase')
+
+        if clase in ('Literal', 'Variable'):
+            return nodo.get('lexema', '0')
+        if clase == 'Grupo':
+            return self._expresion(nodo.get('expresion'))
+        if clase == 'Unario':
+            if nodo.get('lexema') == 'no':
+                return self._materializar(nodo)
+            operando = self._expresion((nodo.get('hijos') or [None])[0])
+            temporal = self._nuevo_temp()
+            self._emitir('uminus', operando, None, temporal)
+            return temporal
+        if clase == 'Binario':
+            operador = nodo.get('lexema', '+')
+            if operador in ('y', 'o'):
+                return self._materializar(nodo)
+            hijos = (nodo.get('hijos') or []) + [None, None]
+            izquierda = self._expresion(hijos[0])
+            derecha = self._expresion(hijos[1])
+            temporal = self._nuevo_temp()
+            self._emitir(operador, izquierda, derecha, temporal)
+            return temporal
+        return '0'
+
+    def _materializar(self, nodo):
+        """Convierte una condicion booleana en un temporal con 1 o 0."""
+        temporal = self._nuevo_temp()
+        ltrue = self._nueva_etiqueta()
+        lfalse = self._nueva_etiqueta()
+        lfin = self._nueva_etiqueta()
+        self._condicion(nodo, ltrue, lfalse)
+        self._emitir('label', None, None, ltrue)
+        self._emitir('=', '1', None, temporal)
+        self._emitir('goto', None, None, lfin)
+        self._emitir('label', None, None, lfalse)
+        self._emitir('=', '0', None, temporal)
+        self._emitir('label', None, None, lfin)
+        return temporal
+
+    # ------------------------------------------------------------------
+    # Condiciones: usan saltos y corto circuito para y / o / no
+    # ------------------------------------------------------------------
+    def _condicion(self, nodo, ltrue, lfalse):
+        if not isinstance(nodo, dict):
+            self._emitir('goto', None, None, lfalse)
+            return
+
+        clase = nodo.get('clase')
+        lexema = nodo.get('lexema')
+        hijos = (nodo.get('hijos') or []) + [None, None]
+
+        if clase == 'Grupo':
+            self._condicion(nodo.get('expresion'), ltrue, lfalse)
+        elif clase == 'Unario' and lexema == 'no':
+            # La negacion de un valor simple se traduce con ifFalse.
+            if isinstance(hijos[0], dict) and hijos[0].get('clase') != 'Binario':
+                valor = self._expresion(hijos[0])
+                self._emitir('ifFalse', valor, None, ltrue)
+                self._emitir('goto', None, None, lfalse)
+            else:
+                self._condicion(hijos[0], lfalse, ltrue)
+        elif clase == 'Binario' and lexema == 'y':
+            lmid = self._nueva_etiqueta()
+            self._condicion(hijos[0], lmid, lfalse)
+            self._emitir('label', None, None, lmid)
+            self._condicion(hijos[1], ltrue, lfalse)
+        elif clase == 'Binario' and lexema == 'o':
+            lmid = self._nueva_etiqueta()
+            self._condicion(hijos[0], ltrue, lmid)
+            self._emitir('label', None, None, lmid)
+            self._condicion(hijos[1], ltrue, lfalse)
+        elif clase == 'Binario' and lexema in self.RELACIONALES:
+            izquierda = self._expresion(hijos[0])
+            derecha = self._expresion(hijos[1])
+            self._emitir('if' + lexema, izquierda, derecha, ltrue)
+            self._emitir('goto', None, None, lfalse)
+        else:
+            valor = self._expresion(nodo)
+            self._emitir('if', valor, None, ltrue)
+            self._emitir('goto', None, None, lfalse)
+
+    # ------------------------------------------------------------------
+    # Representacion textual y archivos de salida
+    # ------------------------------------------------------------------
+    def _texto_tac(self, cuadruplo):
+        op = cuadruplo['op']
+        arg1 = cuadruplo['arg1']
+        arg2 = cuadruplo['arg2']
+        resultado = cuadruplo['resultado']
+
+        if op == 'label':
+            return f'{resultado}:'
+        if op == 'goto':
+            return f'goto {resultado}'
+        if op == 'if':
+            return f'if {arg1} goto {resultado}'
+        if op == 'ifFalse':
+            return f'ifFalse {arg1} goto {resultado}'
+        if op in self.OPS_SALTO_RELACIONAL:
+            return f'if {arg1} {op[2:]} {arg2} goto {resultado}'
+        if op == '=':
+            return f'{resultado} = {arg1}'
+        if op == 'uminus':
+            return f'{resultado} = -{arg1}'
+        if op == 'param':
+            return f'param {arg1}'
+        if op == 'call':
+            return f'call {arg1}, {arg2}'
+        return f'{resultado} = {arg1} {op} {arg2}'
+
+    @staticmethod
+    def _mostrar(valor):
+        return '-' if valor is None else str(valor)
+
+    def generar_ic(self, ruta_salida):
+        """Escribe el listado legible de codigo de tres direcciones."""
+        temporales = [valor for valor, clase in self.direcciones.items()
+                      if clase == 'temporal']
+        etiquetas = [valor for valor, clase in self.direcciones.items()
+                     if clase == 'etiqueta']
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write("=" * 78 + "\n")
+            f.write("      CODIGO INTERMEDIO DE TRES DIRECCIONES (TAC) - PF2025\n")
+            f.write("=" * 78 + "\n")
+            f.write(f"Programa: {self.nombre_programa}\n")
+            f.write(f"Instrucciones: {len(self.cuadruplos)}\n\n")
+            f.write(f"{'Reng.':>5} {'No.':>5}  Instruccion\n")
+            f.write("-" * 78 + "\n")
+            for cuadruplo in self.cuadruplos:
+                f.write(f"{cuadruplo['renglon']:>5} {cuadruplo['numero']:>5}  "
+                        f"{self._texto_tac(cuadruplo)}\n")
+            f.write("=" * 78 + "\n")
+            f.write("Temporales: %d; etiquetas: %d\n"
+                    % (len(temporales), len(etiquetas)))
+        print(f"[OK] Codigo de tres direcciones generado: {ruta_salida}")
+
+    def _cuadruplos_a_triplos(self):
+        """Convierte la lista de cuadruplos al formato de triplos.
+
+        En los triplos no existe el campo 'resultado': cuando una instruccion
+        necesita el valor producido por otra, usa una referencia de la forma
+        (N) donde N es el indice base-0 del triplo productor.
+
+        Reglas de conversion:
+        - Las instrucciones 'label' se eliminan; los saltos que las
+          referencian se sustituyen por el indice del primer triplo
+          que sigue a esa etiqueta (o al ultimo si no hay sucesor).
+        - Los temporales (t1, t2, ...) se sustituyen por la referencia
+          al triplo que los define (campo 'resultado' en cuadruplos).
+        - El resto de operandos (nombres, constantes) se mantienen tal cual.
+
+        Devuelve una lista de dicts con claves: indice, op, arg1, arg2, renglon.
+        """
+        # 1. Filtrar etiquetas y construir el mapa etiqueta -> indice en triplos
+        triplos_raw = []
+        indice_label = {}   # nombre_etiqueta -> indice triplo sucesor
+        for cuad in self.cuadruplos:
+            if cuad['op'] == 'label':
+                # apunta al siguiente triplo que se agregue
+                indice_label[cuad['resultado']] = len(triplos_raw)
+            else:
+                triplos_raw.append(cuad)
+
+        # Para etiquetas al final (sin sucesor) apuntamos al ultimo indice
+        ultimo = max(len(triplos_raw) - 1, 0)
+        for etq, idx in indice_label.items():
+            if idx >= len(triplos_raw):
+                indice_label[etq] = ultimo
+
+        # 2. Mapa temporal -> indice del triplo que lo define
+        temp_def = {}   # nombre_temporal -> indice en triplos_raw
+        for idx, cuad in enumerate(triplos_raw):
+            res = cuad['resultado']
+            if res and self.direcciones.get(res) == 'temporal':
+                temp_def[res] = idx
+
+        def resolver(valor, es_salto=False):
+            """Devuelve la representacion del operando en notacion de triplos."""
+            if valor is None:
+                return None
+            if es_salto and valor in indice_label:
+                return f'({indice_label[valor]})'
+            if valor in temp_def:
+                return f'({temp_def[valor]})'
+            return valor
+
+        # 3. Construir triplos finales
+        triplos = []
+        for idx, cuad in enumerate(triplos_raw):
+            op = cuad['op']
+            es_salto = (op in ('goto', 'if', 'ifFalse') or
+                        op in self.OPS_SALTO_RELACIONAL)
+            triplo = {
+                'indice':  idx,
+                'op':      op,
+                'arg1':    resolver(cuad['arg1']),
+                'arg2':    resolver(cuad['arg2']),
+                'renglon': cuad['renglon'],
+            }
+            # El resultado solo existe en triplos de asignacion/call; se omite
+            # en la representacion pero el campo 'resultado' original se guarda
+            # internamente (ya mapeado en temp_def).
+            # Para saltos el destino estaba en 'resultado' en los cuadruplos.
+            if op in ('goto', 'if', 'ifFalse'):
+                triplo['arg2'] = resolver(cuad['resultado'], es_salto=True)
+            elif op in self.OPS_SALTO_RELACIONAL:
+                triplo['arg2'] = resolver(cuad['arg2'])
+                # destino del salto pasa a un tercer campo para mostrarlo
+                triplo['destino'] = resolver(cuad['resultado'], es_salto=True)
+            triplos.append(triplo)
+        return triplos
+
+    def generar_trip(self, ruta_salida):
+        """Escribe la tabla de triplos en *ruta_salida*."""
+        triplos = self._cuadruplos_a_triplos()
+        ejecutables = len(triplos)
+
+        def mostrar(v):
+            return '-' if v is None else str(v)
+
+        encabezado = ('No.', 'instruccion', 'op', 'arg1', 'arg2')
+        filas = [encabezado]
+        for t in triplos:
+            op = t['op']
+            arg1 = mostrar(t['arg1'])
+            if op in self.OPS_SALTO_RELACIONAL:
+                arg2 = f"{mostrar(t['arg2'])} goto {mostrar(t.get('destino'))}"
+            else:
+                arg2 = mostrar(t['arg2'])
+            filas.append((str(t['indice']), f"({t['indice']})", op, arg1, arg2))
+
+        anchos = [max(len(fila[i]) for fila in filas) for i in range(len(encabezado))]
+
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write('=' * 78 + '\n')
+            f.write('                  TABLA DE TRIPLOS - PF2025\n')
+            f.write('=' * 78 + '\n')
+            f.write('Formato: (indice)  op  arg1  arg2\n')
+            f.write('Los temporales se referencian por el indice del triplo que los produce.\n')
+            f.write(f'Programa: {self.nombre_programa}\n')
+            f.write(f'Total de triplos: {ejecutables}\n\n')
+            # encabezado
+            f.write('  '.join(h.ljust(anchos[i]) for i, h in enumerate(encabezado)).rstrip() + '\n')
+            f.write('-' * 78 + '\n')
+            for fila in filas[1:]:
+                f.write('  '.join(fila[i].ljust(anchos[i])
+                                  for i in range(len(fila))).rstrip() + '\n')
+            f.write('=' * 78 + '\n')
+        print(f'[OK] Tabla de triplos generada: {ruta_salida}')
+
+    def generar_cuad(self, ruta_salida):
+        """Escribe la tabla de direcciones y la tabla de cuadruplos."""
+        encabezado = ('No.', 'Op', 'Arg1', 'Arg2', 'Resultado', 'Renglon')
+        filas = [tuple(str(campo) for campo in encabezado)]
+        for cuadruplo in self.cuadruplos:
+            filas.append((
+                str(cuadruplo['numero']),
+                cuadruplo['op'],
+                self._mostrar(cuadruplo['arg1']),
+                self._mostrar(cuadruplo['arg2']),
+                self._mostrar(cuadruplo['resultado']),
+                str(cuadruplo['renglon']),
+            ))
+        anchos = [max(len(fila[i]) for fila in filas)
+                  for i in range(len(encabezado))]
+
+        ejecutables = sum(1 for c in self.cuadruplos if c['op'] != 'label')
+        etiquetas = sum(1 for clase in self.direcciones.values()
+                        if clase == 'etiqueta')
+        temporales = sum(1 for clase in self.direcciones.values()
+                         if clase == 'temporal')
+
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write("=" * 78 + "\n")
+            f.write("             TABLA DE CUADRUPOS - PF2025\n")
+            f.write("=" * 78 + "\n")
+            f.write("Formato: (op, arg1, arg2, resultado); '-' = campo no utilizado.\n")
+            f.write(f"Programa: {self.nombre_programa}\n")
+            f.write(f"Total de instrucciones: {len(self.cuadruplos)} "
+                    f"({ejecutables} ejecutables, {etiquetas} etiquetas)\n")
+            f.write(f"Temporales generados: {temporales}\n")
+            f.write(f"Etiquetas generadas: {etiquetas}\n\n")
+
+            f.write("--- TABLA DE DIRECCIONES ---\n")
+            filas_direcciones = [('Direccion', 'Tipo')]
+            for tipo in ('nombre', 'constante', 'temporal', 'etiqueta'):
+                for valor, clase in self.direcciones.items():
+                    if clase == tipo:
+                        filas_direcciones.append((valor, clase))
+            anchos_dir = [max(len(fila[i]) for fila in filas_direcciones)
+                          for i in range(2)]
+            f.write(f"{'Direccion':<{anchos_dir[0]}}  {'Tipo':<{anchos_dir[1]}}\n")
+            f.write("-" * (sum(anchos_dir) + 2) + "\n")
+            for valor, clase in filas_direcciones[1:]:
+                f.write(f"{valor:<{anchos_dir[0]}}  {clase:<{anchos_dir[1]}}\n")
+
+            f.write("\n--- TABLA DE CUADRUPOS ---\n")
+            for fila in filas:
+                f.write('  '.join(fila[i].ljust(anchos[i])
+                                  for i in range(len(fila))).rstrip() + '\n')
+            f.write("=" * 78 + "\n")
+        print(f"[OK] Tabla de cuadruplos generada: {ruta_salida}")
+
+    def generar_int(self, ruta_salida):
+        """Genera el archivo .int con todo lo referente a la generacion de codigo intermedio."""
+        ejecutables = sum(1 for c in self.cuadruplos if c['op'] != 'label')
+        etiquetas = sum(1 for clase in self.direcciones.values()
+                        if clase == 'etiqueta')
+        temporales = sum(1 for clase in self.direcciones.values()
+                         if clase == 'temporal')
+        constantes = sum(1 for clase in self.direcciones.values()
+                         if clase == 'constante')
+        nombres = sum(1 for clase in self.direcciones.values()
+                      if clase == 'nombre')
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write("=" * 78 + "\n")
+            f.write("                CODIGO INTERMEDIO - PROGRAMA PF2025\n")
+            f.write("=" * 78 + "\n")
+            f.write(f"Programa : {self.nombre_programa}\n")
+            f.write(f"Archivo  : {os.path.basename(ruta_salida)}\n")
+            f.write("=" * 78 + "\n\n")
+
+            f.write("1. RESUMEN DE LA GENERACION\n")
+            f.write("-" * 78 + "\n")
+            f.write(f"   Total de cuadruplos/instrucciones : {len(self.cuadruplos)}\n")
+            f.write(f"   Instrucciones ejecutables         : {ejecutables}\n")
+            f.write(f"   Pseudoinstrucciones (etiquetas)  : {len(self.cuadruplos) - ejecutables}\n")
+            f.write(f"   Temporales generados             : {temporales}\n")
+            f.write(f"   Etiquetas generadas              : {etiquetas}\n")
+            f.write(f"   Direcciones (total)              : {len(self.direcciones)}\n")
+            f.write(f"     - Nombres (variables)          : {nombres}\n")
+            f.write(f"     - Constantes                   : {constantes}\n")
+            f.write(f"     - Temporales                   : {temporales}\n")
+            f.write(f"     - Etiquetas                    : {etiquetas}\n\n")
+
+            f.write("2. TABLA DE DIRECCIONES\n")
+            f.write("-" * 78 + "\n")
+            filas_direcciones = [('No.', 'DIRECCION', 'TIPO')]
+            indice = 0
+            for tipo in ('nombre', 'constante', 'temporal', 'etiqueta'):
+                for valor, clase in self.direcciones.items():
+                    if clase == tipo:
+                        indice += 1
+                        filas_direcciones.append((str(indice), valor, clase))
+            anchos_dir = [max(len(fila[i]) for fila in filas_direcciones)
+                          for i in range(3)]
+            for fila in filas_direcciones:
+                f.write('  '.join(fila[i].ljust(anchos_dir[i])
+                                  for i in range(3)).rstrip() + '\n')
+            f.write("\n")
+
+            f.write("3. CODIGO DE TRES DIRECCIONES (TAC)\n")
+            f.write("-" * 78 + "\n")
+            f.write(f"{'RENGLON':>7} {'NUM':>5}  INSTRUCCION\n")
+            f.write("-" * 78 + "\n")
+            for cuadruplo in self.cuadruplos:
+                f.write(f"{cuadruplo['renglon']:>7} {cuadruplo['numero']:>5}  "
+                        f"{self._texto_tac(cuadruplo)}\n")
+            f.write("\n")
+
+            f.write("4. TABLA DE CUADRUPLOS (OP, ARG1, ARG2, RESULTADO)\n")
+            f.write("-" * 78 + "\n")
+            encabezado = ('No.', 'Op', 'Arg1', 'Arg2', 'Resultado', 'Renglon')
+            filas = [tuple(str(campo) for campo in encabezado)]
+            for cuadruplo in self.cuadruplos:
+                filas.append((
+                    str(cuadruplo['numero']),
+                    cuadruplo['op'],
+                    self._mostrar(cuadruplo['arg1']),
+                    self._mostrar(cuadruplo['arg2']),
+                    self._mostrar(cuadruplo['resultado']),
+                    str(cuadruplo['renglon']),
+                ))
+            anchos = [max(len(fila[i]) for fila in filas)
+                      for i in range(len(encabezado))]
+            for fila in filas:
+                f.write('  '.join(fila[i].ljust(anchos[i])
+                                  for i in range(len(fila))).rstrip() + '\n')
+            f.write("\n")
+
+            f.write("5. TIPOS DE INSTRUCCIONES GENERADOS\n")
+            f.write("-" * 78 + "\n")
+            f.write("   - x = y op z        : Asignacion binaria\n")
+            f.write("   - x = op y          : Asignacion unaria (uminus)\n")
+            f.write("   - x = y              : Asignacion por copia\n")
+            f.write("   - goto L             : Salto incondicional\n")
+            f.write("   - if x goto L       : Salto condicional\n")
+            f.write("   - ifFalse x goto L  : Salto condicional (negacion)\n")
+            f.write("   - if x relop y goto L: Salto condicional relacional\n")
+            f.write("   - param x / call f,n: Llamadas a funciones de E/S\n")
+            f.write("   - L:                 : Etiqueta de destino\n\n")
+
+            f.write("6. OBSERVACIONES\n")
+            f.write("-" * 78 + "\n")
+            if temporales:
+                f.write(f"   - Se generaron {temporales} temporales para guardar valores intermedios.\n")
+            if etiquetas:
+                f.write(f"   - Se generaron {etiquetas} etiquetas para representar el flujo de control.\n")
+            f.write("   - Las direcciones son: nombres, constantes, temporales y etiquetas.\n")
+            f.write("   - Las instrucciones se representan como cuadruplos (op, arg1, arg2, resultado).\n")
+            f.write("   - Se aplica corto circuito en 'y' y 'o'.\n")
+            f.write("   - No se aplica eliminacion de subexpresiones comunes.\n")
+            f.write("=" * 78 + "\n")
+        print(f"[OK] Codigo intermedio generado: {ruta_salida}")
+
+
 def _errores_unificados(errores_lexicos, errores_semanticos):
     """Preserva clasificacion, tipos y coordenadas de las tres fases."""
     unificados = []
@@ -998,6 +1592,687 @@ def _formatear_error(error):
 # ===========================================================================
 # FUNCION PRINCIPAL
 # ===========================================================================
+class OptimizadorCodigoIntermedio:
+    """Optimizador de codigo intermedio (TAC y cuadruplos) para PF2025.
+
+    Implementa optimizaciones correspondientes a la Unidad IV:
+      - 3.1.1 Locales: Particion en bloques basicos, plegado de constantes,
+              propagacion de constantes y copias, eliminacion de subexpresiones
+              comunes locales (CSE), simplificaciones algebraicas y eliminacion
+              de codigo muerto local.
+      - 3.1.4 De mirilla: Reversion de saltos sobre saltos condicionales,
+              eliminacion de saltos contiguos, encadenamiento de saltos
+              (jump threading) y eliminacion de etiquetas no referenciadas.
+    """
+
+    OPS_INVERSO = {
+        'if==': 'if!=',
+        'if!=': 'if==',
+        'if>': 'if<=',
+        'if<': 'if>=',
+        'if>=': 'if<',
+        'if<=': 'if>',
+        'if': 'ifFalse',
+        'ifFalse': 'if',
+    }
+
+    OPS_CONMUTATIVAS = {'+', '*', '==', '!=', 'if==', 'if!='}
+    OPS_SALTO_RELACIONAL = {'if==', 'if!=', 'if>', 'if<', 'if>=', 'if<='}
+
+    def __init__(self, cuadruplos, direcciones, declarados, nombre_programa='(sin nombre)'):
+        self.cuadruplos_originales = [dict(c) for c in cuadruplos]
+        self.direcciones_originales = dict(direcciones)
+        self.declarados = set(declarados)
+        self.nombre_programa = nombre_programa
+
+        self.cuadruplos_opt = [dict(c) for c in cuadruplos]
+        self.direcciones_opt = dict(direcciones)
+        self.bitacora = []
+        self.pasadas = 0
+
+    def registrar(self, fase, descripcion, antes=None, despues=None):
+        self.bitacora.append({
+            'pasada': self.pasadas,
+            'fase': fase,
+            'descripcion': descripcion,
+            'antes': antes,
+            'despues': despues
+        })
+
+    # ------------------------------------------------------------------
+    # 3.1.4 Optimizacion de mirilla (Peephole)
+    # ------------------------------------------------------------------
+    def optimizar_mirilla(self, cuadruplos):
+        """Aplica transformaciones de ventana deslizante sobre los cuadruplos."""
+        cambiado = True
+        iter_mirilla = 0
+        actuales = [dict(c) for c in cuadruplos]
+
+        while cambiado and iter_mirilla < 10:
+            cambiado = False
+            iter_mirilla += 1
+            nuevos = []
+            i = 0
+            n = len(actuales)
+
+            # Contar referencias a etiquetas
+            usos_etiquetas = {}
+            for c in actuales:
+                op = c.get('op')
+                if op in ('goto', 'if', 'ifFalse') or op in self.OPS_INVERSO:
+                    dest = c.get('resultado')
+                    if dest:
+                        usos_etiquetas[dest] = usos_etiquetas.get(dest, 0) + 1
+
+            while i < n:
+                c1 = actuales[i]
+                c2 = actuales[i+1] if i + 1 < n else None
+                c3 = actuales[i+2] if i + 2 < n else None
+
+                # Patron 1: Salto condicional sobre salto incondicional
+                # if cond goto L1
+                # goto L2
+                # L1:
+                # -> se convierte en:
+                # if (inverso cond) goto L2
+                if (c1 and c2 and c3 and
+                    c1.get('op') in self.OPS_INVERSO and
+                    c2.get('op') == 'goto' and
+                    c3.get('op') == 'label' and
+                    c1.get('resultado') == c3.get('resultado')):
+
+                    l1 = c1.get('resultado')
+                    l2 = c2.get('resultado')
+                    op_inv = self.OPS_INVERSO[c1.get('op')]
+
+                    nuevo_c1 = dict(c1)
+                    nuevo_c1['op'] = op_inv
+                    nuevo_c1['resultado'] = l2
+                    nuevos.append(nuevo_c1)
+
+                    self.registrar(
+                        'Mirilla (Reversion de salto)',
+                        f"Transformacion de if-{c1.get('op')} sobre salto a {op_inv} goto {l2}",
+                        f"{c1.get('op')} ... goto {l1}; goto {l2}",
+                        f"{op_inv} ... goto {l2}"
+                    )
+
+                    usos_etiquetas[l1] = usos_etiquetas.get(l1, 1) - 1
+                    if usos_etiquetas.get(l1, 0) <= 0:
+                        i += 3
+                        self.registrar('Mirilla (Etiqueta muerta)', f"Eliminacion de etiqueta no referenciada {l1}")
+                    else:
+                        nuevos.append(c3)
+                        i += 3
+                    cambiado = True
+                    continue
+
+                # Patron 2: Salto a la instruccion inmediatamente contigua
+                if (c1 and c2 and
+                    c1.get('op') == 'goto' and
+                    c2.get('op') == 'label' and
+                    c1.get('resultado') == c2.get('resultado')):
+
+                    self.registrar('Mirilla (Salto redundante)', f"Eliminacion de salto a etiqueta contigua {c1.get('resultado')}")
+                    nuevos.append(c2)
+                    i += 2
+                    cambiado = True
+                    continue
+
+                # Patron 3: Copia neutra redundante x = x
+                if c1.get('op') == '=' and c1.get('arg1') == c1.get('resultado'):
+                    self.registrar('Mirilla (Copia neutra)', f"Eliminacion de copia redundante {c1.get('resultado')} = {c1.get('resultado')}")
+                    i += 1
+                    cambiado = True
+                    continue
+
+                # Patron 4: Codigo muerto tras salto incondicional
+                if c1.get('op') == 'goto':
+                    nuevos.append(c1)
+                    i += 1
+                    while i < n and actuales[i].get('op') != 'label':
+                        self.registrar('Mirilla (Codigo inalcanzable)', f"Eliminacion de instruccion inalcanzable tras goto: {actuales[i].get('op')}")
+                        cambiado = True
+                        i += 1
+                    continue
+
+                nuevos.append(c1)
+                i += 1
+
+            # Encadenamiento de saltos (Jump threading)
+            mapa_etq_a_goto = {}
+            for idx, c in enumerate(nuevos):
+                if c.get('op') == 'label':
+                    etq = c.get('resultado')
+                    j = idx + 1
+                    while j < len(nuevos) and nuevos[j].get('op') == 'label':
+                        j += 1
+                    if j < len(nuevos) and nuevos[j].get('op') == 'goto':
+                        destino_final = nuevos[j].get('resultado')
+                        if destino_final and destino_final != etq:
+                            mapa_etq_a_goto[etq] = destino_final
+
+            if mapa_etq_a_goto:
+                for c in nuevos:
+                    op = c.get('op')
+                    if op in ('goto', 'if', 'ifFalse') or op in self.OPS_INVERSO:
+                        dest = c.get('resultado')
+                        if dest in mapa_etq_a_goto:
+                            c['resultado'] = mapa_etq_a_goto[dest]
+                            cambiado = True
+                            self.registrar('Mirilla (Jump threading)', f"Redireccion de salto {dest} -> {mapa_etq_a_goto[dest]}")
+
+            # Limpieza de etiquetas no referenciadas
+            referencias = set()
+            for c in nuevos:
+                op = c.get('op')
+                if op in ('goto', 'if', 'ifFalse') or op in self.OPS_INVERSO:
+                    if c.get('resultado'):
+                        referencias.add(c.get('resultado'))
+
+            nuevos_limpios = []
+            for c in nuevos:
+                if c.get('op') == 'label' and c.get('resultado') not in referencias:
+                    self.registrar('Mirilla (Etiqueta huerfana)', f"Eliminacion de etiqueta no referenciada: {c.get('resultado')}")
+                    cambiado = True
+                else:
+                    nuevos_limpios.append(c)
+
+            actuales = nuevos_limpios
+
+        return actuales
+
+    # ------------------------------------------------------------------
+    # ------------------------------------------------------------------
+    # 3.1.1 Particion en Bloques Basicos para Optimizaciones Locales
+    # ------------------------------------------------------------------
+    def particionar_bloques_basicos(self, cuadruplos):
+        """Divide la lista de cuadruplos en bloques basicos segun sus lideres."""
+        if not cuadruplos:
+            return []
+
+        lideres = set()
+        lideres.add(0)
+
+        etq_indices = {}
+        for idx, c in enumerate(cuadruplos):
+            if c.get('op') == 'label':
+                etq_indices[c.get('resultado')] = idx
+
+        for idx, c in enumerate(cuadruplos):
+            op = c.get('op')
+            if op in ('goto', 'if', 'ifFalse') or op in self.OPS_INVERSO:
+                dest = c.get('resultado')
+                if dest in etq_indices:
+                    lideres.add(etq_indices[dest])
+                if idx + 1 < len(cuadruplos):
+                    lideres.add(idx + 1)
+            elif op == 'label':
+                lideres.add(idx)
+
+        indices_lideres = sorted(list(lideres))
+        bloques = []
+
+        for b_idx, start_idx in enumerate(indices_lideres):
+            end_idx = indices_lideres[b_idx + 1] if b_idx + 1 < len(indices_lideres) else len(cuadruplos)
+            insts = cuadruplos[start_idx:end_idx]
+            if insts:
+                bloque = {
+                    'id': f'B{len(bloques) + 1}',
+                    'instrucciones': insts
+                }
+                bloques.append(bloque)
+
+        return bloques
+
+    # ------------------------------------------------------------------
+    # 3.1.1 Optimizaciones locales dentro del Bloque Basico
+    # ------------------------------------------------------------------
+    def optimizar_bloque_local(self, bloque):
+        """Aplica plegado, propagacion, CSE, simplificaciones algebraicas dentro del bloque."""
+        insts = [dict(c) for c in bloque['instrucciones']]
+        cambiado = True
+        iter_local = 0
+
+        while cambiado and iter_local < 8:
+            cambiado = False
+            iter_local += 1
+
+            const_map = {}
+            copy_map = {}
+            expr_map = {}
+            nuevas = []
+
+            for inst in insts:
+                c = dict(inst)
+                op = c.get('op')
+                a1 = c.get('arg1')
+                a2 = c.get('arg2')
+                res = c.get('resultado')
+
+                es_control = (op in ('goto', 'label', 'if', 'ifFalse') or
+                              op in self.OPS_INVERSO or
+                              op in ('param', 'call'))
+
+                # 1. Propagacion de constantes y copias
+                if a1 in const_map:
+                    c['arg1'] = const_map[a1]
+                    a1 = c['arg1']
+                    cambiado = True
+                    self.registrar('Local (Propagacion de constante)', f"Reemplazo {inst.get('arg1')} por constante {a1} en {op}")
+                elif a1 in copy_map:
+                    c['arg1'] = copy_map[a1]
+                    a1 = c['arg1']
+                    cambiado = True
+                    self.registrar('Local (Propagacion de copia)', f"Reemplazo {inst.get('arg1')} por {a1} en {op}")
+
+                if a2 in const_map:
+                    c['arg2'] = const_map[a2]
+                    a2 = c['arg2']
+                    cambiado = True
+                    self.registrar('Local (Propagacion de constante)', f"Reemplazo {inst.get('arg2')} por constante {a2} en {op}")
+                elif a2 in copy_map:
+                    c['arg2'] = copy_map[a2]
+                    a2 = c['arg2']
+                    cambiado = True
+                    self.registrar('Local (Propagacion de copia)', f"Reemplazo {inst.get('arg2')} por {a2} en {op}")
+
+                # 2. Plegado de constantes (Constant Folding)
+                plegado = False
+                if op in ('+', '-', '*', '/') and a1 is not None and a2 is not None:
+                    if re.fullmatch(r'-?\d+', str(a1)) and re.fullmatch(r'-?\d+', str(a2)):
+                        v1 = int(a1)
+                        v2 = int(a2)
+                        res_val = None
+                        if op == '+':
+                            res_val = v1 + v2
+                        elif op == '-':
+                            res_val = v1 - v2
+                        elif op == '*':
+                            res_val = v1 * v2
+                        elif op == '/' and v2 != 0:
+                            res_val = v1 // v2
+
+                        if res_val is not None:
+                            c['op'] = '='
+                            c['arg1'] = str(res_val)
+                            c['arg2'] = None
+                            plegado = True
+                            cambiado = True
+                            self.registrar('Local (Plegado de constantes)', f"{a1} {op} {a2} -> {res_val} en {res}")
+
+                elif op == 'uminus' and a1 is not None:
+                    if re.fullmatch(r'-?\d+', str(a1)):
+                        res_val = -int(a1)
+                        c['op'] = '='
+                        c['arg1'] = str(res_val)
+                        c['arg2'] = None
+                        plegado = True
+                        cambiado = True
+                        self.registrar('Local (Plegado de unario)', f"-({a1}) -> {res_val} en {res}")
+
+                # 3. Simplificaciones algebraicas
+                if not plegado and op in ('+', '-', '*', '/'):
+                    if op == '+' and a2 == '0':
+                        c['op'] = '='
+                        c['arg1'] = a1
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Identidad algebraica)', f"{a1} + 0 -> {a1}")
+                    elif op == '+' and a1 == '0':
+                        c['op'] = '='
+                        c['arg1'] = a2
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Identidad algebraica)', f"0 + {a2} -> {a2}")
+                    elif op == '-' and a2 == '0':
+                        c['op'] = '='
+                        c['arg1'] = a1
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Identidad algebraica)', f"{a1} - 0 -> {a1}")
+                    elif op == '*' and a2 == '1':
+                        c['op'] = '='
+                        c['arg1'] = a1
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Identidad algebraica)', f"{a1} * 1 -> {a1}")
+                    elif op == '*' and a1 == '1':
+                        c['op'] = '='
+                        c['arg1'] = a2
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Identidad algebraica)', f"1 * {a2} -> {a2}")
+                    elif op == '*' and (a1 == '0' or a2 == '0'):
+                        c['op'] = '='
+                        c['arg1'] = '0'
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Anulacion algebraica)', f"{a1} * {a2} -> 0")
+                    elif op == '/' and a2 == '1':
+                        c['op'] = '='
+                        c['arg1'] = a1
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Identidad algebraica)', f"{a1} / 1 -> {a1}")
+                    elif op == '*' and a2 == '2':
+                        c['op'] = '+'
+                        c['arg2'] = a1
+                        cambiado = True
+                        self.registrar('Local (Reduccion de fuerza)', f"{a1} * 2 -> {a1} + {a1}")
+
+                # 4. Eliminacion de subexpresiones comunes locales (CSE)
+                op_actual = c.get('op')
+                a1_actual = c.get('arg1')
+                a2_actual = c.get('arg2')
+                if op_actual in ('+', '-', '*', '/', 'uminus'):
+                    if op_actual in self.OPS_CONMUTATIVAS and a2_actual is not None:
+                        k_a1, k_a2 = sorted([str(a1_actual), str(a2_actual)])
+                    else:
+                        k_a1, k_a2 = str(a1_actual), str(a2_actual) if a2_actual else None
+
+                    expr_key = (op_actual, k_a1, k_a2)
+                    if expr_key in expr_map:
+                        prev_res = expr_map[expr_key]
+                        c['op'] = '='
+                        c['arg1'] = prev_res
+                        c['arg2'] = None
+                        cambiado = True
+                        self.registrar('Local (Eliminacion de subexpresion comun)', f"Reutilizado {prev_res} para {op_actual} {a1_actual} {a2_actual} en {res}")
+                    else:
+                        expr_map[expr_key] = res
+
+                # 5. Mantenimiento de mapas de estado para asignaciones
+                if not es_control and res:
+                    const_map.pop(res, None)
+                    copy_map.pop(res, None)
+                    copy_map = {k: v for k, v in copy_map.items() if v != res}
+                    expr_map = {k: v for k, v in expr_map.items() if k[1] != res and k[2] != res}
+
+                    if c.get('op') == '=':
+                        origen = c.get('arg1')
+                        if origen is not None:
+                            if re.fullmatch(r'-?\d+', str(origen)) or origen in ('verdadero', 'falso') or (str(origen).startswith('"') and str(origen).endswith('"')):
+                                const_map[res] = str(origen)
+                            else:
+                                copy_map[res] = str(origen)
+
+                nuevas.append(c)
+
+            insts = nuevas
+
+        bloque['instrucciones'] = insts
+        return bloque
+
+    # ------------------------------------------------------------------
+    # Eliminacion de temporales muertos (Dead Code Elimination)
+    # ------------------------------------------------------------------
+    def eliminar_temporales_muertos(self, cuadruplos):
+        """Elimina definiciones de temporales que jamas son leidos posteriormente."""
+        cambiado = True
+        actuales = [dict(c) for c in cuadruplos]
+
+        while cambiado:
+            cambiado = False
+            usos = set()
+            for c in actuales:
+                op = c.get('op')
+                for campo in ('arg1', 'arg2'):
+                    val = c.get(campo)
+                    if val:
+                        usos.add(str(val))
+                if op in ('param', 'call'):
+                    if c.get('arg1'):
+                        usos.add(str(c.get('arg1')))
+                if op in ('if', 'ifFalse') or op in self.OPS_INVERSO:
+                    if c.get('arg1'):
+                        usos.add(str(c.get('arg1')))
+                    if c.get('arg2'):
+                        usos.add(str(c.get('arg2')))
+
+            nuevos = []
+            for c in actuales:
+                res = c.get('resultado')
+                op = c.get('op')
+                if (res and res.startswith('t') and re.fullmatch(r't\d+', res) and
+                    res not in self.declarados and
+                    op not in ('param', 'call', 'goto', 'label', 'if', 'ifFalse') and
+                    op not in self.OPS_INVERSO):
+                    if res not in usos:
+                        self.registrar('Local (Codigo muerto)', f"Eliminada asignacion a temporal no leido: {res} = {op} {c.get('arg1')}")
+                        cambiado = True
+                        continue
+                nuevos.append(c)
+            actuales = nuevos
+
+        return actuales
+
+    # ------------------------------------------------------------------
+    # Ciclo de optimizacion completo
+    # ------------------------------------------------------------------
+    def optimizar(self):
+        """Ejecuta las fases de optimizacion y renumeracion."""
+        self.bitacora = []
+        self.pasadas = 1
+
+        # 1. Mirilla inicial
+        cuads = self.optimizar_mirilla(self.cuadruplos_originales)
+
+        # 2. Particion en Bloques Basicos para optimizaciones locales
+        bloques = self.particionar_bloques_basicos(cuads)
+
+        # 3. Optimizaciones locales dentro de cada bloque basico
+        self.pasadas = 2
+        for b in bloques:
+            self.optimizar_bloque_local(b)
+
+        # Reensamblar lista de cuadruplos
+        cuads_opt = []
+        for b in bloques:
+            cuads_opt.extend(b['instrucciones'])
+
+        # 4. Eliminacion de temporales muertos tras CSE y propagacion
+        cuads_opt = self.eliminar_temporales_muertos(cuads_opt)
+
+        # 5. Segunda pasada de mirilla
+        self.pasadas = 3
+        cuads_opt = self.optimizar_mirilla(cuads_opt)
+
+        # 6. Renumeracion final
+        self.cuadruplos_opt = self._renumerar_y_limpiar(cuads_opt)
+        return self.cuadruplos_opt
+
+    def _renumerar_y_limpiar(self, cuadruplos):
+        nuevos = []
+        dirs = {}
+        for idx, c in enumerate(cuadruplos):
+            nuevo = dict(c)
+            nuevo['numero'] = idx + 1
+            nuevos.append(nuevo)
+            for campo in ('arg1', 'arg2', 'resultado'):
+                val = nuevo.get(campo)
+                if val:
+                    if val in self.declarados:
+                        dirs[val] = 'nombre'
+                    elif val.startswith('t') and re.fullmatch(r't\d+', val):
+                        dirs[val] = 'temporal'
+                    elif val.startswith('L') and re.fullmatch(r'L\d+', val):
+                        dirs[val] = 'etiqueta'
+                    elif re.fullmatch(r'-?\d+', val) or val in ('verdadero', 'falso') or (val.startswith('"') and val.endswith('"')):
+                        dirs[val] = 'constante'
+                    else:
+                        dirs[val] = 'nombre'
+
+        self.direcciones_opt = dirs
+        return nuevos
+
+    def estadisticas(self):
+        orig_tot = len(self.cuadruplos_originales)
+        opt_tot = len(self.cuadruplos_opt)
+
+        orig_ejec = sum(1 for c in self.cuadruplos_originales if c.get('op') != 'label')
+        opt_ejec = sum(1 for c in self.cuadruplos_opt if c.get('op') != 'label')
+
+        orig_temp = sum(1 for k, v in self.direcciones_originales.items() if v == 'temporal')
+        opt_temp = sum(1 for k, v in self.direcciones_opt.items() if v == 'temporal')
+
+        orig_etq = sum(1 for k, v in self.direcciones_originales.items() if v == 'etiqueta')
+        opt_etq = sum(1 for k, v in self.direcciones_opt.items() if v == 'etiqueta')
+
+        reduccion_inst = ((orig_tot - opt_tot) / orig_tot * 100) if orig_tot > 0 else 0
+        reduccion_ejec = ((orig_ejec - opt_ejec) / orig_ejec * 100) if orig_ejec > 0 else 0
+
+        return {
+            'orig_tot': orig_tot, 'opt_tot': opt_tot,
+            'orig_ejec': orig_ejec, 'opt_ejec': opt_ejec,
+            'orig_temp': orig_temp, 'opt_temp': opt_temp,
+            'orig_etq': orig_etq, 'opt_etq': opt_etq,
+            'reduccion_inst': reduccion_inst,
+            'reduccion_ejec': reduccion_ejec,
+            'total_optimizaciones': len(self.bitacora)
+        }
+
+    def _texto_tac(self, c):
+        op = c['op']
+        arg1 = c['arg1']
+        arg2 = c['arg2']
+        resultado = c['resultado']
+
+        if op == 'label':
+            return f'{resultado}:'
+        if op == 'goto':
+            return f'goto {resultado}'
+        if op == 'if':
+            return f'if {arg1} goto {resultado}'
+        if op == 'ifFalse':
+            return f'ifFalse {arg1} goto {resultado}'
+        if op in self.OPS_SALTO_RELACIONAL:
+            return f'if {arg1} {op[2:]} {arg2} goto {resultado}'
+        if op == '=':
+            return f'{resultado} = {arg1}'
+        if op == 'uminus':
+            return f'{resultado} = -{arg1}'
+        if op == 'param':
+            return f'param {arg1}'
+        if op == 'call':
+            return f'call {arg1}, {arg2}'
+        return f'{resultado} = {arg1} {op} {arg2}'
+
+    @staticmethod
+    def _mostrar(valor):
+        return '-' if valor is None else str(valor)
+
+    # ------------------------------------------------------------------
+    # Generacion de archivos de salida optimizados
+    # ------------------------------------------------------------------
+    def generar_opt_ic(self, ruta_salida):
+        """Genera el listado legible de codigo de tres direcciones optimizado."""
+        stats = self.estadisticas()
+        temporales = [k for k, v in self.direcciones_opt.items() if v == 'temporal']
+        etiquetas = [k for k, v in self.direcciones_opt.items() if v == 'etiqueta']
+
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write("=" * 78 + "\n")
+            f.write("   CODIGO INTERMEDIO DE TRES DIRECCIONES (TAC) OPTIMIZADO - PF2025\n")
+            f.write("=" * 78 + "\n")
+            f.write(f"Programa: {self.nombre_programa}\n")
+            f.write(f"Instrucciones optimizadas: {len(self.cuadruplos_opt)} "
+                    f"(antes: {stats['orig_tot']}, reduccion: {stats['reduccion_inst']:.1f}%)\n\n")
+            f.write(f"{'Reng.':>5} {'No.':>5}  Instruccion\n")
+            f.write("-" * 78 + "\n")
+            for cuadruplo in self.cuadruplos_opt:
+                f.write(f"{cuadruplo['renglon']:>5} {cuadruplo['numero']:>5}  "
+                        f"{self._texto_tac(cuadruplo)}\n")
+            f.write("=" * 78 + "\n")
+            f.write(f"Temporales: {len(temporales)}; etiquetas: {len(etiquetas)}\n")
+            f.write(f"Optimizaciones aplicadas: {stats['total_optimizaciones']}\n")
+        print(f"[OK] Codigo de tres direcciones optimizado generado: {ruta_salida}")
+
+    def generar_opt_cuad(self, ruta_salida):
+        """Genera la tabla de cuadruplos optimizados y direcciones resultantes."""
+        encabezado = ('No.', 'Op', 'Arg1', 'Arg2', 'Resultado', 'Renglon')
+        filas = [tuple(str(campo) for campo in encabezado)]
+        for cuadruplo in self.cuadruplos_opt:
+            filas.append((
+                str(cuadruplo['numero']),
+                cuadruplo['op'],
+                self._mostrar(cuadruplo['arg1']),
+                self._mostrar(cuadruplo['arg2']),
+                self._mostrar(cuadruplo['resultado']),
+                str(cuadruplo['renglon']),
+            ))
+        anchos = [max(len(fila[i]) for fila in filas) for i in range(len(encabezado))]
+
+        ejecutables = sum(1 for c in self.cuadruplos_opt if c['op'] != 'label')
+        etiquetas = sum(1 for clase in self.direcciones_opt.values() if clase == 'etiqueta')
+        temporales = sum(1 for clase in self.direcciones_opt.values() if clase == 'temporal')
+
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write("=" * 78 + "\n")
+            f.write("         TABLA DE CUADRUPLOS OPTIMIZADOS - PF2025\n")
+            f.write("=" * 78 + "\n")
+            f.write("Formato: (op, arg1, arg2, resultado); '-' = campo no utilizado.\n")
+            f.write(f"Programa: {self.nombre_programa}\n")
+            f.write(f"Total de instrucciones optimizadas: {len(self.cuadruplos_opt)} "
+                    f"({ejecutables} ejecutables, {etiquetas} etiquetas)\n")
+            f.write(f"Temporales resultantes: {temporales}\n")
+            f.write(f"Etiquetas resultantes: {etiquetas}\n\n")
+
+            f.write("--- TABLA DE DIRECCIONES OPTIMIZADA ---\n")
+            filas_direcciones = [('Direccion', 'Tipo')]
+            for tipo in ('nombre', 'constante', 'temporal', 'etiqueta'):
+                for valor, clase in self.direcciones_opt.items():
+                    if clase == tipo:
+                        filas_direcciones.append((valor, clase))
+            anchos_dir = [max(len(fila[i]) for fila in filas_direcciones) for i in range(2)]
+            f.write(f"{'Direccion':<{anchos_dir[0]}}  {'Tipo':<{anchos_dir[1]}}\n")
+            f.write("-" * (sum(anchos_dir) + 2) + "\n")
+            for valor, clase in filas_direcciones[1:]:
+                f.write(f"{valor:<{anchos_dir[0]}}  {clase:<{anchos_dir[1]}}\n")
+
+            f.write("\n--- TABLA DE CUADRUPLOS OPTIMIZADOS ---\n")
+            for fila in filas:
+                f.write('  '.join(fila[i].ljust(anchos[i]) for i in range(len(fila))).rstrip() + '\n')
+            f.write("=" * 78 + "\n")
+        print(f"[OK] Tabla de cuadruplos optimizados generada: {ruta_salida}")
+
+    def generar_opt_reporte(self, ruta_salida):
+        """Genera el reporte integral de optimizacion (.opt) con metricas y analisis."""
+        stats = self.estadisticas()
+
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write("=" * 78 + "\n")
+            f.write("          REPORTE DE OPTIMIZACION DE CODIGO INTERMEDIO - PF2025\n")
+            f.write("=" * 78 + "\n")
+            f.write(f"Programa : {self.nombre_programa}\n")
+            f.write(f"Archivo  : {os.path.basename(ruta_salida)}\n")
+            f.write("=" * 78 + "\n\n")
+
+            f.write("1. RESUMEN DE METRICAS (ANTES vs DESPUES)\n")
+            f.write("-" * 78 + "\n")
+            f.write(f"{'Metrica':<35} {'Original':<12} {'Optimizado':<12} {'Mejora':<12}\n")
+            f.write("-" * 78 + "\n")
+            pct_inst = f'-{stats["reduccion_inst"]:.1f}%'
+            pct_ejec = f'-{stats["reduccion_ejec"]:.1f}%'
+            etq_dif = stats['orig_etq'] - stats['opt_etq']
+            etq_pct = (etq_dif / stats['orig_etq'] * 100) if stats['orig_etq'] else 0
+            str_etq_pct = f'-{etq_pct:.1f}%'
+            dif_temp = stats['orig_temp'] - stats['opt_temp']
+            str_dif_temp = f'{dif_temp} menos' if dif_temp > 0 else '-'
+            f.write(f"{'Instrucciones totales':<35} {stats['orig_tot']:<12} {stats['opt_tot']:<12} {pct_inst:<12}\n")
+            f.write(f"{'Instrucciones ejecutables':<35} {stats['orig_ejec']:<12} {stats['opt_ejec']:<12} {pct_ejec:<12}\n")
+            f.write(f"{'Etiquetas de salto':<35} {stats['orig_etq']:<12} {stats['opt_etq']:<12} {str_etq_pct:<12}\n")
+            f.write(f"{'Temporales utilizados':<35} {stats['orig_temp']:<12} {stats['opt_temp']:<12} {str_dif_temp:<12}\n")
+            f.write(f"{'Total optimizaciones aplicadas':<35} {'-':<12} {stats['total_optimizaciones']:<12} {'-':<12}\n\n")
+
+            f.write("2. BITACORA DETALLADA DE TRANSFORMACIONES APLICADAS\n")
+            f.write("-" * 78 + "\n")
+            for idx, reg in enumerate(self.bitacora, 1):
+                f.write(f"{idx:3d}. [Pasada {reg['pasada']}] {reg['fase']}: {reg['descripcion']}\n")
+            f.write("\n")
+            f.write("=" * 78 + "\n")
+        print(f"[OK] Reporte de optimizacion generado: {ruta_salida}")
+
 def main():
     """
     Funcion principal que ejecuta todo el proceso del analizador:
@@ -1008,8 +2283,18 @@ def main():
     5. Realiza el analisis semantico
     6. Genera progfte.tab
     7. Genera progfte.tok
-    8. Genera progfte.sem
+    8. Genera progfte.sem y progfte.ast.json
+    9. Genera progfte.ic, progfte.cuad y progfte.int (codigo de tres direcciones)
+    10. Genera progfte.trip (triplos)
     """
+    parser = argparse.ArgumentParser(
+        description='Analizador lexico, semantico y generador de codigo intermedio PF2025.')
+    parser.add_argument(
+        '--entrada', help='Archivo fuente PF2025 (por omision: entrada/progfte.txt)')
+    parser.add_argument(
+        '--salida', help='Carpeta de salida (por omision: salida/)')
+    args = parser.parse_args()
+
     print("=" * 70)
     print("    ANALIZADOR LEXICO - LENGUAJE DE PROGRAMACION PF2025")
     print("    Instituto Tecnologico de Cd Guzman")
@@ -1020,13 +2305,27 @@ def main():
     directorio_src = os.path.dirname(os.path.abspath(__file__))
     directorio_proyecto = os.path.dirname(directorio_src)
     carpeta_entrada = os.path.join(directorio_proyecto, 'entrada')
-    carpeta_salida = os.path.join(directorio_proyecto, 'salida')
+    carpeta_salida = (os.path.abspath(args.salida) if args.salida
+                      else os.path.join(directorio_proyecto, 'salida'))
+    archivo_entrada = (os.path.abspath(args.entrada) if args.entrada
+                       else os.path.join(carpeta_entrada, 'progfte.txt'))
+    if not os.path.exists(archivo_entrada):
+        archivo_entrada = os.path.join(carpeta_entrada, 'progfte.txt')
+    if not os.path.exists(archivo_entrada):
+        raise FileNotFoundError('No se encontro progfte.txt en entrada/ ni el archivo indicado')
+    nombre_base = os.path.splitext(os.path.basename(archivo_entrada))[0]
 
-    archivo_entrada = os.path.join(carpeta_entrada, 'progfte.txt')
-    archivo_dep = os.path.join(carpeta_salida, 'progfte.dep')
-    archivo_tab = os.path.join(carpeta_salida, 'progfte.tab')
-    archivo_tok = os.path.join(carpeta_salida, 'progfte.tok')
-    archivo_sem = os.path.join(carpeta_salida, 'progfte.sem')
+    archivo_dep = os.path.join(carpeta_salida, nombre_base + '.dep')
+    archivo_tab = os.path.join(carpeta_salida, nombre_base + '.tab')
+    archivo_tok = os.path.join(carpeta_salida, nombre_base + '.tok')
+    archivo_sem = os.path.join(carpeta_salida, nombre_base + '.sem')
+    archivo_ic = os.path.join(carpeta_salida, nombre_base + '.ic')
+    archivo_cuad = os.path.join(carpeta_salida, nombre_base + '.cuad')
+    archivo_int = os.path.join(carpeta_salida, nombre_base + '.int')
+    archivo_trip = os.path.join(carpeta_salida, nombre_base + '.trip')
+    archivo_opt_ic = os.path.join(carpeta_salida, nombre_base + '.opt.ic')
+    archivo_opt_cuad = os.path.join(carpeta_salida, nombre_base + '.opt.cuad')
+    archivo_opt_rep = os.path.join(carpeta_salida, nombre_base + '.opt')
 
     os.makedirs(carpeta_salida, exist_ok=True)
 
@@ -1066,9 +2365,42 @@ def main():
     print("\n--- PASO 8: Generacion de analisis semantico .sem ---")
     analizador_semantico.generar_sem(archivo_sem)
 
+    # Paso 9: Generar codigo intermedio (TAC, cuadruplos y archivo .int)
+    print("\n--- PASO 9: Generacion de codigo intermedio ---")
+    generador_ci = GeneradorCodigoIntermedio(analizador_semantico.ast)
+    generador_ci.generar()
+    generador_ci.generar_ic(archivo_ic)
+    generador_ci.generar_cuad(archivo_cuad)
+    generador_ci.generar_int(archivo_int)
+    generador_ci.generar_trip(archivo_trip)
+
+    # Paso 10: Optimizacion de codigo intermedio
+    print("\n--- PASO 10: Optimizacion de codigo intermedio ---")
+    optimizador = OptimizadorCodigoIntermedio(
+        generador_ci.cuadruplos,
+        generador_ci.direcciones,
+        generador_ci.declarados,
+        generador_ci.nombre_programa
+    )
+    optimizador.optimizar()
+    optimizador.generar_opt_ic(archivo_opt_ic)
+    optimizador.generar_opt_cuad(archivo_opt_cuad)
+    optimizador.generar_opt_reporte(archivo_opt_rep)
+
     # Mostrar resultados
     print("\n--- RESULTADOS ---")
     analizador.mostrar_resultados()
+
+    stats_opt = optimizador.estadisticas()
+    print("\n" + "=" * 70)
+    print("           RESUMEN DE OPTIMIZACION")
+    print("=" * 70)
+    print(f"    Instrucciones TAC : {stats_opt['orig_tot']} -> {stats_opt['opt_tot']} (reduccion: {stats_opt['reduccion_inst']:.1f}%)")
+    print(f"    Inst. Ejecutables : {stats_opt['orig_ejec']} -> {stats_opt['opt_ejec']} (reduccion: {stats_opt['reduccion_ejec']:.1f}%)")
+    print(f"    Etiquetas         : {stats_opt['orig_etq']} -> {stats_opt['opt_etq']}")
+    print(f"    Temporales        : {stats_opt['orig_temp']} -> {stats_opt['opt_temp']}")
+    print(f"    Transformaciones  : {stats_opt['total_optimizaciones']} aplicadas")
+    print("=" * 70)
 
     errores = _errores_unificados(analizador.errores, analizador_semantico.errores)
     print("\n" + "=" * 70)

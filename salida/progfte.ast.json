@@ -33,7 +33,7 @@
     {
       "clase": "Declaracion",
       "lexema": "nombreUsuario",
-      "renglon": 6,
+      "renglon": 7,
       "columna": 5,
       "tipo": "cad",
       "ambito": "global"
@@ -41,7 +41,7 @@
     {
       "clase": "Declaracion",
       "lexema": "esValido",
-      "renglon": 7,
+      "renglon": 8,
       "columna": 6,
       "tipo": "bool",
       "ambito": "global"
@@ -49,7 +49,7 @@
     {
       "clase": "Declaracion",
       "lexema": "terminado",
-      "renglon": 7,
+      "renglon": 8,
       "columna": 16,
       "tipo": "bool",
       "ambito": "global"
@@ -59,13 +59,13 @@
     {
       "clase": "Llamada",
       "lexema": "impcad",
-      "renglon": 10,
+      "renglon": 11,
       "columna": 1,
       "tipo": null,
       "argumento": {
         "clase": "Literal",
         "lexema": "\"Ingrese el primer numero\"",
-        "renglon": 10,
+        "renglon": 11,
         "columna": 8,
         "tipo": "cad",
         "valor": null
@@ -74,13 +74,13 @@
     {
       "clase": "Llamada",
       "lexema": "leerdig",
-      "renglon": 11,
+      "renglon": 12,
       "columna": 1,
       "tipo": null,
       "argumento": {
         "clase": "Variable",
         "lexema": "a",
-        "renglon": 11,
+        "renglon": 12,
         "columna": 9,
         "tipo": "ent",
         "valor": null
@@ -89,13 +89,13 @@
     {
       "clase": "Llamada",
       "lexema": "impcad",
-      "renglon": 12,
+      "renglon": 13,
       "columna": 1,
       "tipo": null,
       "argumento": {
         "clase": "Literal",
         "lexema": "\"Ingrese el segundo numero\"",
-        "renglon": 12,
+        "renglon": 13,
         "columna": 8,
         "tipo": "cad",
         "valor": null
@@ -104,13 +104,13 @@
     {
       "clase": "Llamada",
       "lexema": "leerdig",
-      "renglon": 13,
+      "renglon": 14,
       "columna": 1,
       "tipo": null,
       "argumento": {
         "clase": "Variable",
         "lexema": "nombreUsuario",
-        "renglon": 13,
+        "renglon": 14,
         "columna": 9,
         "tipo": "cad",
         "valor": null
@@ -119,13 +119,13 @@
     {
       "clase": "Asignacion",
       "lexema": "a",
-      "renglon": 15,
+      "renglon": 16,
       "columna": 1,
       "tipo": "ent",
       "expresion": {
         "clase": "Literal",
         "lexema": "10",
-        "renglon": 15,
+        "renglon": 16,
         "columna": 6,
         "tipo": "ent",
         "valor": 10
@@ -134,13 +134,13 @@
     {
       "clase": "Asignacion",
       "lexema": "b",
-      "renglon": 16,
+      "renglon": 17,
       "columna": 1,
       "tipo": "ent",
       "expresion": {
         "clase": "Literal",
         "lexema": "2",
-        "renglon": 16,
+        "renglon": 17,
         "columna": 6,
         "tipo": "ent",
         "valor": 2
@@ -149,64 +149,166 @@
     {
       "clase": "Asignacion",
       "lexema": "resultado",
-      "renglon": 18,
+      "renglon": 19,
       "columna": 1,
       "tipo": "ent",
       "expresion": {
         "clase": "Binario",
         "lexema": "+",
-        "renglon": 18,
-        "columna": 16,
+        "renglon": 19,
+        "columna": 39,
         "tipo": "ent",
         "hijos": [
           {
-            "clase": "Variable",
-            "lexema": "a",
-            "renglon": 18,
-            "columna": 14,
+            "clase": "Binario",
+            "lexema": "-",
+            "renglon": 19,
+            "columna": 26,
             "tipo": "ent",
-            "valor": 10
+            "hijos": [
+              {
+                "clase": "Binario",
+                "lexema": "*",
+                "renglon": 19,
+                "columna": 16,
+                "tipo": "ent",
+                "hijos": [
+                  {
+                    "clase": "Literal",
+                    "lexema": "4",
+                    "renglon": 19,
+                    "columna": 14,
+                    "tipo": "ent",
+                    "valor": 4
+                  },
+                  {
+                    "clase": "Grupo",
+                    "lexema": "(",
+                    "renglon": 19,
+                    "columna": 18,
+                    "tipo": "ent",
+                    "expresion": {
+                      "clase": "Binario",
+                      "lexema": "+",
+                      "renglon": 19,
+                      "columna": 21,
+                      "tipo": "ent",
+                      "hijos": [
+                        {
+                          "clase": "Variable",
+                          "lexema": "a",
+                          "renglon": 19,
+                          "columna": 19,
+                          "tipo": "ent",
+                          "valor": 10
+                        },
+                        {
+                          "clase": "Variable",
+                          "lexema": "b",
+                          "renglon": 19,
+                          "columna": 23,
+                          "tipo": "ent",
+                          "valor": 2
+                        }
+                      ],
+                      "valor": 12
+                    },
+                    "valor": 12
+                  }
+                ],
+                "valor": 48
+              },
+              {
+                "clase": "Binario",
+                "lexema": "/",
+                "renglon": 19,
+                "columna": 29,
+                "tipo": "ent",
+                "hijos": [
+                  {
+                    "clase": "Literal",
+                    "lexema": "5",
+                    "renglon": 19,
+                    "columna": 28,
+                    "tipo": "ent",
+                    "valor": 5
+                  },
+                  {
+                    "clase": "Grupo",
+                    "lexema": "(",
+                    "renglon": 19,
+                    "columna": 31,
+                    "tipo": "ent",
+                    "expresion": {
+                      "clase": "Binario",
+                      "lexema": "+",
+                      "renglon": 19,
+                      "columna": 34,
+                      "tipo": "ent",
+                      "hijos": [
+                        {
+                          "clase": "Variable",
+                          "lexema": "a",
+                          "renglon": 19,
+                          "columna": 32,
+                          "tipo": "ent",
+                          "valor": 10
+                        },
+                        {
+                          "clase": "Variable",
+                          "lexema": "b",
+                          "renglon": 19,
+                          "columna": 36,
+                          "tipo": "ent",
+                          "valor": 2
+                        }
+                      ],
+                      "valor": 12
+                    },
+                    "valor": 12
+                  }
+                ],
+                "valor": 0
+              }
+            ],
+            "valor": 48
           },
           {
-            "clase": "Variable",
-            "lexema": "b",
-            "renglon": 18,
-            "columna": 18,
+            "clase": "Grupo",
+            "lexema": "(",
+            "renglon": 19,
+            "columna": 41,
             "tipo": "ent",
-            "valor": 2
+            "expresion": {
+              "clase": "Binario",
+              "lexema": "+",
+              "renglon": 19,
+              "columna": 44,
+              "tipo": "ent",
+              "hijos": [
+                {
+                  "clase": "Variable",
+                  "lexema": "b",
+                  "renglon": 19,
+                  "columna": 42,
+                  "tipo": "ent",
+                  "valor": 2
+                },
+                {
+                  "clase": "Variable",
+                  "lexema": "a",
+                  "renglon": 19,
+                  "columna": 46,
+                  "tipo": "ent",
+                  "valor": 10
+                }
+              ],
+              "valor": 12
+            },
+            "valor": 12
           }
         ],
-        "valor": 12
-      }
-    },
-    {
-      "clase": "Llamada",
-      "lexema": "impcad",
-      "renglon": 19,
-      "columna": 1,
-      "tipo": null,
-      "argumento": {
-        "clase": "Literal",
-        "lexema": "\"El resultado de la suma es:\"",
-        "renglon": 19,
-        "columna": 8,
-        "tipo": "cad",
-        "valor": null
-      }
-    },
-    {
-      "clase": "Llamada",
-      "lexema": "impdig",
-      "renglon": 20,
-      "columna": 1,
-      "tipo": null,
-      "argumento": {
-        "clase": "Variable",
-        "lexema": "resultado",
-        "renglon": 20,
-        "columna": 8,
-        "tipo": "ent",
-        "valor": 12
+        "valor": 60
       }
     },
     {
@@ -217,7 +319,7 @@
       "tipo": "ent",
       "expresion": {
         "clase": "Binario",
-        "lexema": "*",
+        "lexema": "+",
         "renglon": 21,
         "columna": 16,
         "tipo": "ent",
@@ -239,7 +341,7 @@
             "valor": 2
           }
         ],
-        "valor": 20
+        "valor": 12
       }
     },
     {
@@ -250,7 +352,7 @@
       "tipo": null,
       "argumento": {
         "clase": "Literal",
-        "lexema": "\"El resultado de la multiplicacion es:\"",
+        "lexema": "\"El resultado de la suma es:\"",
         "renglon": 22,
         "columna": 8,
         "tipo": "cad",
@@ -269,7 +371,7 @@
         "renglon": 23,
         "columna": 8,
         "tipo": "ent",
-        "valor": 20
+        "valor": 12
       }
     },
     {
@@ -280,7 +382,7 @@
       "tipo": "ent",
       "expresion": {
         "clase": "Binario",
-        "lexema": "-",
+        "lexema": "*",
         "renglon": 24,
         "columna": 16,
         "tipo": "ent",
@@ -302,7 +404,7 @@
             "valor": 2
           }
         ],
-        "valor": 8
+        "valor": 20
       }
     },
     {
@@ -313,7 +415,7 @@
       "tipo": null,
       "argumento": {
         "clase": "Literal",
-        "lexema": "\"El resultado de la resta es:\"",
+        "lexema": "\"El resultado de la multiplicacion es:\"",
         "renglon": 25,
         "columna": 8,
         "tipo": "cad",
@@ -332,7 +434,7 @@
         "renglon": 26,
         "columna": 8,
         "tipo": "ent",
-        "valor": 8
+        "valor": 20
       }
     },
     {
@@ -343,7 +445,7 @@
       "tipo": "ent",
       "expresion": {
         "clase": "Binario",
-        "lexema": "/",
+        "lexema": "-",
         "renglon": 27,
         "columna": 16,
         "tipo": "ent",
@@ -365,78 +467,19 @@
             "valor": 2
           }
         ],
-        "valor": 5
-      }
-    },
-    {
-      "clase": "Asignacion",
-      "lexema": "resultado",
-      "renglon": 29,
-      "columna": 1,
-      "tipo": "ent",
-      "expresion": {
-        "clase": "Binario",
-        "lexema": "/",
-        "renglon": 29,
-        "columna": 16,
-        "tipo": "ent",
-        "hijos": [
-          {
-            "clase": "Variable",
-            "lexema": "a",
-            "renglon": 29,
-            "columna": 14,
-            "tipo": "ent",
-            "valor": 10
-          },
-          {
-            "clase": "Grupo",
-            "lexema": "(",
-            "renglon": 29,
-            "columna": 18,
-            "tipo": "ent",
-            "expresion": {
-              "clase": "Binario",
-              "lexema": "-",
-              "renglon": 29,
-              "columna": 21,
-              "tipo": "ent",
-              "hijos": [
-                {
-                  "clase": "Variable",
-                  "lexema": "b",
-                  "renglon": 29,
-                  "columna": 19,
-                  "tipo": "ent",
-                  "valor": 2
-                },
-                {
-                  "clase": "Literal",
-                  "lexema": "2",
-                  "renglon": 29,
-                  "columna": 23,
-                  "tipo": "ent",
-                  "valor": 2
-                }
-              ],
-              "valor": 0
-            },
-            "valor": 0
-          }
-        ],
-        "valor": null
+        "valor": 8
       }
     },
     {
       "clase": "Llamada",
       "lexema": "impcad",
-      "renglon": 31,
+      "renglon": 28,
       "columna": 1,
       "tipo": null,
       "argumento": {
         "clase": "Literal",
-        "lexema": "\"El resultado de la division es:\"",
-        "renglon": 31,
+        "lexema": "\"El resultado de la resta es:\"",
+        "renglon": 28,
         "columna": 8,
         "tipo": "cad",
         "valor": null
@@ -445,28 +488,91 @@
     {
       "clase": "Llamada",
       "lexema": "impdig",
-      "renglon": 32,
+      "renglon": 29,
       "columna": 1,
       "tipo": null,
       "argumento": {
         "clase": "Variable",
         "lexema": "resultado",
-        "renglon": 32,
+        "renglon": 29,
         "columna": 8,
         "tipo": "ent",
+        "valor": 8
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "resultado",
+      "renglon": 30,
+      "columna": 1,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Binario",
+        "lexema": "/",
+        "renglon": 30,
+        "columna": 16,
+        "tipo": "ent",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "a",
+            "renglon": 30,
+            "columna": 14,
+            "tipo": "ent",
+            "valor": 10
+          },
+          {
+            "clase": "Variable",
+            "lexema": "b",
+            "renglon": 30,
+            "columna": 18,
+            "tipo": "ent",
+            "valor": 2
+          }
+        ],
+        "valor": 5
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 33,
+      "columna": 1,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"El resultado de la division es:\"",
+        "renglon": 33,
+        "columna": 8,
+        "tipo": "cad",
         "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 34,
+      "columna": 1,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "resultado",
+        "renglon": 34,
+        "columna": 8,
+        "tipo": "ent",
+        "valor": 5
       }
     },
     {
       "clase": "Asignacion",
       "lexema": "esValido",
-      "renglon": 34,
+      "renglon": 36,
       "columna": 1,
       "tipo": "bool",
       "expresion": {
         "clase": "Literal",
         "lexema": "verdadero",
-        "renglon": 34,
+        "renglon": 36,
         "columna": 13,
         "tipo": "bool",
         "valor": null
@@ -475,13 +581,13 @@
     {
       "clase": "Asignacion",
       "lexema": "terminado",
-      "renglon": 35,
+      "renglon": 37,
       "columna": 1,
       "tipo": "bool",
       "expresion": {
         "clase": "Literal",
         "lexema": "falso",
-        "renglon": 35,
+        "renglon": 37,
         "columna": 14,
         "tipo": "bool",
         "valor": null
@@ -490,20 +596,20 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 37,
+      "renglon": 39,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": "==",
-        "renglon": 37,
+        "renglon": 39,
         "columna": 6,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "a",
-            "renglon": 37,
+            "renglon": 39,
             "columna": 4,
             "tipo": "ent",
             "valor": 10
@@ -511,7 +617,7 @@
           {
             "clase": "Variable",
             "lexema": "b",
-            "renglon": 37,
+            "renglon": 39,
             "columna": 9,
             "tipo": "ent",
             "valor": 2
@@ -523,13 +629,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 38,
+          "renglon": 40,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"Los numeros son iguales\"",
-            "renglon": 38,
+            "renglon": 40,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -540,13 +646,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 40,
+          "renglon": 42,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"Los numeros son diferentes\"",
-            "renglon": 40,
+            "renglon": 42,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -557,20 +663,20 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 42,
+      "renglon": 44,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": "!=",
-        "renglon": 42,
+        "renglon": 44,
         "columna": 6,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "a",
-            "renglon": 42,
+            "renglon": 44,
             "columna": 4,
             "tipo": "ent",
             "valor": 10
@@ -578,7 +684,7 @@
           {
             "clase": "Variable",
             "lexema": "b",
-            "renglon": 42,
+            "renglon": 44,
             "columna": 9,
             "tipo": "ent",
             "valor": 2
@@ -590,13 +696,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 43,
+          "renglon": 45,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"Los numeros son diferentes\"",
-            "renglon": 43,
+            "renglon": 45,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -608,20 +714,20 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 45,
+      "renglon": 47,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": ">",
-        "renglon": 45,
+        "renglon": 47,
         "columna": 6,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "a",
-            "renglon": 45,
+            "renglon": 47,
             "columna": 4,
             "tipo": "ent",
             "valor": 10
@@ -629,7 +735,7 @@
           {
             "clase": "Variable",
             "lexema": "b",
-            "renglon": 45,
+            "renglon": 47,
             "columna": 8,
             "tipo": "ent",
             "valor": 2
@@ -641,13 +747,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 46,
+          "renglon": 48,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"El primer numero es mayor\"",
-            "renglon": 46,
+            "renglon": 48,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -659,20 +765,20 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 48,
+      "renglon": 50,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": "<",
-        "renglon": 48,
+        "renglon": 50,
         "columna": 6,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "a",
-            "renglon": 48,
+            "renglon": 50,
             "columna": 4,
             "tipo": "ent",
             "valor": 10
@@ -680,7 +786,7 @@
           {
             "clase": "Variable",
             "lexema": "b",
-            "renglon": 48,
+            "renglon": 50,
             "columna": 8,
             "tipo": "ent",
             "valor": 2
@@ -692,13 +798,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 49,
+          "renglon": 51,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"El segundo numero es mayor\"",
-            "renglon": 49,
+            "renglon": 51,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -710,20 +816,20 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 51,
+      "renglon": 53,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": ">=",
-        "renglon": 51,
+        "renglon": 53,
         "columna": 6,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "a",
-            "renglon": 51,
+            "renglon": 53,
             "columna": 4,
             "tipo": "ent",
             "valor": 10
@@ -731,7 +837,7 @@
           {
             "clase": "Variable",
             "lexema": "b",
-            "renglon": 51,
+            "renglon": 53,
             "columna": 9,
             "tipo": "ent",
             "valor": 2
@@ -743,13 +849,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 52,
+          "renglon": 54,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"El primer numero es mayor o igual\"",
-            "renglon": 52,
+            "renglon": 54,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -761,20 +867,20 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 54,
+      "renglon": 56,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": "<=",
-        "renglon": 54,
+        "renglon": 56,
         "columna": 6,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "a",
-            "renglon": 54,
+            "renglon": 56,
             "columna": 4,
             "tipo": "ent",
             "valor": 10
@@ -782,7 +888,7 @@
           {
             "clase": "Variable",
             "lexema": "b",
-            "renglon": 54,
+            "renglon": 56,
             "columna": 9,
             "tipo": "ent",
             "valor": 2
@@ -794,13 +900,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 55,
+          "renglon": 57,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"El segundo numero es mayor o igual\"",
-            "renglon": 55,
+            "renglon": 57,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -812,27 +918,27 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 58,
+      "renglon": 60,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": "y",
-        "renglon": 58,
+        "renglon": 60,
         "columna": 10,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Binario",
             "lexema": ">",
-            "renglon": 58,
+            "renglon": 60,
             "columna": 6,
             "tipo": "bool",
             "hijos": [
               {
                 "clase": "Variable",
                 "lexema": "a",
-                "renglon": 58,
+                "renglon": 60,
                 "columna": 4,
                 "tipo": "ent",
                 "valor": 10
@@ -840,7 +946,7 @@
               {
                 "clase": "Variable",
                 "lexema": "b",
-                "renglon": 58,
+                "renglon": 60,
                 "columna": 8,
                 "tipo": "ent",
                 "valor": 2
@@ -851,14 +957,14 @@
           {
             "clase": "Binario",
             "lexema": ">",
-            "renglon": 58,
+            "renglon": 60,
             "columna": 14,
             "tipo": "bool",
             "hijos": [
               {
                 "clase": "Variable",
                 "lexema": "b",
-                "renglon": 58,
+                "renglon": 60,
                 "columna": 12,
                 "tipo": "ent",
                 "valor": 2
@@ -866,7 +972,7 @@
               {
                 "clase": "Literal",
                 "lexema": "0",
-                "renglon": 58,
+                "renglon": 60,
                 "columna": 16,
                 "tipo": "ent",
                 "valor": 0
@@ -881,13 +987,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 59,
+          "renglon": 61,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"a es mayor y b es positivo\"",
-            "renglon": 59,
+            "renglon": 61,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -899,27 +1005,27 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 61,
+      "renglon": 63,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": "o",
-        "renglon": 61,
+        "renglon": 63,
         "columna": 11,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Binario",
             "lexema": "==",
-            "renglon": 61,
+            "renglon": 63,
             "columna": 6,
             "tipo": "bool",
             "hijos": [
               {
                 "clase": "Variable",
                 "lexema": "a",
-                "renglon": 61,
+                "renglon": 63,
                 "columna": 4,
                 "tipo": "ent",
                 "valor": 10
@@ -927,7 +1033,7 @@
               {
                 "clase": "Variable",
                 "lexema": "b",
-                "renglon": 61,
+                "renglon": 63,
                 "columna": 9,
                 "tipo": "ent",
                 "valor": 2
@@ -938,14 +1044,14 @@
           {
             "clase": "Binario",
             "lexema": "==",
-            "renglon": 61,
+            "renglon": 63,
             "columna": 15,
             "tipo": "bool",
             "hijos": [
               {
                 "clase": "Variable",
                 "lexema": "b",
-                "renglon": 61,
+                "renglon": 63,
                 "columna": 13,
                 "tipo": "ent",
                 "valor": 2
@@ -953,7 +1059,7 @@
               {
                 "clase": "Literal",
                 "lexema": "0",
-                "renglon": 61,
+                "renglon": 63,
                 "columna": 18,
                 "tipo": "ent",
                 "valor": 0
@@ -968,13 +1074,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 62,
+          "renglon": 64,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"a es igual a b o b es cero\"",
-            "renglon": 62,
+            "renglon": 64,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -986,20 +1092,20 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 64,
+      "renglon": 66,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Unario",
         "lexema": "no",
-        "renglon": 64,
+        "renglon": 66,
         "columna": 4,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "esValido",
-            "renglon": 64,
+            "renglon": 66,
             "columna": 7,
             "tipo": "bool",
             "valor": null
@@ -1011,13 +1117,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 65,
+          "renglon": 67,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"esValido es falso\"",
-            "renglon": 65,
+            "renglon": 67,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -1029,27 +1135,27 @@
     {
       "clase": "Si",
       "lexema": "si",
-      "renglon": 67,
+      "renglon": 69,
       "columna": 1,
       "tipo": null,
       "condicion": {
         "clase": "Binario",
         "lexema": "y",
-        "renglon": 67,
+        "renglon": 69,
         "columna": 17,
         "tipo": "bool",
         "hijos": [
           {
             "clase": "Unario",
             "lexema": "no",
-            "renglon": 67,
+            "renglon": 69,
             "columna": 4,
             "tipo": "bool",
             "hijos": [
               {
                 "clase": "Variable",
                 "lexema": "terminado",
-                "renglon": 67,
+                "renglon": 69,
                 "columna": 7,
                 "tipo": "bool",
                 "valor": null
@@ -1060,14 +1166,14 @@
           {
             "clase": "Binario",
             "lexema": ">",
-            "renglon": 67,
+            "renglon": 69,
             "columna": 21,
             "tipo": "bool",
             "hijos": [
               {
                 "clase": "Variable",
                 "lexema": "a",
-                "renglon": 67,
+                "renglon": 69,
                 "columna": 19,
                 "tipo": "ent",
                 "valor": 10
@@ -1075,7 +1181,7 @@
               {
                 "clase": "Literal",
                 "lexema": "0",
-                "renglon": 67,
+                "renglon": 69,
                 "columna": 23,
                 "tipo": "ent",
                 "valor": 0
@@ -1090,13 +1196,13 @@
         {
           "clase": "Llamada",
           "lexema": "impcad",
-          "renglon": 68,
+          "renglon": 70,
           "columna": 5,
           "tipo": null,
           "argumento": {
             "clase": "Literal",
             "lexema": "\"El programa continua\"",
-            "renglon": 68,
+            "renglon": 70,
             "columna": 12,
             "tipo": "cad",
             "valor": null
@@ -1108,42 +1214,12 @@
     {
       "clase": "Llamada",
       "lexema": "impcad",
-      "renglon": 71,
-      "columna": 1,
-      "tipo": null,
-      "argumento": {
-        "clase": "Literal",
-        "lexema": "\"Ingrese su nombre:\"",
-        "renglon": 71,
-        "columna": 8,
-        "tipo": "cad",
-        "valor": null
-      }
-    },
-    {
-      "clase": "Llamada",
-      "lexema": "leercad",
-      "renglon": 72,
-      "columna": 1,
-      "tipo": null,
-      "argumento": {
-        "clase": "Variable",
-        "lexema": "nombreUsuario",
-        "renglon": 72,
-        "columna": 9,
-        "tipo": "cad",
-        "valor": null
-      }
-    },
-    {
-      "clase": "Llamada",
-      "lexema": "impcad",
       "renglon": 73,
       "columna": 1,
       "tipo": null,
       "argumento": {
         "clase": "Literal",
-        "lexema": "\"Hola usuario:\"",
+        "lexema": "\"Ingrese su nombre:\"",
         "renglon": 73,
         "columna": 8,
         "tipo": "cad",
@@ -1152,7 +1228,7 @@
     },
     {
       "clase": "Llamada",
-      "lexema": "impcad",
+      "lexema": "leercad",
       "renglon": 74,
       "columna": 1,
       "tipo": null,
@@ -1160,6 +1236,36 @@
         "clase": "Variable",
         "lexema": "nombreUsuario",
         "renglon": 74,
+        "columna": 9,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 75,
+      "columna": 1,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"Hola usuario:\"",
+        "renglon": 75,
+        "columna": 8,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 76,
+      "columna": 1,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "nombreUsuario",
+        "renglon": 76,
         "columna": 8,
         "tipo": "cad",
         "valor": null
@@ -1168,20 +1274,20 @@
     {
       "clase": "Asignacion",
       "lexema": "resultado",
-      "renglon": 75,
+      "renglon": 77,
       "columna": 1,
       "tipo": "ent",
       "expresion": {
         "clase": "Binario",
         "lexema": "+",
-        "renglon": 75,
+        "renglon": 77,
         "columna": 16,
         "tipo": "ent",
         "hijos": [
           {
             "clase": "Variable",
             "lexema": "a",
-            "renglon": 75,
+            "renglon": 77,
             "columna": 14,
             "tipo": "ent",
             "valor": 10
@@ -1189,7 +1295,7 @@
           {
             "clase": "Variable",
             "lexema": "b",
-            "renglon": 75,
+            "renglon": 77,
             "columna": 18,
             "tipo": "ent",
             "valor": 2

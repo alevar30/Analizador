@@ -1,8 +1,3 @@
-; ==========================================================================
-;   CODIGO OBJETO ENSAMBLADOR x8086 (MASM/TASM/EMU8086) - PF2025
-;   Programa: EjemploCalculadora
-;   ADVERTENCIA: El fuente reporto 1 error(es) previo(s); revise el archivo .sem/.tok.
-; ==========================================================================
 .MODEL SMALL
 .STACK 100h
 

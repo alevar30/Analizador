@@ -1,7 +1,3 @@
-; ==========================================================================
-;   CODIGO OBJETO ENSAMBLADOR x8086 (MASM/TASM/EMU8086) - PF2025
-;   Programa: EjemploCodigoIntermedio
-; ==========================================================================
 .MODEL SMALL
 .STACK 100h
 

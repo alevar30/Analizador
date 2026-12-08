@@ -2310,12 +2310,11 @@ class GeneradorCodigoObjeto:
     ARIT_BINARIAS = {'+', '-', '*', '/'}
 
     def __init__(self, cuadruplos, direcciones, tabla_simbolos,
-                 nombre_programa='(sin nombre)', errores_compilacion=None):
+                 nombre_programa='(sin nombre)'):
         self.cuadruplos = [dict(c) for c in (cuadruplos or [])]
         self.direcciones = dict(direcciones or {})
         self.tabla_simbolos = dict(tabla_simbolos or {})
         self.nombre_programa = nombre_programa
-        self.errores_compilacion = list(errores_compilacion or [])
 
         self.tipos_dir = {}
         self.mapa_vars = {}
@@ -2779,13 +2778,6 @@ class GeneradorCodigoObjeto:
 
     def _ensamblar_documento(self):
         out = []
-        out.append('; ' + '=' * 74)
-        out.append(f';   CODIGO OBJETO ENSAMBLADOR x8086 (MASM/TASM/EMU8086) - PF2025')
-        out.append(f';   Programa: {self.nombre_programa}')
-        if self.errores_compilacion:
-            out.append(f';   ADVERTENCIA: El fuente reporto {len(self.errores_compilacion)} '
-                       f'error(es) previo(s); revise el archivo .sem/.tok.')
-        out.append('; ' + '=' * 74)
         out.append('.MODEL SMALL')
         out.append('.STACK 100h')
         out.append('')
@@ -3260,7 +3252,6 @@ def main():
         optimizador.direcciones_opt,
         analizador_semantico.tabla_simbolos,
         optimizador.nombre_programa,
-        errores_compilacion=errores,
     )
     generador_obj.generar()
     generador_obj.generar_asm(archivo_asm)

@@ -13,32 +13,9 @@ Instrucciones totales               35           24           -31.4%
 Instrucciones ejecutables           26           20           -23.1%      
 Etiquetas de salto                  9            4            -55.6%      
 Temporales utilizados               8            6            2 menos     
-Bloques basicos en CFG              -            9            -           
 Total optimizaciones aplicadas      -            18           -           
 
-2. GRAFO DE FLUJO DE CONTROL (CFG) Y BLOQUES BASICOS
-------------------------------------------------------------------------------
-Bloque   Insts    Predecesores       Sucesores          Resumen               
-------------------------------------------------------------------------------
-B1       5        (inicio)           B2, B3             if<=, *, +            
-B2       3        B1                 B4                 -, =, goto            
-B3       3        B1                 B4                 -, =, label           
-B4       2        B2, B3             B5                 =, label              
-B5       2        B4, B7, B8         B6, B9             if<=, label           
-B6       1        B5                 B7, B9             ifFalse               
-B7       3        B6                 B5, B8             if!=, -, =            
-B8       2        B7                 B5                 =, goto               
-B9       3        B5, B6             (fin)              param, call, label    
-
-3. DETECCION DE CICLOS E INVARIANTES
-------------------------------------------------------------------------------
-   Ciclo 1: Arista de retroceso B7 -> B5 (Cabecera: B5, Cola: B7)
-            Bloques constituyentes: B5, B6, B7
-   Ciclo 2: Arista de retroceso B8 -> B5 (Cabecera: B5, Cola: B8)
-            Bloques constituyentes: B5, B6, B7, B8
-   No se detectaron expresiones invariantes candidatas a movimiento (hoisting).
-
-4. BITACORA DETALLADA DE TRANSFORMACIONES APLICADAS
+2. BITACORA DETALLADA DE TRANSFORMACIONES APLICADAS
 ------------------------------------------------------------------------------
   1. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if> sobre salto a if<= goto L2
   2. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L1
@@ -59,12 +36,4 @@ B9       3        B5, B6             (fin)              param, call, label
  17. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t3 = = t1
  18. [Pasada 2] Local (Codigo muerto): Eliminada asignacion a temporal no leido: t4 = = t2
 
-5. EVALUACION DE COSTOS DE EJECUCION
-------------------------------------------------------------------------------
-   - Memoria (.text): Se redujo el total de instrucciones en un 31.4%,
-     disminuyendo la huella estatica y mejorando la tasa de aciertos en I-Cache.
-   - Registros: Al reducir temporales intermedios y simplificar bifurcaciones,
-     se disminuye la presion de registros y se previene el derrame (spilling) a pila.
-   - Bifurcaciones: Se eliminaron 5 etiquetas/saltos superfluos,
-     reduciendo penalizaciones por prediccion de saltos (branch misprediction).
 ==============================================================================

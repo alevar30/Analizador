@@ -2273,6 +2273,868 @@ class OptimizadorCodigoIntermedio:
             f.write("=" * 78 + "\n")
         print(f"[OK] Reporte de optimizacion generado: {ruta_salida}")
 
+
+# ===========================================================================
+# GENERADOR DE CODIGO OBJETO (ENSAMBLADOR x8086) - LENGUAJE PF2025
+# ===========================================================================
+
+class GeneradorCodigoObjeto:
+    """Traduce los cuadruplos optimizados a ensamblador x8086 (MASM/TASM/EMU8086).
+
+    Modelo de memoria:
+      - .MODEL SMALL / .STACK 100h / .DATA / .CODE (modo real DOS 16 bits).
+      - Variables 'ent' y 'bool' como palabras de 16 bits con signo (DW).
+      - Variables 'cad' como apuntadores de 16 bits (DW) a buffers de 256 bytes.
+      - Temporales asignados en .DATA (DW) con cache de acumulador AX por bloque.
+      - Entrada/salida implementada mediante interrupcion DOS INT 21h.
+    """
+
+    SALTO_INVERSO = {
+        'if==': 'JNE',
+        'if!=': 'JE',
+        'if>':  'JLE',
+        'if<':  'JGE',
+        'if>=': 'JL',
+        'if<=': 'JG',
+    }
+
+    SALTO_REL_VALOR = {
+        '==': 'JE',
+        '!=': 'JNE',
+        '>':  'JG',
+        '<':  'JL',
+        '>=': 'JGE',
+        '<=': 'JLE',
+    }
+
+    ARIT_BINARIAS = {'+', '-', '*', '/'}
+
+    def __init__(self, cuadruplos, direcciones, tabla_simbolos,
+                 nombre_programa='(sin nombre)', errores_compilacion=None):
+        self.cuadruplos = [dict(c) for c in (cuadruplos or [])]
+        self.direcciones = dict(direcciones or {})
+        self.tabla_simbolos = dict(tabla_simbolos or {})
+        self.nombre_programa = nombre_programa
+        self.errores_compilacion = list(errores_compilacion or [])
+
+        self.tipos_dir = {}
+        self.mapa_vars = {}
+        self.mapa_bufs = {}
+        self.mapa_temps = {}
+        self.mapa_etqs = {}
+        self.mapa_cadenas = {}
+        self.cadenas_ordenadas = []
+
+        self.lineas_codigo = []
+        self.lineas_asm = []
+        self.advertencias = []
+        self.requiere = set()  # helpers necesarios: PRINT_INT, PRINT_STR, etc.
+
+        self._contador_aux = 0
+        self._ax_contiene = set()
+        self._usados_ci = {
+            'main', '_print_nl', '_print_str', '_print_int', '_print_bool',
+            '_read_str', '_read_int', '_str_cmp', '_err_div_cero',
+            '_dos_inbuf', '_dos_inlen', '_dos_intxt', '_txt_true',
+            '_txt_false', '_txt_div0',
+        }
+
+        self._preparar_tablas()
+
+    # ------------------------------------------------------------------
+    # Preparacion de simbolos, tipos y literales
+    # ------------------------------------------------------------------
+    def _sanitizar_simbolo(self, prefijo, nombre, max_len=31):
+        limpio = re.sub(r'[^A-Za-z0-9_]', '_', str(nombre)) or 'sym'
+        base = f'{prefijo}{limpio}'[:max_len]
+        candidato = base
+        sufijo = 2
+        while candidato.lower() in self._usados_ci:
+            cola = f'_{sufijo}'
+            candidato = f'{base[:max_len - len(cola)]}{cola}'
+            sufijo += 1
+        self._usados_ci.add(candidato.lower())
+        return candidato
+
+    def _es_entero(self, valor):
+        return valor is not None and bool(re.fullmatch(r'-?\d+', str(valor)))
+
+    def _es_cadena_lit(self, valor):
+        if valor is None:
+            return False
+        s = str(valor)
+        return len(s) >= 2 and s.startswith('"') and s.endswith('"')
+
+    def _tipo_de(self, valor):
+        if valor is None:
+            return None
+        if valor in self.tipos_dir:
+            return self.tipos_dir[valor]
+        if self._es_entero(valor):
+            return 'ent'
+        if valor in ('verdadero', 'falso'):
+            return 'bool'
+        if self._es_cadena_lit(valor):
+            return 'cad'
+        return 'ent'
+
+    def _preparar_tablas(self):
+        # 1. Variables declaradas en la tabla de simbolos
+        for nombre, info in self.tabla_simbolos.items():
+            tipo = info.get('tipo', 'ent') if isinstance(info, dict) else 'ent'
+            self.tipos_dir[nombre] = tipo
+            self.mapa_vars[nombre] = self._sanitizar_simbolo('V_', nombre)
+            if tipo == 'cad':
+                self.mapa_bufs[nombre] = self._sanitizar_simbolo('B_', nombre)
+
+        # 2. Direcciones adicionales en cuadruplos (temporales, etiquetas, cadenas)
+        for valor, clase in self.direcciones.items():
+            if clase == 'nombre' and valor not in self.mapa_vars:
+                if valor in ('leerdig', 'leercad', 'impdig', 'impcad', 'impBool'):
+                    continue
+                self.tipos_dir.setdefault(valor, 'ent')
+                self.mapa_vars[valor] = self._sanitizar_simbolo('V_', valor)
+            elif clase == 'temporal' and valor not in self.mapa_temps:
+                self.mapa_temps[valor] = self._sanitizar_simbolo('T_', valor)
+            elif clase == 'etiqueta' and valor not in self.mapa_etqs:
+                self.mapa_etqs[valor] = self._sanitizar_simbolo('L_', valor)
+            elif clase == 'constante' and self._es_cadena_lit(valor):
+                self._registrar_cadena(valor)
+
+        # Garantizar registro de literales/temporales/etiquetas que aparezcan en cuadruplos
+        for c in self.cuadruplos:
+            op = c.get('op')
+            for campo in ('arg1', 'arg2', 'resultado'):
+                val = c.get(campo)
+                if not val:
+                    continue
+                if self._es_cadena_lit(val):
+                    self._registrar_cadena(val)
+                elif op in ('goto', 'label', 'if', 'ifFalse') or op in self.SALTO_INVERSO:
+                    if campo == 'resultado' and val not in self.mapa_etqs:
+                        self.mapa_etqs[val] = self._sanitizar_simbolo('L_', val)
+                elif (self.direcciones.get(val) == 'temporal'
+                        or (val not in self.mapa_vars
+                            and val not in self.tabla_simbolos
+                            and re.fullmatch(r't\d+', str(val)))):
+                    if val not in self.mapa_temps:
+                        self.mapa_temps[val] = self._sanitizar_simbolo('T_', val)
+
+        # 3. Inferencia de tipos para temporales
+        for _ in range(3):
+            cambio = False
+            for c in self.cuadruplos:
+                op = c.get('op')
+                res = c.get('resultado')
+                if not res or res not in self.mapa_temps:
+                    continue
+                nuevo_tipo = None
+                if op in self.ARIT_BINARIAS or op == 'uminus':
+                    nuevo_tipo = 'ent'
+                elif op in self.SALTO_REL_VALOR:
+                    nuevo_tipo = 'bool'
+                elif op == '=':
+                    nuevo_tipo = self._tipo_de(c.get('arg1'))
+                if nuevo_tipo and self.tipos_dir.get(res) != nuevo_tipo:
+                    self.tipos_dir[res] = nuevo_tipo
+                    cambio = True
+            if not cambio:
+                break
+
+    def _registrar_cadena(self, literal):
+        if literal not in self.mapa_cadenas:
+            etq = self._sanitizar_simbolo('S_', str(len(self.cadenas_ordenadas)))
+            self.mapa_cadenas[literal] = etq
+            self.cadenas_ordenadas.append((etq, literal[1:-1]))
+        return self.mapa_cadenas[literal]
+
+    def _nueva_etq_aux(self, prefijo='PASO_'):
+        while True:
+            self._contador_aux += 1
+            cand = f'{prefijo}{self._contador_aux}'
+            if cand.lower() not in self._usados_ci:
+                self._usados_ci.add(cand.lower())
+                return cand
+
+    # ------------------------------------------------------------------
+    # Operandos, cache de acumulador y emision de instrucciones 8086
+    # ------------------------------------------------------------------
+    def _emit(self, texto):
+        self.lineas_codigo.append(texto)
+
+    def _entero_16(self, literal):
+        num = int(literal)
+        if num < -32768 or num > 32767:
+            ajustado = ((num + 32768) & 0xFFFF) - 32768
+            msg = f'Constante {num} fuera de rango 16 bits con signo (-32768..32767); ajustada a {ajustado}'
+            self.advertencias.append(msg)
+            self._emit(f'    ; [ADVERTENCIA] {msg}')
+            return str(ajustado)
+        return str(num)
+
+    def _operando_valor(self, val):
+        """Representacion 8086 de un operando de valor (inmediato o memoria DW)."""
+        if val == 'verdadero':
+            return '1'
+        if val == 'falso':
+            return '0'
+        if self._es_entero(val):
+            return self._entero_16(val)
+        if self._es_cadena_lit(val):
+            return f'OFFSET {self._registrar_cadena(val)}'
+        if val in self.mapa_temps:
+            return self.mapa_temps[val]
+        if val in self.mapa_vars:
+            return self.mapa_vars[val]
+        simbolo = self._sanitizar_simbolo('V_', val)
+        self.mapa_vars[val] = simbolo
+        return simbolo
+
+    def _destino_mem(self, val):
+        if val in self.mapa_temps:
+            return self.mapa_temps[val]
+        if val in self.mapa_vars:
+            return self.mapa_vars[val]
+        simbolo = self._sanitizar_simbolo('V_', val)
+        self.mapa_vars[val] = simbolo
+        return simbolo
+
+    def _cargar_ax(self, val):
+        if val in self._ax_contiene:
+            return
+        self._emit(f'    MOV AX, {self._operando_valor(val)}')
+        self._ax_contiene = {val}
+
+    def _operando_derecho_con_ax(self, val):
+        if val in self._ax_contiene:
+            return 'AX'
+        return self._operando_valor(val)
+
+    def _emitir_salto_largo(self, jcc_inverso, etiqueta_tac):
+        """Evita 'Relative jump out of range' (-128..+127) en 8086 puro."""
+        etq_dest = self.mapa_etqs.get(etiqueta_tac)
+        if not etq_dest:
+            etq_dest = self._sanitizar_simbolo('L_', etiqueta_tac)
+            self.mapa_etqs[etiqueta_tac] = etq_dest
+        paso = self._nueva_etq_aux('PASO_')
+        self._emit(f'    {jcc_inverso} {paso}')
+        self._emit(f'    JMP {etq_dest}')
+        self._emit(f'{paso}:')
+
+    # ------------------------------------------------------------------
+    # Traduccion de cuadruplos a instrucciones 8086
+    # ------------------------------------------------------------------
+    def generar(self):
+        """Recorre los cuadruplos y construye las secciones .DATA y .CODE."""
+        self.lineas_codigo = []
+        self.advertencias = []
+        self.requiere = set()
+        self._ax_contiene = set()
+        cola_params = []
+
+        # Inicializacion del segmento de datos y apuntadores de cadenas
+        self._emit('    MOV AX, @DATA')
+        self._emit('    MOV DS, AX')
+        for var, buf in self.mapa_bufs.items():
+            self._emit(f'    MOV AX, OFFSET {buf}')
+            self._emit(f'    MOV {self.mapa_vars[var]}, AX')
+
+        for c in self.cuadruplos:
+            op = c.get('op')
+            a1 = c.get('arg1')
+            a2 = c.get('arg2')
+            res = c.get('resultado')
+            reng = c.get('renglon', 0)
+            self._emit(f'    ; [{reng}] {self._texto_tac(c)}')
+
+            if op == 'label':
+                etq = self.mapa_etqs.setdefault(res, self._sanitizar_simbolo('L_', res))
+                self._emit(f'{etq}:')
+                self._ax_contiene.clear()
+
+            elif op == 'goto':
+                etq = self.mapa_etqs.setdefault(res, self._sanitizar_simbolo('L_', res))
+                self._emit(f'    JMP {etq}')
+                self._ax_contiene.clear()
+
+            elif op == '=':
+                self._cargar_ax(a1)
+                self._emit(f'    MOV {self._destino_mem(res)}, AX')
+                # Si res tenia un alias previo en cache que ya no coincide, limpiar salvo a1 y res
+                self._ax_contiene = {a1, res}
+
+            elif op == 'uminus':
+                self._cargar_ax(a1)
+                self._emit('    NEG AX')
+                self._ax_contiene = {res}
+                self._emit(f'    MOV {self._destino_mem(res)}, AX')
+
+            elif op in ('+', '-'):
+                self._cargar_ax(a1)
+                op2 = self._operando_derecho_con_ax(a2)
+                mnem = 'ADD' if op == '+' else 'SUB'
+                self._emit(f'    {mnem} AX, {op2}')
+                self._ax_contiene = {res}
+                self._emit(f'    MOV {self._destino_mem(res)}, AX')
+
+            elif op == '*':
+                self._cargar_ax(a1)
+                op2 = self._operando_derecho_con_ax(a2)
+                self._emit(f'    MOV BX, {op2}')
+                self._emit('    IMUL BX')
+                self._ax_contiene = {res}
+                self._emit(f'    MOV {self._destino_mem(res)}, AX')
+
+            elif op == '/':
+                self._cargar_ax(a1)
+                op2 = self._operando_derecho_con_ax(a2)
+                self._emit(f'    MOV BX, {op2}')
+                self._emit('    CMP BX, 0')
+                paso_div = self._nueva_etq_aux('DIVOK_')
+                self._emit(f'    JNE {paso_div}')
+                self._emit('    JMP _ERR_DIV_CERO')
+                self._emit(f'{paso_div}:')
+                self._emit('    CWD')
+                self._emit('    IDIV BX')
+                self._ax_contiene = {res}
+                self._emit(f'    MOV {self._destino_mem(res)}, AX')
+                self.requiere.add('DIV_CERO')
+
+            elif op in self.SALTO_REL_VALOR:
+                if (op in ('==', '!=')
+                        and self._tipo_de(a1) == 'cad'
+                        and self._tipo_de(a2) == 'cad'):
+                    self._emit(f'    MOV SI, {self._operando_valor(a1)}')
+                    self._emit(f'    MOV DI, {self._operando_valor(a2)}')
+                    self._emit('    CALL _STR_CMP')
+                    if op == '!=':
+                        self._emit('    XOR AX, 1')
+                    self.requiere.add('STR_CMP')
+                else:
+                    self._cargar_ax(a1)
+                    op2 = self._operando_derecho_con_ax(a2)
+                    rel_etq = self._nueva_etq_aux('REL_')
+                    self._emit(f'    CMP AX, {op2}')
+                    self._emit('    MOV AX, 1')
+                    self._emit(f'    {self.SALTO_REL_VALOR[op]} {rel_etq}')
+                    self._emit('    MOV AX, 0')
+                    self._emit(f'{rel_etq}:')
+                self._ax_contiene = {res}
+                self._emit(f'    MOV {self._destino_mem(res)}, AX')
+
+            elif op == 'if':
+                self._cargar_ax(a1)
+                self._emit('    CMP AX, 0')
+                self._emitir_salto_largo('JE', res)
+                self._ax_contiene.clear()
+
+            elif op == 'ifFalse':
+                self._cargar_ax(a1)
+                self._emit('    CMP AX, 0')
+                self._emitir_salto_largo('JNE', res)
+                self._ax_contiene.clear()
+
+            elif op in self.SALTO_INVERSO:
+                if (op in ('if==', 'if!=')
+                        and self._tipo_de(a1) == 'cad'
+                        and self._tipo_de(a2) == 'cad'):
+                    self._emit(f'    MOV SI, {self._operando_valor(a1)}')
+                    self._emit(f'    MOV DI, {self._operando_valor(a2)}')
+                    self._emit('    CALL _STR_CMP')
+                    self._emit('    CMP AX, 1')
+                    inv = 'JNE' if op == 'if==' else 'JE'
+                    self._emitir_salto_largo(inv, res)
+                    self.requiere.add('STR_CMP')
+                else:
+                    self._cargar_ax(a1)
+                    op2 = self._operando_derecho_con_ax(a2)
+                    self._emit(f'    CMP AX, {op2}')
+                    self._emitir_salto_largo(self.SALTO_INVERSO[op], res)
+                self._ax_contiene.clear()
+
+            elif op == 'param':
+                cola_params.append(a1)
+
+            elif op == 'call':
+                arg = cola_params.pop() if cola_params else None
+                self._traducir_llamada(a1, arg)
+                self._ax_contiene.clear()
+
+        # Terminacion limpia del programa DOS
+        self._emit('    ; Fin del programa PF2025')
+        self._emit('    MOV AX, 4C00h')
+        self._emit('    INT 21h')
+        if 'DIV_CERO' in self.requiere:
+            self.requiere.update({'PRINT_STR', 'PRINT_NL'})
+            self._emit('')
+            self._emit('    ; Manejo de division por cero en tiempo de ejecucion')
+            self._emit('_ERR_DIV_CERO:')
+            self._emit('    MOV SI, OFFSET _TXT_DIV0')
+            self._emit('    CALL _PRINT_STR')
+            self._emit('    CALL _PRINT_NL')
+            self._emit('    MOV AX, 4C01h')
+            self._emit('    INT 21h')
+
+        self._ensamblar_documento()
+        return self.lineas_asm
+
+    def _traducir_llamada(self, funcion, arg):
+        if arg is None:
+            return
+        tipo_arg = self._tipo_de(arg)
+
+        if funcion == 'impcad':
+            self._emit(f'    MOV SI, {self._operando_valor(arg)}')
+            self._emit('    CALL _PRINT_STR')
+            self._emit('    CALL _PRINT_NL')
+            self.requiere.update({'PRINT_STR', 'PRINT_NL'})
+
+        elif funcion == 'impdig':
+            if tipo_arg == 'cad':
+                self._emit(f'    MOV SI, {self._operando_valor(arg)}')
+                self._emit('    CALL _PRINT_STR')
+                self.requiere.add('PRINT_STR')
+            else:
+                self._cargar_ax(arg)
+                self._emit('    CALL _PRINT_INT')
+                self.requiere.add('PRINT_INT')
+            self._emit('    CALL _PRINT_NL')
+            self.requiere.add('PRINT_NL')
+
+        elif funcion == 'impBool':
+            if tipo_arg == 'cad':
+                self._emit(f'    MOV SI, {self._operando_valor(arg)}')
+                self._emit('    CALL _PRINT_STR')
+                self.requiere.add('PRINT_STR')
+            else:
+                self._cargar_ax(arg)
+                self._emit('    CALL _PRINT_BOOL')
+                self.requiere.update({'PRINT_BOOL', 'PRINT_STR'})
+            self._emit('    CALL _PRINT_NL')
+            self.requiere.add('PRINT_NL')
+
+        elif funcion == 'leerdig':
+            if arg not in self.mapa_vars or tipo_arg != 'ent':
+                msg = f"Llamada leerdig('{arg}') omitida: se requiere variable ent (error semantico previo)"
+                self.advertencias.append(msg)
+                self._emit(f'    ; [OMITIDO] {msg}')
+            else:
+                self._emit('    CALL _READ_INT')
+                self._emit(f'    MOV {self._destino_mem(arg)}, AX')
+                self.requiere.update({'READ_INT', 'PRINT_NL'})
+
+        elif funcion == 'leercad':
+            if tipo_arg != 'cad' or arg not in self.mapa_bufs:
+                msg = f"Llamada leercad('{arg}') omitida: se requiere variable cad"
+                self.advertencias.append(msg)
+                self._emit(f'    ; [OMITIDO] {msg}')
+            else:
+                buf = self.mapa_bufs[arg]
+                self._emit(f'    MOV DI, OFFSET {buf}')
+                self._emit('    CALL _READ_STR')
+                self._emit(f'    MOV AX, OFFSET {buf}')
+                self._emit(f'    MOV {self.mapa_vars[arg]}, AX')
+                self.requiere.update({'READ_STR', 'PRINT_NL'})
+
+    # ------------------------------------------------------------------
+    # Construccion de secciones .DATA y .CODE
+    # ------------------------------------------------------------------
+    def _formatear_db_cadena(self, etiqueta, contenido):
+        """Formatea una cadena a DB terminado en 0 compatible con MASM/TASM/EMU8086."""
+        raw = contenido.encode('cp850', errors='replace')
+        if not raw:
+            return [f'    {etiqueta:<16} DB 0']
+
+        tokens = []
+        actual = []
+        for b in raw:
+            if 32 <= b <= 126 and b != 39:  # ASCII imprimible excepto comilla simple
+                actual.append(chr(b))
+            else:
+                if actual:
+                    tokens.append("'" + ''.join(actual) + "'")
+                    actual = []
+                tokens.append(str(b))
+        if actual:
+            tokens.append("'" + ''.join(actual) + "'")
+        tokens.append('0')
+
+        # Dividir en lineas cortas para evitar limite de linea en TASM/MASM
+        lineas = []
+        linea_actual = []
+        largo = 0
+        for tok in tokens:
+            if linea_actual and largo + len(tok) + 2 > 55:
+                pref = f'    {etiqueta:<16} DB ' if not lineas else f'    {"":<16} DB '
+                lineas.append(pref + ', '.join(linea_actual))
+                linea_actual = [tok]
+                largo = len(tok)
+            else:
+                linea_actual.append(tok)
+                largo += len(tok) + 2
+        if linea_actual:
+            pref = f'    {etiqueta:<16} DB ' if not lineas else f'    {"":<16} DB '
+            lineas.append(pref + ', '.join(linea_actual))
+        return lineas
+
+    def _ensamblar_documento(self):
+        out = []
+        out.append('; ' + '=' * 74)
+        out.append(f';   CODIGO OBJETO ENSAMBLADOR x8086 (MASM/TASM/EMU8086) - PF2025')
+        out.append(f';   Programa: {self.nombre_programa}')
+        if self.errores_compilacion:
+            out.append(f';   ADVERTENCIA: El fuente reporto {len(self.errores_compilacion)} '
+                       f'error(es) previo(s); revise el archivo .sem/.tok.')
+        out.append('; ' + '=' * 74)
+        out.append('.MODEL SMALL')
+        out.append('.STACK 100h')
+        out.append('')
+        out.append('.DATA')
+
+        # Variables globales del programa
+        if self.mapa_vars:
+            out.append('    ; --- Variables globales ---')
+            for nombre, sim in self.mapa_vars.items():
+                tipo = self.tipos_dir.get(nombre, 'ent')
+                out.append(f'    {sim:<16} DW 0          ; {nombre} ({tipo})')
+                if nombre in self.mapa_bufs:
+                    out.append(f'    {self.mapa_bufs[nombre]:<16} DB 256 DUP(0)')
+
+        # Temporales de tres direcciones
+        if self.mapa_temps:
+            out.append('    ; --- Temporales de codigo intermedio ---')
+            for nombre, sim in self.mapa_temps.items():
+                out.append(f'    {sim:<16} DW 0          ; {nombre}')
+
+        # Constantes de cadena
+        if self.cadenas_ordenadas:
+            out.append('    ; --- Literales de cadena ---')
+            for etq, contenido in self.cadenas_ordenadas:
+                out.extend(self._formatear_db_cadena(etq, contenido))
+
+        # Constantes y buffers internos del runtime
+        if self.requiere & {'PRINT_BOOL', 'DIV_CERO', 'READ_INT', 'READ_STR'}:
+            out.append('    ; --- Datos auxiliares de E/S (DOS INT 21h) ---')
+        if 'PRINT_BOOL' in self.requiere:
+            out.append("    _TXT_TRUE        DB 'verdadero', 0")
+            out.append("    _TXT_FALSE       DB 'falso', 0")
+        if 'DIV_CERO' in self.requiere:
+            out.append("    _TXT_DIV0        DB 'Error en ejecucion: division por cero', 0")
+        if 'READ_INT' in self.requiere or 'READ_STR' in self.requiere:
+            out.append('    _DOS_INBUF       DB 253')
+            out.append('    _DOS_INLEN       DB 0')
+            out.append('    _DOS_INTXT       DB 254 DUP(0)')
+
+        out.append('')
+        out.append('.CODE')
+        out.append('MAIN PROC')
+        out.extend(self.lineas_codigo)
+        out.append('MAIN ENDP')
+
+        # Procedimientos auxiliares solo si fueron utilizados
+        if 'PRINT_NL' in self.requiere:
+            out.extend([
+                '',
+                '_PRINT_NL PROC',
+                '    PUSH AX',
+                '    PUSH DX',
+                '    MOV AH, 02h',
+                '    MOV DL, 0Dh',
+                '    INT 21h',
+                '    MOV DL, 0Ah',
+                '    INT 21h',
+                '    POP DX',
+                '    POP AX',
+                '    RET',
+                '_PRINT_NL ENDP',
+            ])
+
+        if 'PRINT_STR' in self.requiere:
+            out.extend([
+                '',
+                '; Entrada: SI = offset de cadena terminada en 0',
+                '_PRINT_STR PROC',
+                '    PUSH AX',
+                '    PUSH DX',
+                '    PUSH SI',
+                '_PS_LOOP:',
+                '    MOV AL, [SI]',
+                '    CMP AL, 0',
+                '    JE _PS_FIN',
+                '    MOV DL, AL',
+                '    MOV AH, 02h',
+                '    INT 21h',
+                '    INC SI',
+                '    JMP _PS_LOOP',
+                '_PS_FIN:',
+                '    POP SI',
+                '    POP DX',
+                '    POP AX',
+                '    RET',
+                '_PRINT_STR ENDP',
+            ])
+
+        if 'PRINT_INT' in self.requiere:
+            out.extend([
+                '',
+                '; Entrada: AX = entero con signo de 16 bits',
+                '_PRINT_INT PROC',
+                '    PUSH AX',
+                '    PUSH BX',
+                '    PUSH CX',
+                '    PUSH DX',
+                '    CMP AX, 0',
+                '    JGE _PI_POS',
+                '    PUSH AX',
+                '    MOV AH, 02h',
+                "    MOV DL, '-'",
+                '    INT 21h',
+                '    POP AX',
+                '    NEG AX',
+                '_PI_POS:',
+                '    XOR CX, CX',
+                '    MOV BX, 10',
+                '_PI_DIV:',
+                '    XOR DX, DX',
+                '    DIV BX',
+                '    PUSH DX',
+                '    INC CX',
+                '    CMP AX, 0',
+                '    JNE _PI_DIV',
+                '_PI_OUT:',
+                '    POP DX',
+                "    ADD DL, '0'",
+                '    MOV AH, 02h',
+                '    INT 21h',
+                '    LOOP _PI_OUT',
+                '    POP DX',
+                '    POP CX',
+                '    POP BX',
+                '    POP AX',
+                '    RET',
+                '_PRINT_INT ENDP',
+            ])
+
+        if 'PRINT_BOOL' in self.requiere:
+            out.extend([
+                '',
+                '; Entrada: AX = 0 (falso) o distinto de 0 (verdadero)',
+                '_PRINT_BOOL PROC',
+                '    PUSH SI',
+                '    CMP AX, 0',
+                '    JE _PB_FALSO',
+                '    MOV SI, OFFSET _TXT_TRUE',
+                '    JMP _PB_IMP',
+                '_PB_FALSO:',
+                '    MOV SI, OFFSET _TXT_FALSE',
+                '_PB_IMP:',
+                '    CALL _PRINT_STR',
+                '    POP SI',
+                '    RET',
+                '_PRINT_BOOL ENDP',
+            ])
+
+        if 'READ_STR' in self.requiere:
+            out.extend([
+                '',
+                '; Entrada: DI = buffer destino (256 bytes)',
+                '_READ_STR PROC',
+                '    PUSH AX',
+                '    PUSH CX',
+                '    PUSH DX',
+                '    PUSH SI',
+                '    PUSH DI',
+                '    MOV _DOS_INBUF, 253',
+                '    MOV _DOS_INLEN, 0',
+                '    MOV DX, OFFSET _DOS_INBUF',
+                '    MOV AH, 0Ah',
+                '    INT 21h',
+                '    CALL _PRINT_NL',
+                '    XOR CH, CH',
+                '    MOV CL, _DOS_INLEN',
+                '    MOV SI, OFFSET _DOS_INTXT',
+                '_RS_COPY:',
+                '    CMP CX, 0',
+                '    JE _RS_END',
+                '    MOV AL, [SI]',
+                '    MOV [DI], AL',
+                '    INC SI',
+                '    INC DI',
+                '    DEC CX',
+                '    JMP _RS_COPY',
+                '_RS_END:',
+                '    MOV BYTE PTR [DI], 0',
+                '    POP DI',
+                '    POP SI',
+                '    POP DX',
+                '    POP CX',
+                '    POP AX',
+                '    RET',
+                '_READ_STR ENDP',
+            ])
+
+        if 'READ_INT' in self.requiere:
+            out.extend([
+                '',
+                '; Salida: AX = entero con signo de 16 bits leido',
+                '_READ_INT PROC',
+                '    PUSH BX',
+                '    PUSH CX',
+                '    PUSH DX',
+                '    PUSH SI',
+                '    MOV _DOS_INBUF, 253',
+                '    MOV _DOS_INLEN, 0',
+                '    MOV DX, OFFSET _DOS_INBUF',
+                '    MOV AH, 0Ah',
+                '    INT 21h',
+                '    CALL _PRINT_NL',
+                '    XOR CH, CH',
+                '    MOV CL, _DOS_INLEN',
+                '    MOV SI, OFFSET _DOS_INTXT',
+                '    XOR AX, AX',
+                '    XOR BX, BX',
+                '_RI_SKIP:',
+                '    CMP CX, 0',
+                '    JE _RI_DONE',
+                '    MOV DL, [SI]',
+                "    CMP DL, ' '",
+                '    JE _RI_NEXT_SKIP',
+                '    CMP DL, 09h',
+                '    JNE _RI_SIGN',
+                '_RI_NEXT_SKIP:',
+                '    INC SI',
+                '    DEC CX',
+                '    JMP _RI_SKIP',
+                '_RI_SIGN:',
+                "    CMP DL, '-'",
+                '    JNE _RI_CHK_PLUS',
+                '    MOV BL, 1',
+                '    INC SI',
+                '    DEC CX',
+                '    JMP _RI_DIGITS',
+                '_RI_CHK_PLUS:',
+                "    CMP DL, '+'",
+                '    JNE _RI_DIGITS',
+                '    INC SI',
+                '    DEC CX',
+                '_RI_DIGITS:',
+                '    CMP CX, 0',
+                '    JE _RI_APPLY_SIGN',
+                '    MOV DL, [SI]',
+                "    CMP DL, '0'",
+                '    JB _RI_APPLY_SIGN',
+                "    CMP DL, '9'",
+                '    JA _RI_APPLY_SIGN',
+                '    PUSH DX',
+                '    PUSH CX',
+                '    MOV CX, 10',
+                '    MUL CX',
+                '    POP CX',
+                '    POP DX',
+                "    SUB DL, '0'",
+                '    XOR DH, DH',
+                '    ADD AX, DX',
+                '    INC SI',
+                '    DEC CX',
+                '    JMP _RI_DIGITS',
+                '_RI_APPLY_SIGN:',
+                '    CMP BL, 1',
+                '    JNE _RI_DONE',
+                '    NEG AX',
+                '_RI_DONE:',
+                '    POP SI',
+                '    POP DX',
+                '    POP CX',
+                '    POP BX',
+                '    RET',
+                '_READ_INT ENDP',
+            ])
+
+        if 'STR_CMP' in self.requiere:
+            out.extend([
+                '',
+                '; Entrada: SI = cadena 1, DI = cadena 2. Salida: AX = 1 iguales, 0 distintas',
+                '_STR_CMP PROC',
+                '    PUSH SI',
+                '    PUSH DI',
+                '    PUSH DX',
+                '_SC_LOOP:',
+                '    MOV AL, [SI]',
+                '    MOV DL, [DI]',
+                '    CMP AL, DL',
+                '    JNE _SC_DIFF',
+                '    CMP AL, 0',
+                '    JE _SC_EQ',
+                '    INC SI',
+                '    INC DI',
+                '    JMP _SC_LOOP',
+                '_SC_EQ:',
+                '    MOV AX, 1',
+                '    JMP _SC_FIN',
+                '_SC_DIFF:',
+                '    MOV AX, 0',
+                '_SC_FIN:',
+                '    POP DX',
+                '    POP DI',
+                '    POP SI',
+                '    RET',
+                '_STR_CMP ENDP',
+            ])
+
+        out.append('')
+        out.append('END MAIN')
+        self.lineas_asm = out
+
+    @staticmethod
+    def _texto_tac(c):
+        op = c.get('op')
+        arg1 = c.get('arg1')
+        arg2 = c.get('arg2')
+        resultado = c.get('resultado')
+        if op == 'label':
+            return f'{resultado}:'
+        if op == 'goto':
+            return f'goto {resultado}'
+        if op == 'if':
+            return f'if {arg1} goto {resultado}'
+        if op == 'ifFalse':
+            return f'ifFalse {arg1} goto {resultado}'
+        if op and op.startswith('if') and len(op) > 2:
+            return f'if {arg1} {op[2:]} {arg2} goto {resultado}'
+        if op == '=':
+            return f'{resultado} = {arg1}'
+        if op == 'uminus':
+            return f'{resultado} = -{arg1}'
+        if op == 'param':
+            return f'param {arg1}'
+        if op == 'call':
+            return f'call {arg1}, {arg2}'
+        return f'{resultado} = {arg1} {op} {arg2}'
+
+    def estadisticas(self):
+        instrucciones = sum(
+            1 for ln in self.lineas_asm
+            if ln.startswith('    ')
+            and not ln.strip().startswith(';')
+            and ' DB ' not in ln
+            and ' DW ' not in ln
+        )
+        return {
+            'lineas_totales': len(self.lineas_asm),
+            'instrucciones': instrucciones,
+            'variables': len(self.mapa_vars),
+            'temporales': len(self.mapa_temps),
+            'cadenas': len(self.cadenas_ordenadas),
+            'etiquetas': len(self.mapa_etqs),
+            'advertencias': len(self.advertencias),
+        }
+
+    def generar_asm(self, ruta_salida):
+        with open(ruta_salida, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(self.lineas_asm) + '\n')
+        print(f"[OK] Codigo objeto ensamblador x8086 generado: {ruta_salida}")
+
+
 def main():
     """
     Funcion principal que ejecuta todo el proceso del analizador:
@@ -2285,10 +3147,11 @@ def main():
     7. Genera progfte.tok
     8. Genera progfte.sem y progfte.ast.json
     9. Genera progfte.ic, progfte.cuad y progfte.int (codigo de tres direcciones)
-    10. Genera progfte.trip (triplos)
+    10. Genera progfte.trip (triplos) y optimiza (.opt, .opt.ic, .opt.cuad)
+    11. Genera codigo objeto en ensamblador x8086 (.asm)
     """
     parser = argparse.ArgumentParser(
-        description='Analizador lexico, semantico y generador de codigo intermedio PF2025.')
+        description='Analizador lexico, semantico, optimizador y generador x8086 PF2025.')
     parser.add_argument(
         '--entrada', help='Archivo fuente PF2025 (por omision: entrada/progfte.txt)')
     parser.add_argument(
@@ -2326,6 +3189,7 @@ def main():
     archivo_opt_ic = os.path.join(carpeta_salida, nombre_base + '.opt.ic')
     archivo_opt_cuad = os.path.join(carpeta_salida, nombre_base + '.opt.cuad')
     archivo_opt_rep = os.path.join(carpeta_salida, nombre_base + '.opt')
+    archivo_asm = os.path.join(carpeta_salida, nombre_base + '.asm')
 
     os.makedirs(carpeta_salida, exist_ok=True)
 
@@ -2387,6 +3251,20 @@ def main():
     optimizador.generar_opt_cuad(archivo_opt_cuad)
     optimizador.generar_opt_reporte(archivo_opt_rep)
 
+    errores = _errores_unificados(analizador.errores, analizador_semantico.errores)
+
+    # Paso 11: Generacion de codigo objeto (ensamblador x8086)
+    print("\n--- PASO 11: Generacion de codigo objeto (x8086) ---")
+    generador_obj = GeneradorCodigoObjeto(
+        optimizador.cuadruplos_opt,
+        optimizador.direcciones_opt,
+        analizador_semantico.tabla_simbolos,
+        optimizador.nombre_programa,
+        errores_compilacion=errores,
+    )
+    generador_obj.generar()
+    generador_obj.generar_asm(archivo_asm)
+
     # Mostrar resultados
     print("\n--- RESULTADOS ---")
     analizador.mostrar_resultados()
@@ -2402,7 +3280,21 @@ def main():
     print(f"    Transformaciones  : {stats_opt['total_optimizaciones']} aplicadas")
     print("=" * 70)
 
-    errores = _errores_unificados(analizador.errores, analizador_semantico.errores)
+    stats_obj = generador_obj.estadisticas()
+    print("\n" + "=" * 70)
+    print("           RESUMEN DE CODIGO OBJETO (x8086)")
+    print("=" * 70)
+    print(f"    Archivo ensamblador : {archivo_asm}")
+    print(f"    Lineas totales      : {stats_obj['lineas_totales']}")
+    print(f"    Instrucciones 8086  : {stats_obj['instrucciones']}")
+    print(f"    Variables (.DATA)   : {stats_obj['variables']}")
+    print(f"    Temporales (.DATA)  : {stats_obj['temporales']}")
+    print(f"    Cadenas (.DATA)     : {stats_obj['cadenas']}")
+    print(f"    Etiquetas (.CODE)   : {stats_obj['etiquetas']}")
+    if stats_obj['advertencias']:
+        print(f"    Advertencias 8086   : {stats_obj['advertencias']}")
+    print("=" * 70)
+
     print("\n" + "=" * 70)
     print("           ERRORES")
     print("=" * 70)

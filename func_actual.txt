@@ -1,0 +1,61 @@
+    def _traducir_llamada(self, funcion, arg):
+        if arg is None:
+            return
+        tipo_arg = self._tipo_de(arg)
+
+        if funcion == 'impcad':
+            self._emit(f'    MOV SI, {self._operando_valor(arg)}')
+            self._emit('    CALL _PRINT_STR')
+            self._emit('    CALL _PRINT_NL')
+            self.requiere.update({'PRINT_STR', 'PRINT_NL'})
+
+        elif funcion == 'impdig':
+            if tipo_arg == 'cad':
+                self._emit(f'    MOV SI, {self._operando_valor(arg)}')
+                self._emit('    CALL _PRINT_STR')
+                self.requiere.add('PRINT_STR')
+            else:
+                self._cargar_ax(arg)
+                self._emit('    CALL _PRINT_INT')
+                self.requiere.add('PRINT_INT')
+            self._emit('    CALL _PRINT_NL')
+            self.requiere.add('PRINT_NL')
+
+        elif funcion == 'impBool':
+            if tipo_arg == 'cad':
+                self._emit(f'    MOV SI, {self._operando_valor(arg)}')
+                self._emit('    CALL _PRINT_STR')
+                self.requiere.add('PRINT_STR')
+            else:
+                self._cargar_ax(arg)
+                self._emit('    CALL _PRINT_BOOL')
+                self.requiere.update({'PRINT_BOOL', 'PRINT_STR'})
+            self._emit('    CALL _PRINT_NL')
+            self.requiere.add('PRINT_NL')
+
+        elif funcion == 'leerdig':
+            if arg not in self.mapa_vars or tipo_arg != 'ent':
+                msg = f"Llamada leerdig('{arg}') omitida: se requiere variable ent (error semantico previo)"
+                self.advertencias.append(msg)
+                self._emit(f'    ; [OMITIDO] {msg}')
+            else:
+                self._emit('    CALL _READ_INT')
+                self._emit(f'    MOV {self._destino_mem(arg)}, AX')
+                self.requiere.update({'READ_INT', 'PRINT_NL'})
+
+        elif funcion == 'leercad':
+            if tipo_arg != 'cad' or arg not in self.mapa_bufs:
+                msg = f"Llamada leercad('{arg}') omitida: se requiere variable cad"
+                self.advertencias.append(msg)
+                self._emit(f'    ; [OMITIDO] {msg}')
+            else:
+                buf = self.mapa_bufs[arg]
+                self._emit(f'    MOV DI, OFFSET {buf}')
+                self._emit('    CALL _READ_STR')
+                self._emit(f'    MOV AX, OFFSET {buf}')
+                self._emit(f'    MOV {self.mapa_vars[arg]}, AX')
+                self.requiere.update({'READ_STR', 'PRINT_NL'})
+
+    # ------------------------------------------------------------------
+    # Construccion de secciones .DATA y .CODE
+    # ------------------------------------------------------------------

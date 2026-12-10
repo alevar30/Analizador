@@ -2778,6 +2778,11 @@ class GeneradorCodigoObjeto:
 
     def _ensamblar_documento(self):
         out = []
+        out.append('; ===========================================================================')
+        out.append('; Inclusión de librería de macros PF2025')
+        out.append('; ===========================================================================')
+        out.append('INCLUDE macros\\macros.lib')
+        out.append('')
         out.append('.MODEL SMALL')
         out.append('.STACK 100h')
         out.append('')

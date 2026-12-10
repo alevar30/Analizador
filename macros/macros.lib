@@ -1,286 +1,145 @@
 ; =============================================================================
-; MACROS LIBRARY PARA LENGUAJE PF2025
+; macros.lib - Libreria de macros del lenguaje PF2025
 ; =============================================================================
-; Esta librería contiene macros que implementan todas las funcionalidades
-; del lenguaje PF2025 para su uso en código ensamblador x8086.
+; IMPORTANTE: este archivo SOLO define macros (no declara segmentos, datos ni
+; procedimientos). Se incluye con INCLUDE antes de .MODEL, por lo que no debe
+; contener .DATA, .CODE, PROC ni END.
+;
+; Las rutinas de apoyo que invocan las macros (_PRINT_STR, _PRINT_NL,
+; _PRINT_INT, _PRINT_BOOL, _READ_INT, _READ_STR) las genera el analizador en el
+; mismo archivo .asm, por lo que las macros se resuelven dentro del modulo.
+;
+; Compatible con MASM 5.x/6.x y TASM 3.x/4.x/5.x (modo .MODEL).
 ; =============================================================================
 
-; --- Macros de Entrada/Salida ---
-; Macro para imprimir cadena en consola (usando INT 21h AH=09h)
-MACRO IMP_CADENA cadena
-    MOV AH, 09h
-    LEA DX, cadena
-    INT 21h
+; -----------------------------------------------------------------------------
+; IMP_CAD_LIT <etiqueta>
+;   impcad("literal"): el argumento es la etiqueta de una cadena terminada en 0
+;   definida en .DATA. Imprime el texto y un salto de linea.
+; -----------------------------------------------------------------------------
+IMP_CAD_LIT MACRO etiqueta
+    MOV SI, OFFSET etiqueta
+    CALL _PRINT_STR
+    CALL _PRINT_NL
 ENDM
 
-; Macro para leer carácter entero desde teclado (INT 21h AH=01h)
-MACRO LEER_ENTERO
-    MOV AH, 01h
-    INT 21h
-    SUB AL, '0' ; Convertir de ASCII a entero
+; -----------------------------------------------------------------------------
+; IMP_CAD_VAR <variable>
+;   impcad(variableCad): la variable (DW) guarda el offset de la cadena.
+;   Imprime el texto apuntado y un salto de linea.
+; -----------------------------------------------------------------------------
+IMP_CAD_VAR MACRO variable
+    MOV SI, variable
+    CALL _PRINT_STR
+    CALL _PRINT_NL
 ENDM
 
-; Macro para leer cadena de texto desde teclado
-MACRO LEER_CADENA buffer, tamano
+; -----------------------------------------------------------------------------
+; IMP_DIG
+;   Equivale a impdig(...) cuando el valor ya esta cargado en AX.
+;   Imprime el entero con signo de 16 bits y un salto de linea.
+; -----------------------------------------------------------------------------
+IMP_DIG MACRO
+    CALL _PRINT_INT
+    CALL _PRINT_NL
+ENDM
+
+; -----------------------------------------------------------------------------
+; IMP_BOOL
+;   Equivale a impBool(...) cuando el valor ya esta cargado en AX.
+;   Imprime "verdadero" o "falso" y un salto de linea.
+; -----------------------------------------------------------------------------
+IMP_BOOL MACRO
+    CALL _PRINT_BOOL
+    CALL _PRINT_NL
+ENDM
+
+; -----------------------------------------------------------------------------
+; LEER_DIG
+;   Equivale a leerdig(var): lee un entero decimal desde el teclado y deja el
+;   resultado en AX (el generador hace luego MOV var, AX).
+; -----------------------------------------------------------------------------
+LEER_DIG MACRO
+    CALL _READ_INT
+ENDM
+
+; -----------------------------------------------------------------------------
+; LEER_CAD
+;   Equivale a leercad(var): lee una linea de texto y la copia terminada en 0
+;   en el buffer apuntado por DI (256 bytes como maximo).
+; -----------------------------------------------------------------------------
+LEER_CAD MACRO
+    CALL _READ_STR
+ENDM
+
+; =============================================================================
+; Macros auxiliares (disponibles para codigo escrito a mano)
+; =============================================================================
+
+; Imprime una cadena SIN salto de linea (INT 21h / AH=09h).
+; La cadena debe terminar en '$'.
+IMP_CAD_DIRECTA MACRO etiqueta
     PUSH AX
     PUSH DX
-    MOV AH, 0Ah
-    LEA DX, buffer
+    MOV AH, 09h
+    MOV DX, OFFSET etiqueta
     INT 21h
     POP DX
     POP AX
 ENDM
 
-; --- Macros de Aritmética ---
-; Macro para sumar dos números (resultado en AL)
-MACRO SUMAR a, b
+; Lee un solo caracter y lo convierte de ASCII a digito (resultado en AL).
+LEER_DIGITO MACRO
+    MOV AH, 01h
+    INT 21h
+    SUB AL, '0'
+    MOV AH, 00h
+ENDM
+
+; Aritmetica de 8 bits.
+SUMAR MACRO a, b
     MOV AL, a
     ADD AL, b
 ENDM
 
-; Macro para restar dos números (resultado en AL)
-MACRO RESTAR a, b
+RESTAR MACRO a, b
     MOV AL, a
     SUB AL, b
 ENDM
 
-; Macro para multiplicar dos números (resultado en AX)
-MACRO MULTIPLICAR a, b
+MULTIPLICAR MACRO a, b
     MOV AL, a
     MUL b
 ENDM
 
-; Macro para dividir dos números (cociente en AL, residuo en AH)
-MACRO DIVIDIR dividendo, divisor
+DIVIDIR MACRO dividendo, divisor
     MOV AX, dividendo
     MOV BL, divisor
     DIV BL
 ENDM
 
-; --- Macros de Comparación ---
-; Macro para comparar si dos valores son iguales
-MACRO COMPARAR_IGUAL a, b
-    CMP a, b
-    SETE al
-ENDM
-
-; Macro para comparar si dos valores son diferentes
-MACRO COMPARAR_DIFERENTE a, b
-    CMP a, b
-    SETNE al
-ENDM
-
-; Macro para comparar mayor que
-MACRO COMPARAR_MAYOR a, b
-    CMP a, b
-    SETG al
-ENDM
-
-; Macro para comparar menor que
-MACRO COMPARAR_MENOR a, b
-    CMP a, b
-    SETL al
-ENDM
-
-; Macro para comparar mayor o igual
-MACRO COMPARAR_MAYOR_IGUAL a, b
-    CMP a, b
-    SETGE al
-ENDM
-
-; Macro para comparar menor o igual
-MACRO COMPARAR_MENOR_IGUAL a, b
-    CMP a, b
-    SETLE al
-ENDM
-
-; --- Macros de Lógica ---
-; Macro para operación AND lógica
-MACRO LOG_AND a, b
+; Logica booleana de 8 bits (0 = falso, distinto de 0 = verdadero).
+LOG_AND MACRO a, b
     MOV AL, a
     AND AL, b
 ENDM
 
-; Macro para operación OR lógica
-MACRO LOG_OR a, b
+LOG_OR MACRO a, b
     MOV AL, a
     OR AL, b
 ENDM
 
-; Macro para operación NOT lógica
-MACRO LOG_NOT a
+LOG_NOT MACRO a
     MOV AL, a
     NOT AL
 ENDM
 
-; --- Macros de Control ---
-; Macro para salto condicional corto
-MACRO SALTO_CONDICIONAL cond, etiqueta
-    cond etiqueta
-ENDM
-
-; Macro para salto incondicional
-MACRO SALTO_INCONDICIONAL etiqueta
-    JMP etiqueta
-ENDM
-
-; --- Macros de Variable ---
-; Macro para asignar valor a variable
-MACRO ASIGNAR variable, valor
+; Asignacion simple de memoria.
+ASIGNAR MACRO variable, valor
     MOV variable, valor
 ENDM
 
-; Macro para cargar dirección de variable
-MACRO CARGAR_DIR variable, destino
-    MOV destino, OFFSET variable
+; Carga en un registro la direccion de una variable.
+CARGAR_DIR MACRO variable, registro
+    MOV registro, OFFSET variable
 ENDM
-
-; --- Macros para Cadenas ---
-; Macro para obtener longitud de cadena
-MACRO LONGITUD_CADENA cadena, resultado
-    PUSH AX
-    PUSH CX
-    PUSH DI
-    XOR AX, AX
-    XOR CX, CX
-    XOR DI, DI
-    MOV AL, cadena[DI]
-    INC DI
-    INC AX
-    CMP AL, 0
-    JNZ longitud_loop
-    MOV resultado, AX
-    POP DI
-    POP CX
-    POP AX
-longitud_loop:
-    CMP AL, 0
-    INC AX
-    INC DI
-    JMP longitud_loop
-ENDM
-
-; =============================================================================
-; MACROS ESPECÍFICAS PARA E/S DEL LENGUAJE PF2025
-; =============================================================================
-
-; Macro para impcad (imprimir cadena)
-MACRO IMP_CAD str_offset
-    PUSH AX
-    PUSH DX
-    MOV AH, 09h
-    LEA DX, str_offset
-    INT 21h
-    POP DX
-    POP AX
-ENDM
-
-; Macro para leerdig (leer entero decimal)
-MACRO LEER_ENTERO_AX
-    MOV AH, 01h
-    INT 21h
-    SUB AL, '0'
-    MOV AH, 00h ; Limpiar AH
-ENDM
-
-; Macro para impdig (imprimir entero decimal)
-MACRO IMP_ENTERO valor
-    PUSH AX
-    PUSH BX
-    PUSH CX
-    PUSH DX
-    MOV AX, valor
-    MOV CX, 0
-    MOV BX, 10
-div_loop:
-    XOR DX, DX
-    DIV BX
-    PUSH DX
-    INC CX
-    OR AX, AX
-    JNZ div_loop
-    MOV AH, 02h
-impr_loop:
-    POP DX
-    ADD DL, '0'
-    MOV AH, 02h
-    INT 21h
-    LOOP impr_loop
-    POP DX
-    POP CX
-    POP BX
-    POP AX
-ENDM
-
-; =============================================================================
-; ESTRUCTURAS DE CONTROL PF2025
-; =============================================================================
-
-; Macro para inicio de bloque SI
-MACRO SI_INICIO condicion
-    CMP condicion, 0
-    JE SI_FALSO
-ENDM
-
-; Macro para fin de bloque SI
-MACRO SI_FIN
-    JMP SI_FINAL
-SI_FALSO:
-SI_FINAL:
-ENDM
-
-; Macro para inicio de bloque MIENTRAS
-MACRO MIENTRAS_INICIO condicion
-    PUSH AX
-    CMP condicion, 0
-    JE MIENTRAS_FIN
-    POP AX
-ENDM
-
-; Macro para fin de bloque MIENTRAS
-MACRO MIENTRAS_FIN
-    POP AX
-    JMP MIENTRAS_INICIO
-MIENTRAS_FIN_LABEL:
-ENDM
-
-; =============================================================================
-; CONSTANTES DE MEMORIA
-; =============================================================================
-
-; Segmento de datos definido externamente
-.DATA
-    ; Variables definidas por el usuario en el programa PF2025
-    V_a DW ?
-    V_b DW ?
-    V_resultado DW ?
-    V_nombreUsuario DB 256 DUP(?)
-    B_nombreUsuario DB 256 DUP(0)
-    V_esValido DW ?
-    V_terminado DW ?
-    ; Buffer de entrada
-    _DOS_INBUF DB 253
-    _DOS_INLEN DB 0
-    _DOS_INTXT DB 254 DUP(0)
-
-; Segmento de código
-.CODE
-    MAIN PROC
-; =============================================================================
-
-; Ejemplo de uso en un programa PF2025:
-; impcad("Ingrese un número");
-; leerdig(a);
-; impdig(a);
-
-; --- Ejemplo de impresión de cadena ---
-; IMP_CADENA OFFSET S_0 ; Imprimir "Ingrese un número"
-
-; --- Ejemplo de lectura de entero ---
-; LEER_ENTERO_AX ; Deja el entero leído en AL
-
-; --- Ejemplo de impresión de entero ---
-; IMP_ENTERO V_a ; Imprime el valor de la variable a
-
-MAIN ENDP
-END

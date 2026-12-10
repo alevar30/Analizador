@@ -5,6 +5,7 @@ Lexical + semantic analyzer for the educational language **PF2025** (Lenguajes y
 
 ## Commands
 - Run the analyzer: `python3 src/analizador_lexico.py` (run from the project dir; paths resolve relative to the script location, so CWD is irrelevant).
+- Build the DOS executable: `compilar_exe.bat` (double-click or run it) regenerates all outputs, copies `macros/macros.lib` to `salida/macros/`, then assembles and links inside DOSBox 0.74 with `tools/TASM.EXE` + `tools/TLINK.EXE`, producing `salida/progfte.exe`. Verified flow: `tasm progfte.asm` then `tlink progfte` from `salida/`. `MASM.EXE`/`LINK` are not used (16-bit DOS tools, only runnable inside DOSBox).
 - It reads `entrada/progfte.txt` and overwrites `salida/progfte.{dep,tab,tok,sem,ast.json}` on every run. Treat `salida/` as generated output — never edit by hand.
 - Verify by running the script and checking the trailer (`Total de errores`). With the current input this is 292 tokens, 64 symbols, 6 variables, and 3 errors (rows 13, 29, 75).
 

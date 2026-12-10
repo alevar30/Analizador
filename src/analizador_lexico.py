@@ -2677,40 +2677,35 @@ class GeneradorCodigoObjeto:
         self._ensamblar_documento()
         return self.lineas_asm
 
+    def _emitir_impcad(self, arg):
+        """Emite la macro IMP_CAD_LIT (literal) o IMP_CAD_VAR (variable cad)."""
+        operando = self._operando_valor(arg)
+        if operando.startswith('OFFSET '):
+            self._emit(f'    IMP_CAD_LIT {operando[len("OFFSET "):]}')
+        else:
+            self._emit(f'    IMP_CAD_VAR {operando}')
+
     def _traducir_llamada(self, funcion, arg):
         if arg is None:
             return
         tipo_arg = self._tipo_de(arg)
 
-        if funcion == 'impcad':
-            self._emit(f'    MOV SI, {self._operando_valor(arg)}')
-            self._emit('    CALL _PRINT_STR')
-            self._emit('    CALL _PRINT_NL')
+        # Cada llamada del lenguaje se traduce a la macro equivalente de
+        # macros\macros.lib (IMP_CAD_LIT/IMP_CAD_VAR, IMP_DIG, IMP_BOOL,
+        # LEER_DIG, LEER_CAD).
+        if funcion == 'impcad' or (funcion in ('impdig', 'impBool') and tipo_arg == 'cad'):
+            self._emitir_impcad(arg)
             self.requiere.update({'PRINT_STR', 'PRINT_NL'})
 
         elif funcion == 'impdig':
-            if tipo_arg == 'cad':
-                self._emit(f'    MOV SI, {self._operando_valor(arg)}')
-                self._emit('    CALL _PRINT_STR')
-                self.requiere.add('PRINT_STR')
-            else:
-                self._cargar_ax(arg)
-                self._emit('    CALL _PRINT_INT')
-                self.requiere.add('PRINT_INT')
-            self._emit('    CALL _PRINT_NL')
-            self.requiere.add('PRINT_NL')
+            self._cargar_ax(arg)
+            self._emit('    IMP_DIG')
+            self.requiere.update({'PRINT_INT', 'PRINT_NL'})
 
         elif funcion == 'impBool':
-            if tipo_arg == 'cad':
-                self._emit(f'    MOV SI, {self._operando_valor(arg)}')
-                self._emit('    CALL _PRINT_STR')
-                self.requiere.add('PRINT_STR')
-            else:
-                self._cargar_ax(arg)
-                self._emit('    CALL _PRINT_BOOL')
-                self.requiere.update({'PRINT_BOOL', 'PRINT_STR'})
-            self._emit('    CALL _PRINT_NL')
-            self.requiere.add('PRINT_NL')
+            self._cargar_ax(arg)
+            self._emit('    IMP_BOOL')
+            self.requiere.update({'PRINT_BOOL', 'PRINT_STR', 'PRINT_NL'})
 
         elif funcion == 'leerdig':
             if arg not in self.mapa_vars or tipo_arg != 'ent':
@@ -2718,7 +2713,7 @@ class GeneradorCodigoObjeto:
                 self.advertencias.append(msg)
                 self._emit(f'    ; [OMITIDO] {msg}')
             else:
-                self._emit('    CALL _READ_INT')
+                self._emit('    LEER_DIG')
                 self._emit(f'    MOV {self._destino_mem(arg)}, AX')
                 self.requiere.update({'READ_INT', 'PRINT_NL'})
 
@@ -2730,7 +2725,7 @@ class GeneradorCodigoObjeto:
             else:
                 buf = self.mapa_bufs[arg]
                 self._emit(f'    MOV DI, OFFSET {buf}')
-                self._emit('    CALL _READ_STR')
+                self._emit('    LEER_CAD')
                 self._emit(f'    MOV AX, OFFSET {buf}')
                 self._emit(f'    MOV {self.mapa_vars[arg]}, AX')
                 self.requiere.update({'READ_STR', 'PRINT_NL'})

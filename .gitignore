@@ -1,2 +1,22 @@
 __pycache__/
 *.pyc
+
+# Herramientas de ensamblado (TASM/TLINK) y configuracion generada
+tools/
+build/
+salida/macros/
+
+# Artefactos de compilacion en DOSBox
+salida/*.obj
+salida/*.OBJ
+salida/*.exe
+salida/*.EXE
+salida/*.map
+salida/*.MAP
+salida/*.LOG
+salida/*.log
+salida/*.TXT
+
+# Salida de DOSBox
+stdout.txt
+stderr.txt

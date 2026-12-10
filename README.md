@@ -12,6 +12,22 @@ python src/analizador_lexico.py
 
 El analizador localiza sus archivos respecto a `src/analizador_lexico.py`, independientemente del directorio de ejecución. **No modificar `entrada/progfte.txt`**, entrada fija de la práctica.
 
+## Compilar y ejecutar el .exe en DOSBox
+
+```powershell
+compilar_exe.bat
+```
+
+El script hace todo en un solo paso:
+
+1. Ejecuta el analizador y regenera `salida/progfte.asm`.
+2. Copia `macros/macros.lib` a `salida/macros/` para resolver el `INCLUDE`.
+3. Abre DOSBox, ensambla con TASM (`tools/TASM.EXE`), enlaza con TLINK (`tools/TLINK.EXE`) y ejecuta `salida/progfte.exe`.
+
+Requisitos: Python en el PATH y DOSBox 0.74-3 instalado en `C:\Program Files (x86)\DOSBox-0.74-3\DOSBox.exe` (si cambia, edita `DOSBOXPATH` al inicio del `.bat`).
+
+`MASM.EXE` / `LINK` no son necesarios: son programas de 16 bits y Windows de 64 bits no los ejecuta fuera de DOSBox.
+
 ## Archivos
 
 | Archivo | Contenido |

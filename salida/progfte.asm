@@ -49,18 +49,14 @@ MAIN PROC
     MOV V_nombreUsuario, AX
     ; [11] param "Ingrese el primer numero"
     ; [11] call impcad, 1
-    MOV SI, OFFSET S_0
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_0
     ; [12] param a
     ; [12] call leerdig, 1
-    CALL _READ_INT
+    LEER_DIG
     MOV V_a, AX
     ; [13] param "Ingrese el segundo numero"
     ; [13] call impcad, 1
-    MOV SI, OFFSET S_1
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_1
     ; [14] param nombreUsuario
     ; [14] call leerdig, 1
     ; [OMITIDO] Llamada leerdig('nombreUsuario') omitida: se requiere variable ent (error semantico previo)
@@ -78,53 +74,41 @@ MAIN PROC
     MOV V_resultado, AX
     ; [22] param "El resultado de la suma es:"
     ; [22] call impcad, 1
-    MOV SI, OFFSET S_2
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_2
     ; [23] param 12
     ; [23] call impdig, 1
     MOV AX, 12
-    CALL _PRINT_INT
-    CALL _PRINT_NL
+    IMP_DIG
     ; [24] resultado = 20
     MOV AX, 20
     MOV V_resultado, AX
     ; [25] param "El resultado de la multiplicacion es:"
     ; [25] call impcad, 1
-    MOV SI, OFFSET S_3
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_3
     ; [26] param 20
     ; [26] call impdig, 1
     MOV AX, 20
-    CALL _PRINT_INT
-    CALL _PRINT_NL
+    IMP_DIG
     ; [27] resultado = 8
     MOV AX, 8
     MOV V_resultado, AX
     ; [28] param "El resultado de la resta es:"
     ; [28] call impcad, 1
-    MOV SI, OFFSET S_4
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_4
     ; [29] param 8
     ; [29] call impdig, 1
     MOV AX, 8
-    CALL _PRINT_INT
-    CALL _PRINT_NL
+    IMP_DIG
     ; [30] resultado = 5
     MOV AX, 5
     MOV V_resultado, AX
     ; [33] param "El resultado de la division es:"
     ; [33] call impcad, 1
-    MOV SI, OFFSET S_5
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_5
     ; [34] param 5
     ; [34] call impdig, 1
     MOV AX, 5
-    CALL _PRINT_INT
-    CALL _PRINT_NL
+    IMP_DIG
     ; [36] esValido = verdadero
     MOV AX, 1
     MOV V_esValido, AX
@@ -139,18 +123,14 @@ MAIN PROC
 PASO_1:
     ; [40] param "Los numeros son iguales"
     ; [40] call impcad, 1
-    MOV SI, OFFSET S_6
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_6
     ; [39] goto L3
     JMP L_L3
     ; [39] L2:
 L_L2:
     ; [42] param "Los numeros son diferentes"
     ; [42] call impcad, 1
-    MOV SI, OFFSET S_7
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_7
     ; [39] L3:
 L_L3:
     ; [44] if a == b goto L5
@@ -161,9 +141,7 @@ L_L3:
 PASO_2:
     ; [45] param "Los numeros son diferentes"
     ; [45] call impcad, 1
-    MOV SI, OFFSET S_7
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_7
     ; [44] L5:
 L_L5:
     ; [47] if a <= b goto L7
@@ -174,9 +152,7 @@ L_L5:
 PASO_3:
     ; [48] param "El primer numero es mayor"
     ; [48] call impcad, 1
-    MOV SI, OFFSET S_8
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_8
     ; [47] L7:
 L_L7:
     ; [50] if a >= b goto L9
@@ -187,9 +163,7 @@ L_L7:
 PASO_4:
     ; [51] param "El segundo numero es mayor"
     ; [51] call impcad, 1
-    MOV SI, OFFSET S_9
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_9
     ; [50] L9:
 L_L9:
     ; [53] if a < b goto L11
@@ -200,9 +174,7 @@ L_L9:
 PASO_5:
     ; [54] param "El primer numero es mayor o igual"
     ; [54] call impcad, 1
-    MOV SI, OFFSET S_10
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_10
     ; [53] L11:
 L_L11:
     ; [56] if a > b goto L13
@@ -213,9 +185,7 @@ L_L11:
 PASO_6:
     ; [57] param "El segundo numero es mayor o igual"
     ; [57] call impcad, 1
-    MOV SI, OFFSET S_11
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_11
     ; [56] L13:
 L_L13:
     ; [60] if a <= b goto L16
@@ -232,9 +202,7 @@ PASO_7:
 PASO_8:
     ; [61] param "a es mayor y b es positivo"
     ; [61] call impcad, 1
-    MOV SI, OFFSET S_12
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_12
     ; [60] L16:
 L_L16:
     ; [63] if a == b goto L18
@@ -253,9 +221,7 @@ PASO_10:
 L_L18:
     ; [64] param "a es igual a b o b es cero"
     ; [64] call impcad, 1
-    MOV SI, OFFSET S_13
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_13
     ; [63] L19:
 L_L19:
     ; [66] if esValido goto L21
@@ -266,9 +232,7 @@ L_L19:
 PASO_11:
     ; [67] param "esValido es falso"
     ; [67] call impcad, 1
-    MOV SI, OFFSET S_14
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_14
     ; [66] L21:
 L_L21:
     ; [69] if terminado goto L24
@@ -285,32 +249,24 @@ PASO_12:
 PASO_13:
     ; [70] param "El programa continua"
     ; [70] call impcad, 1
-    MOV SI, OFFSET S_15
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_15
     ; [69] L24:
 L_L24:
     ; [73] param "Ingrese su nombre:"
     ; [73] call impcad, 1
-    MOV SI, OFFSET S_16
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_16
     ; [74] param nombreUsuario
     ; [74] call leercad, 1
     MOV DI, OFFSET B_nombreUsuario
-    CALL _READ_STR
+    LEER_CAD
     MOV AX, OFFSET B_nombreUsuario
     MOV V_nombreUsuario, AX
     ; [75] param "Hola usuario:"
     ; [75] call impcad, 1
-    MOV SI, OFFSET S_17
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_LIT S_17
     ; [76] param nombreUsuario
     ; [76] call impcad, 1
-    MOV SI, V_nombreUsuario
-    CALL _PRINT_STR
-    CALL _PRINT_NL
+    IMP_CAD_VAR V_nombreUsuario
     ; [77] t12 = a + b
     MOV AX, V_a
     ADD AX, V_b

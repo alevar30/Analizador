@@ -1,0 +1,58 @@
+pf2025 CalculadoraBasica
+decl
+Ent num1, num2;
+Ent suma, resta, multiplicacion, division;
+Ent opcion;
+inicio
+impcad("          +=============== CALCULADORA BASICA PF2025 ================+");
+impcad("          +----------------------------------------------------------+");
+impcad("          |          Primer numero              : ");
+leerdig(num1);
+impcad("          +----------------------------------------------------------+");
+impcad("          |          Segundo numero             : ");
+leerdig(num2);
+impcad("          +----------------------------------------------------------+");
+impcad("          +------------------ MENU DE OPERACIONES -------------------+");
+impcad("          |                1) Suma                                   |");
+impcad("          |                2) Resta                                  |");
+impcad("          |                3) Multiplicacion                         |");
+impcad("          |                4) Division                               |");
+impcad("          |          Seleccione una opcion      : ");
+leerdig(opcion);
+mientras opcion < 1 o opcion > 4 hacer
+impcad("          +----------------------------------------------------------+");
+impcad("          |          Opcion no valida (1-4)     : ");
+leerdig(opcion);
+finmientras;
+suma := num1 + num2;
+resta := num1 - num2;
+multiplicacion := num1 * num2;
+division := 0;
+impcad("          +----------------------- RESULTADOS -----------------------+");
+si opcion == 1 entonces
+impcad("          |          Operacion elegida ........ : Suma               |");
+finsi;
+si opcion == 2 entonces
+impcad("          |          Operacion elegida ........ : Resta              |");
+finsi;
+si opcion == 3 entonces
+impcad("          |          Operacion elegida ........ : Multiplicacion     |");
+finsi;
+si opcion == 4 entonces
+impcad("          |          Operacion elegida ........ : Division           |");
+finsi;
+impcad("          |          Suma ..................... : ");
+impdig(suma);
+impcad("          |          Resta .................... : ");
+impdig(resta);
+impcad("          |          Multiplicacion ........... : ");
+impdig(multiplicacion);
+si num2 == 0 entonces
+impcad("          |          Division ................. : no definida (b=0)  |");
+sino
+division := num1 / num2;
+impcad("          |          Division ................. : ");
+impdig(division);
+finsi;
+impcad("          +==========================================================+");
+fin

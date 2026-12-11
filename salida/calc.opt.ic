@@ -1,0 +1,104 @@
+==============================================================================
+   CODIGO INTERMEDIO DE TRES DIRECCIONES (TAC) OPTIMIZADO - PF2025
+==============================================================================
+Programa: CalculadoraBasica
+Instrucciones optimizadas: 93 (antes: 106, reduccion: 12.3%)
+
+Reng.   No.  Instruccion
+------------------------------------------------------------------------------
+   13     1  param "          +=============== CALCULADORA BASICA PF2025 ================+"
+   13     2  call impcad, 1
+   14     3  param "          +----------------------------------------------------------+"
+   14     4  call impcad, 1
+   15     5  param "          |          Primer numero              : "
+   15     6  call impcad, 1
+   16     7  param num1
+   16     8  call leerdig, 1
+   17     9  param "          +----------------------------------------------------------+"
+   17    10  call impcad, 1
+   18    11  param "          |          Segundo numero             : "
+   18    12  call impcad, 1
+   19    13  param num2
+   19    14  call leerdig, 1
+   20    15  param "          +----------------------------------------------------------+"
+   20    16  call impcad, 1
+   21    17  param "          +------------------ MENU DE OPERACIONES -------------------+"
+   21    18  call impcad, 1
+   22    19  param "          |                1) Suma                                   |"
+   22    20  call impcad, 1
+   23    21  param "          |                2) Resta                                  |"
+   23    22  call impcad, 1
+   24    23  param "          |                3) Multiplicacion                         |"
+   24    24  call impcad, 1
+   25    25  param "          |                4) Division                               |"
+   25    26  call impcad, 1
+   26    27  param "          |          Seleccione una opcion      : "
+   26    28  call impcad, 1
+   27    29  param opcion
+   27    30  call leerdig, 1
+   29    31  L1:
+   29    32  if opcion < 1 goto L3
+   29    33  if opcion <= 4 goto L4
+   29    34  L3:
+   30    35  param "          +----------------------------------------------------------+"
+   30    36  call impcad, 1
+   31    37  param "          |          Opcion no valida (1-4)     : "
+   31    38  call impcad, 1
+   32    39  param opcion
+   32    40  call leerdig, 1
+   29    41  goto L1
+   29    42  L4:
+   35    43  t1 = num1 + num2
+   35    44  suma = t1
+   36    45  t2 = num1 - num2
+   36    46  resta = t2
+   37    47  t3 = num1 * num2
+   37    48  multiplicacion = t3
+   38    49  division = 0
+   40    50  param "          +----------------------- RESULTADOS -----------------------+"
+   40    51  call impcad, 1
+   41    52  if opcion != 1 goto L6
+   42    53  param "          |          Operacion elegida ........ : Suma               |"
+   42    54  call impcad, 1
+   41    55  L6:
+   44    56  if opcion != 2 goto L8
+   45    57  param "          |          Operacion elegida ........ : Resta              |"
+   45    58  call impcad, 1
+   44    59  L8:
+   47    60  if opcion != 3 goto L10
+   48    61  param "          |          Operacion elegida ........ : Multiplicacion     |"
+   48    62  call impcad, 1
+   47    63  L10:
+   50    64  if opcion != 4 goto L12
+   51    65  param "          |          Operacion elegida ........ : Division           |"
+   51    66  call impcad, 1
+   50    67  L12:
+   54    68  param "          |          Suma ..................... : "
+   54    69  call impcad, 1
+   55    70  param suma
+   55    71  call impdig, 1
+   56    72  param "          |          Resta .................... : "
+   56    73  call impcad, 1
+   57    74  param resta
+   57    75  call impdig, 1
+   58    76  param "          |          Multiplicacion ........... : "
+   58    77  call impcad, 1
+   59    78  param multiplicacion
+   59    79  call impdig, 1
+   61    80  if num2 != 0 goto L14
+   62    81  param "          |          Division ................. : no definida (b=0)  |"
+   62    82  call impcad, 1
+   61    83  goto L15
+   61    84  L14:
+   64    85  t4 = num1 / num2
+   64    86  division = t4
+   65    87  param "          |          Division ................. : "
+   65    88  call impcad, 1
+   66    89  param t4
+   66    90  call impdig, 1
+   61    91  L15:
+   69    92  param "          +==========================================================+"
+   69    93  call impcad, 1
+==============================================================================
+Temporales: 4; etiquetas: 9
+Optimizaciones aplicadas: 14

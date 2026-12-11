@@ -37,6 +37,7 @@ INCLUDE macros\macros.lib
     S_16             DB 'Ingrese su nombre:', 0
     S_17             DB 'Hola usuario:', 0
     ; --- Datos auxiliares de E/S (DOS INT 21h) ---
+    _COL_ACT         DW 0          ; columna actual del cursor
     _DOS_INBUF       DB 253
     _DOS_INLEN       DB 0
     _DOS_INTXT       DB 254 DUP(0)
@@ -286,6 +287,7 @@ _PRINT_NL PROC
     INT 21h
     MOV DL, 0Ah
     INT 21h
+    MOV _COL_ACT, 0
     POP DX
     POP AX
     RET
@@ -303,6 +305,7 @@ _PS_LOOP:
     MOV DL, AL
     MOV AH, 02h
     INT 21h
+    INC _COL_ACT
     INC SI
     JMP _PS_LOOP
 _PS_FIN:
@@ -324,6 +327,7 @@ _PRINT_INT PROC
     MOV AH, 02h
     MOV DL, '-'
     INT 21h
+    INC _COL_ACT
     POP AX
     NEG AX
 _PI_POS:
@@ -341,6 +345,7 @@ _PI_OUT:
     ADD DL, '0'
     MOV AH, 02h
     INT 21h
+    INC _COL_ACT
     LOOP _PI_OUT
     POP DX
     POP CX
@@ -361,7 +366,8 @@ _READ_STR PROC
     MOV DX, OFFSET _DOS_INBUF
     MOV AH, 0Ah
     INT 21h
-    CALL _PRINT_NL
+    ; El Enter ya avanzo el cursor: no se agrega otro salto
+    MOV _COL_ACT, 0
     XOR CH, CH
     MOV CL, _DOS_INLEN
     MOV SI, OFFSET _DOS_INTXT
@@ -395,7 +401,8 @@ _READ_INT PROC
     MOV DX, OFFSET _DOS_INBUF
     MOV AH, 0Ah
     INT 21h
-    CALL _PRINT_NL
+    ; El Enter ya avanzo el cursor: no se agrega otro salto
+    MOV _COL_ACT, 0
     XOR CH, CH
     MOV CL, _DOS_INLEN
     MOV SI, OFFSET _DOS_INTXT

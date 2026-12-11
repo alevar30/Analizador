@@ -1,0 +1,963 @@
+{
+  "clase": "Programa",
+  "lexema": "pf2025",
+  "renglon": 1,
+  "columna": 1,
+  "tipo": null,
+  "nombre": "CalculadoraBasica",
+  "declaraciones": [
+    {
+      "clase": "Declaracion",
+      "lexema": "num1",
+      "renglon": 8,
+      "columna": 9,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "num2",
+      "renglon": 8,
+      "columna": 15,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "suma",
+      "renglon": 9,
+      "columna": 9,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "resta",
+      "renglon": 9,
+      "columna": 15,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "multiplicacion",
+      "renglon": 9,
+      "columna": 22,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "division",
+      "renglon": 9,
+      "columna": 38,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "opcion",
+      "renglon": 10,
+      "columna": 9,
+      "tipo": "ent",
+      "ambito": "global"
+    }
+  ],
+  "cuerpo": [
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 13,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +=============== CALCULADORA BASICA PF2025 ================+\"",
+        "renglon": 13,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 14,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +----------------------------------------------------------+\"",
+        "renglon": 14,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 15,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Primer numero              : \"",
+        "renglon": 15,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "leerdig",
+      "renglon": 16,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "num1",
+        "renglon": 16,
+        "columna": 13,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 17,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +----------------------------------------------------------+\"",
+        "renglon": 17,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 18,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Segundo numero             : \"",
+        "renglon": 18,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "leerdig",
+      "renglon": 19,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "num2",
+        "renglon": 19,
+        "columna": 13,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 20,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +----------------------------------------------------------+\"",
+        "renglon": 20,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 21,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +------------------ MENU DE OPERACIONES -------------------+\"",
+        "renglon": 21,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 22,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |                1) Suma                                   |\"",
+        "renglon": 22,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 23,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |                2) Resta                                  |\"",
+        "renglon": 23,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 24,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |                3) Multiplicacion                         |\"",
+        "renglon": 24,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 25,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |                4) Division                               |\"",
+        "renglon": 25,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 26,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Seleccione una opcion      : \"",
+        "renglon": 26,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "leerdig",
+      "renglon": 27,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "opcion",
+        "renglon": 27,
+        "columna": 13,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Mientras",
+      "lexema": "mientras",
+      "renglon": 29,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "o",
+        "renglon": 29,
+        "columna": 25,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Binario",
+            "lexema": "<",
+            "renglon": 29,
+            "columna": 21,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "opcion",
+                "renglon": 29,
+                "columna": 14,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Literal",
+                "lexema": "1",
+                "renglon": 29,
+                "columna": 23,
+                "tipo": "ent",
+                "valor": 1
+              }
+            ],
+            "valor": null
+          },
+          {
+            "clase": "Binario",
+            "lexema": ">",
+            "renglon": 29,
+            "columna": 34,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "opcion",
+                "renglon": 29,
+                "columna": 27,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Literal",
+                "lexema": "4",
+                "renglon": 29,
+                "columna": 36,
+                "tipo": "ent",
+                "valor": 4
+              }
+            ],
+            "valor": null
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 30,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          +----------------------------------------------------------+\"",
+            "renglon": 30,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 31,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Opcion no valida (1-4)     : \"",
+            "renglon": 31,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "leerdig",
+          "renglon": 32,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Variable",
+            "lexema": "opcion",
+            "renglon": 32,
+            "columna": 17,
+            "tipo": "ent",
+            "valor": null
+          }
+        }
+      ],
+      "alternativo": []
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "suma",
+      "renglon": 35,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Binario",
+        "lexema": "+",
+        "renglon": 35,
+        "columna": 18,
+        "tipo": "ent",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "num1",
+            "renglon": 35,
+            "columna": 13,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Variable",
+            "lexema": "num2",
+            "renglon": 35,
+            "columna": 20,
+            "tipo": "ent",
+            "valor": null
+          }
+        ],
+        "valor": null
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "resta",
+      "renglon": 36,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Binario",
+        "lexema": "-",
+        "renglon": 36,
+        "columna": 19,
+        "tipo": "ent",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "num1",
+            "renglon": 36,
+            "columna": 14,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Variable",
+            "lexema": "num2",
+            "renglon": 36,
+            "columna": 21,
+            "tipo": "ent",
+            "valor": null
+          }
+        ],
+        "valor": null
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "multiplicacion",
+      "renglon": 37,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Binario",
+        "lexema": "*",
+        "renglon": 37,
+        "columna": 28,
+        "tipo": "ent",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "num1",
+            "renglon": 37,
+            "columna": 23,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Variable",
+            "lexema": "num2",
+            "renglon": 37,
+            "columna": 30,
+            "tipo": "ent",
+            "valor": null
+          }
+        ],
+        "valor": null
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "division",
+      "renglon": 38,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Literal",
+        "lexema": "0",
+        "renglon": 38,
+        "columna": 17,
+        "tipo": "ent",
+        "valor": 0
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 40,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +----------------------- RESULTADOS -----------------------+\"",
+        "renglon": 40,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Si",
+      "lexema": "si",
+      "renglon": 41,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "==",
+        "renglon": 41,
+        "columna": 15,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "opcion",
+            "renglon": 41,
+            "columna": 8,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Literal",
+            "lexema": "1",
+            "renglon": 41,
+            "columna": 18,
+            "tipo": "ent",
+            "valor": 1
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 42,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Operacion elegida ........ : Suma               |\"",
+            "renglon": 42,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        }
+      ],
+      "alternativo": []
+    },
+    {
+      "clase": "Si",
+      "lexema": "si",
+      "renglon": 44,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "==",
+        "renglon": 44,
+        "columna": 15,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "opcion",
+            "renglon": 44,
+            "columna": 8,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Literal",
+            "lexema": "2",
+            "renglon": 44,
+            "columna": 18,
+            "tipo": "ent",
+            "valor": 2
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 45,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Operacion elegida ........ : Resta              |\"",
+            "renglon": 45,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        }
+      ],
+      "alternativo": []
+    },
+    {
+      "clase": "Si",
+      "lexema": "si",
+      "renglon": 47,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "==",
+        "renglon": 47,
+        "columna": 15,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "opcion",
+            "renglon": 47,
+            "columna": 8,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Literal",
+            "lexema": "3",
+            "renglon": 47,
+            "columna": 18,
+            "tipo": "ent",
+            "valor": 3
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 48,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Operacion elegida ........ : Multiplicacion     |\"",
+            "renglon": 48,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        }
+      ],
+      "alternativo": []
+    },
+    {
+      "clase": "Si",
+      "lexema": "si",
+      "renglon": 50,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "==",
+        "renglon": 50,
+        "columna": 15,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "opcion",
+            "renglon": 50,
+            "columna": 8,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Literal",
+            "lexema": "4",
+            "renglon": 50,
+            "columna": 18,
+            "tipo": "ent",
+            "valor": 4
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 51,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Operacion elegida ........ : Division           |\"",
+            "renglon": 51,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        }
+      ],
+      "alternativo": []
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 54,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Suma ..................... : \"",
+        "renglon": 54,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 55,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "suma",
+        "renglon": 55,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 56,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Resta .................... : \"",
+        "renglon": 56,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 57,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "resta",
+        "renglon": 57,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 58,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Multiplicacion ........... : \"",
+        "renglon": 58,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 59,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "multiplicacion",
+        "renglon": 59,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Si",
+      "lexema": "si",
+      "renglon": 61,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "==",
+        "renglon": 61,
+        "columna": 13,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "num2",
+            "renglon": 61,
+            "columna": 8,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Literal",
+            "lexema": "0",
+            "renglon": 61,
+            "columna": 16,
+            "tipo": "ent",
+            "valor": 0
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 62,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Division ................. : no definida (b=0)  |\"",
+            "renglon": 62,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        }
+      ],
+      "alternativo": [
+        {
+          "clase": "Asignacion",
+          "lexema": "division",
+          "renglon": 64,
+          "columna": 9,
+          "tipo": "ent",
+          "expresion": {
+            "clase": "Binario",
+            "lexema": "/",
+            "renglon": 64,
+            "columna": 26,
+            "tipo": "ent",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "num1",
+                "renglon": 64,
+                "columna": 21,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Variable",
+                "lexema": "num2",
+                "renglon": 64,
+                "columna": 28,
+                "tipo": "ent",
+                "valor": null
+              }
+            ],
+            "valor": null
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 65,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Division ................. : \"",
+            "renglon": 65,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "impdig",
+          "renglon": 66,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Variable",
+            "lexema": "division",
+            "renglon": 66,
+            "columna": 16,
+            "tipo": "ent",
+            "valor": null
+          }
+        }
+      ]
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 69,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +==========================================================+\"",
+        "renglon": 69,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    }
+  ]
+}

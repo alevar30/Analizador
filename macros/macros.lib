@@ -35,6 +35,26 @@ IMP_CAD_VAR MACRO variable
 ENDM
 
 ; -----------------------------------------------------------------------------
+; IMP_CAD_LIT_FILA <etiqueta>
+;   Igual que IMP_CAD_LIT pero SIN salto de linea: se usa para imprimir el
+;   encabezado de una fila del marco y dejar abierta la linea donde ira el
+;   valor (impdig/impBool) o lo que escriba el usuario (leerdig/leercad).
+; -----------------------------------------------------------------------------
+IMP_CAD_LIT_FILA MACRO etiqueta
+    MOV SI, OFFSET etiqueta
+    CALL _PRINT_STR
+ENDM
+
+; -----------------------------------------------------------------------------
+; IMP_CAD_VAR_FILA <variable>
+;   Igual que IMP_CAD_VAR pero SIN salto de linea.
+; -----------------------------------------------------------------------------
+IMP_CAD_VAR_FILA MACRO variable
+    MOV SI, variable
+    CALL _PRINT_STR
+ENDM
+
+; -----------------------------------------------------------------------------
 ; IMP_DIG
 ;   Equivale a impdig(...) cuando el valor ya esta cargado en AX.
 ;   Imprime el entero con signo de 16 bits y un salto de linea.
@@ -45,6 +65,17 @@ IMP_DIG MACRO
 ENDM
 
 ; -----------------------------------------------------------------------------
+; IMP_DIG_FILA <columna>
+;   Imprime el entero de AX dentro de una fila del marco: rellena con espacios
+;   hasta <columna>, escribe el borde derecho '|' y salta de linea.
+; -----------------------------------------------------------------------------
+IMP_DIG_FILA MACRO columna
+    CALL _PRINT_INT
+    MOV BX, columna
+    CALL _FIN_FILA
+ENDM
+
+; -----------------------------------------------------------------------------
 ; IMP_BOOL
 ;   Equivale a impBool(...) cuando el valor ya esta cargado en AX.
 ;   Imprime "verdadero" o "falso" y un salto de linea.
@@ -52,6 +83,16 @@ ENDM
 IMP_BOOL MACRO
     CALL _PRINT_BOOL
     CALL _PRINT_NL
+ENDM
+
+; -----------------------------------------------------------------------------
+; IMP_BOOL_FILA <columna>
+;   Igual que IMP_BOOL pero cerrando la fila del marco.
+; -----------------------------------------------------------------------------
+IMP_BOOL_FILA MACRO columna
+    CALL _PRINT_BOOL
+    MOV BX, columna
+    CALL _FIN_FILA
 ENDM
 
 ; -----------------------------------------------------------------------------

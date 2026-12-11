@@ -2309,6 +2309,11 @@ class GeneradorCodigoObjeto:
 
     ARIT_BINARIAS = {'+', '-', '*', '/'}
 
+    # Columna (0-79) donde termina el marco de 60 columnas usado por los
+    # programas de ejemplo: margen de 10 + 59 = 69. La usan IMP_DIG_FILA e
+    # IMP_BOOL_FILA para rellenar la fila y escribir el borde derecho.
+    COL_BORDE_MARCO = 69
+
     def __init__(self, cuadruplos, direcciones, tabla_simbolos,
                  nombre_programa='(sin nombre)'):
         self.cuadruplos = [dict(c) for c in (cuadruplos or [])]
@@ -2331,6 +2336,10 @@ class GeneradorCodigoObjeto:
 
         self._contador_aux = 0
         self._ax_contiene = set()
+        # Una fila del marco queda "abierta" cuando se imprime un literal de
+        # campo (termina en ': ') sin salto de linea; el siguiente impdig/impBool
+        # la cierra con el borde derecho.
+        self._fila_abierta = False
         self._usados_ci = {
             'main', '_print_nl', '_print_str', '_print_int', '_print_bool',
             '_read_str', '_read_int', '_str_cmp', '_err_div_cero',
@@ -2529,6 +2538,7 @@ class GeneradorCodigoObjeto:
         self.advertencias = []
         self.requiere = set()
         self._ax_contiene = set()
+        self._fila_abierta = False
         cola_params = []
 
         # Inicializacion del segmento de datos y apuntadores de cadenas
@@ -2545,6 +2555,11 @@ class GeneradorCodigoObjeto:
             res = c.get('resultado')
             reng = c.get('renglon', 0)
             self._emit(f'    ; [{reng}] {self._texto_tac(c)}')
+
+            # Cualquier instruccion que no sea el 'param'/'call' de la propia
+            # impresion cierra la fila del marco que quedara abierta.
+            if op not in ('param', 'call'):
+                self._fila_abierta = False
 
             if op == 'label':
                 etq = self.mapa_etqs.setdefault(res, self._sanitizar_simbolo('L_', res))
@@ -2677,11 +2692,28 @@ class GeneradorCodigoObjeto:
         self._ensamblar_documento()
         return self.lineas_asm
 
+    def _es_campo_de_fila(self, arg):
+        """True si el literal es el encabezado de una fila del marco (': ')."""
+        if not self._es_cadena_lit(arg):
+            return False
+        return str(arg)[1:-1].endswith(': ')
+
     def _emitir_impcad(self, arg):
         """Emite la macro IMP_CAD_LIT (literal) o IMP_CAD_VAR (variable cad)."""
+        if self._fila_abierta:
+            # La fila anterior quedo abierta y no recibio valor: se cierra.
+            self._emit('    CALL _PRINT_NL')
+            self.requiere.add('PRINT_NL')
+            self._fila_abierta = False
+
         operando = self._operando_valor(arg)
         if operando.startswith('OFFSET '):
-            self._emit(f'    IMP_CAD_LIT {operando[len("OFFSET "):]}')
+            etiqueta = operando[len('OFFSET '):]
+            if self._es_campo_de_fila(arg):
+                self._emit(f'    IMP_CAD_LIT_FILA {etiqueta}')
+                self._fila_abierta = True
+            else:
+                self._emit(f'    IMP_CAD_LIT {etiqueta}')
         else:
             self._emit(f'    IMP_CAD_VAR {operando}')
 
@@ -2699,13 +2731,24 @@ class GeneradorCodigoObjeto:
 
         elif funcion == 'impdig':
             self._cargar_ax(arg)
-            self._emit('    IMP_DIG')
-            self.requiere.update({'PRINT_INT', 'PRINT_NL'})
+            if self._fila_abierta:
+                self._emit(f'    IMP_DIG_FILA {self.COL_BORDE_MARCO}')
+                self.requiere.update({'PRINT_INT', 'FIN_FILA', 'PRINT_NL'})
+            else:
+                self._emit('    IMP_DIG')
+                self.requiere.update({'PRINT_INT', 'PRINT_NL'})
+            self._fila_abierta = False
 
         elif funcion == 'impBool':
             self._cargar_ax(arg)
-            self._emit('    IMP_BOOL')
-            self.requiere.update({'PRINT_BOOL', 'PRINT_STR', 'PRINT_NL'})
+            if self._fila_abierta:
+                self._emit(f'    IMP_BOOL_FILA {self.COL_BORDE_MARCO}')
+                self.requiere.update({'PRINT_BOOL', 'PRINT_STR', 'FIN_FILA',
+                                      'PRINT_NL'})
+            else:
+                self._emit('    IMP_BOOL')
+                self.requiere.update({'PRINT_BOOL', 'PRINT_STR', 'PRINT_NL'})
+            self._fila_abierta = False
 
         elif funcion == 'leerdig':
             if arg not in self.mapa_vars or tipo_arg != 'ent':
@@ -2716,6 +2759,7 @@ class GeneradorCodigoObjeto:
                 self._emit('    LEER_DIG')
                 self._emit(f'    MOV {self._destino_mem(arg)}, AX')
                 self.requiere.update({'READ_INT', 'PRINT_NL'})
+            self._fila_abierta = False
 
         elif funcion == 'leercad':
             if tipo_arg != 'cad' or arg not in self.mapa_bufs:
@@ -2729,6 +2773,7 @@ class GeneradorCodigoObjeto:
                 self._emit(f'    MOV AX, OFFSET {buf}')
                 self._emit(f'    MOV {self.mapa_vars[arg]}, AX')
                 self.requiere.update({'READ_STR', 'PRINT_NL'})
+            self._fila_abierta = False
 
     # ------------------------------------------------------------------
     # Construccion de secciones .DATA y .CODE
@@ -2807,6 +2852,9 @@ class GeneradorCodigoObjeto:
         # Constantes y buffers internos del runtime
         if self.requiere & {'PRINT_BOOL', 'DIV_CERO', 'READ_INT', 'READ_STR'}:
             out.append('    ; --- Datos auxiliares de E/S (DOS INT 21h) ---')
+        if self.requiere & {'PRINT_STR', 'PRINT_INT', 'PRINT_NL', 'FIN_FILA',
+                            'READ_INT', 'READ_STR'}:
+            out.append('    _COL_ACT         DW 0          ; columna actual del cursor')
         if 'PRINT_BOOL' in self.requiere:
             out.append("    _TXT_TRUE        DB 'verdadero', 0")
             out.append("    _TXT_FALSE       DB 'falso', 0")
@@ -2822,6 +2870,10 @@ class GeneradorCodigoObjeto:
         out.append('MAIN PROC')
         out.extend(self.lineas_codigo)
         out.append('MAIN ENDP')
+        self._emitir_rutinas_auxiliares(out)
+
+    def _emitir_rutinas_auxiliares(self, out):
+        """Emite las rutinas de E/S que usan las macros, solo si se requieren."""
 
         # Procedimientos auxiliares solo si fueron utilizados
         if 'PRINT_NL' in self.requiere:
@@ -2835,6 +2887,7 @@ class GeneradorCodigoObjeto:
                 '    INT 21h',
                 '    MOV DL, 0Ah',
                 '    INT 21h',
+                '    MOV _COL_ACT, 0',
                 '    POP DX',
                 '    POP AX',
                 '    RET',
@@ -2856,6 +2909,7 @@ class GeneradorCodigoObjeto:
                 '    MOV DL, AL',
                 '    MOV AH, 02h',
                 '    INT 21h',
+                '    INC _COL_ACT',
                 '    INC SI',
                 '    JMP _PS_LOOP',
                 '_PS_FIN:',
@@ -2881,6 +2935,7 @@ class GeneradorCodigoObjeto:
                 '    MOV AH, 02h',
                 "    MOV DL, '-'",
                 '    INT 21h',
+                '    INC _COL_ACT',
                 '    POP AX',
                 '    NEG AX',
                 '_PI_POS:',
@@ -2898,6 +2953,7 @@ class GeneradorCodigoObjeto:
                 "    ADD DL, '0'",
                 '    MOV AH, 02h',
                 '    INT 21h',
+                '    INC _COL_ACT',
                 '    LOOP _PI_OUT',
                 '    POP DX',
                 '    POP CX',
@@ -2905,6 +2961,34 @@ class GeneradorCodigoObjeto:
                 '    POP AX',
                 '    RET',
                 '_PRINT_INT ENDP',
+            ])
+
+        if 'FIN_FILA' in self.requiere:
+            out.extend([
+                '',
+                '; Cierra una fila del marco: BX = columna del borde derecho',
+                '_FIN_FILA PROC',
+                '    PUSH AX',
+                '    PUSH CX',
+                '    PUSH DX',
+                '    MOV CX, BX',
+                '    SUB CX, _COL_ACT',
+                '    JLE _FF_BORDE',
+                '_FF_BUCLE:',
+                '    MOV DL, 20h',
+                '    MOV AH, 02h',
+                '    INT 21h',
+                '    LOOP _FF_BUCLE',
+                '_FF_BORDE:',
+                "    MOV DL, '|'",
+                '    MOV AH, 02h',
+                '    INT 21h',
+                '    CALL _PRINT_NL',
+                '    POP DX',
+                '    POP CX',
+                '    POP AX',
+                '    RET',
+                '_FIN_FILA ENDP',
             ])
 
         if 'PRINT_BOOL' in self.requiere:
@@ -2941,7 +3025,8 @@ class GeneradorCodigoObjeto:
                 '    MOV DX, OFFSET _DOS_INBUF',
                 '    MOV AH, 0Ah',
                 '    INT 21h',
-                '    CALL _PRINT_NL',
+                '    ; El Enter ya avanzo el cursor: no se agrega otro salto',
+                '    MOV _COL_ACT, 0',
                 '    XOR CH, CH',
                 '    MOV CL, _DOS_INLEN',
                 '    MOV SI, OFFSET _DOS_INTXT',
@@ -2979,7 +3064,8 @@ class GeneradorCodigoObjeto:
                 '    MOV DX, OFFSET _DOS_INBUF',
                 '    MOV AH, 0Ah',
                 '    INT 21h',
-                '    CALL _PRINT_NL',
+                '    ; El Enter ya avanzo el cursor: no se agrega otro salto',
+                '    MOV _COL_ACT, 0',
                 '    XOR CH, CH',
                 '    MOV CL, _DOS_INLEN',
                 '    MOV SI, OFFSET _DOS_INTXT',

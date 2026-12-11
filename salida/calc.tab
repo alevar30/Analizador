@@ -1,0 +1,70 @@
+============================================================
+        TABLA DE SIMBOLOS - ANALIZADOR LEXICO PF2025
+============================================================
+No     LEXEMA                    TOKEN           REF   
+------------------------------------------------------------
+1      pf2025                    PROG            100   
+2      CalculadoraBasica         id              600   
+3      decl                      DECL            101   
+4      Ent                       ENT             108   
+5      num1                      id              601   
+6      ,                         COMA            501   
+7      num2                      id              602   
+8      ;                         PC              500   
+9      suma                      id              603   
+10     resta                     id              604   
+11     multiplicacion            id              605   
+12     division                  id              606   
+13     opcion                    id              607   
+14     inicio                    INICIO          102   
+15     impcad                    IMPCAD          114   
+16     (                         PAREN           502   
+17     "          +=============== CALCULADORA BASICA PF2025 ================+" CAD_LIT         800   
+18     )                         TESIS           503   
+19     "          +----------------------------------------------------------+" CAD_LIT         801   
+20     "          |          Primer numero              : " CAD_LIT         802   
+21     leerdig                   LEERDIG         111   
+22     "          |          Segundo numero             : " CAD_LIT         803   
+23     "          +------------------ MENU DE OPERACIONES -------------------+" CAD_LIT         804   
+24     "          |                1) Suma                                   |" CAD_LIT         805   
+25     "          |                2) Resta                                  |" CAD_LIT         806   
+26     "          |                3) Multiplicacion                         |" CAD_LIT         807   
+27     "          |                4) Division                               |" CAD_LIT         808   
+28     "          |          Seleccione una opcion      : " CAD_LIT         809   
+29     mientras                  MIENTRAS        121   
+30     <                         MENOR           510   
+31     1                         CENT            700   
+32     o                         O               119   
+33     >                         MAYOR           509   
+34     4                         CENT            701   
+35     hacer                     HACER           122   
+36     "          |          Opcion no valida (1-4)     : " CAD_LIT         810   
+37     finmientras               FINMIENTRAS     123   
+38     :=                        ASIG            504   
+39     +                         MAS             505   
+40     -                         MENOS           506   
+41     *                         MUL             507   
+42     0                         CENT            702   
+43     "          +----------------------- RESULTADOS -----------------------+" CAD_LIT         811   
+44     si                        SI              104   
+45     ==                        EQU             513   
+46     entonces                  ENTONCES        105   
+47     "          |          Operacion elegida ........ : Suma               |" CAD_LIT         812   
+48     finsi                     FINSI           107   
+49     2                         CENT            703   
+50     "          |          Operacion elegida ........ : Resta              |" CAD_LIT         813   
+51     3                         CENT            704   
+52     "          |          Operacion elegida ........ : Multiplicacion     |" CAD_LIT         814   
+53     "          |          Operacion elegida ........ : Division           |" CAD_LIT         815   
+54     "          |          Suma ..................... : " CAD_LIT         816   
+55     impdig                    IMPDIG          113   
+56     "          |          Resta .................... : " CAD_LIT         817   
+57     "          |          Multiplicacion ........... : " CAD_LIT         818   
+58     "          |          Division ................. : no definida (b=0)  |" CAD_LIT         819   
+59     sino                      SINO            106   
+60     /                         DIV             508   
+61     "          |          Division ................. : " CAD_LIT         820   
+62     "          +==========================================================+" CAD_LIT         821   
+63     fin                       FIN             103   
+============================================================
+Total de simbolos: 63

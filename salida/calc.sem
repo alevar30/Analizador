@@ -1,0 +1,15 @@
+ANALISIS SEMANTICO PF2025
+
+--- TABLA DE SIMBOLOS SEMANTICA ---
+Variable: num1, Tipo: ent, Ambito: global, Declaracion: 8:9, Valor: desconocido
+Variable: num2, Tipo: ent, Ambito: global, Declaracion: 8:15, Valor: desconocido
+Variable: suma, Tipo: ent, Ambito: global, Declaracion: 9:9, Valor: desconocido
+Variable: resta, Tipo: ent, Ambito: global, Declaracion: 9:15, Valor: desconocido
+Variable: multiplicacion, Tipo: ent, Ambito: global, Declaracion: 9:22, Valor: desconocido
+Variable: division, Tipo: ent, Ambito: global, Declaracion: 9:38, Valor: desconocido
+Variable: opcion, Tipo: ent, Ambito: global, Declaracion: 10:9, Valor: desconocido
+Total de variables declaradas: 7
+
+--- ERRORES ---
+No se encontraron errores.
+Total de errores: 0

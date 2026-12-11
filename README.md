@@ -28,12 +28,56 @@ Requisitos: Python en el PATH y DOSBox 0.74-3 instalado en `C:\Program Files (x8
 
 `MASM.EXE` / `LINK` no son necesarios: son programas de 16 bits y Windows de 64 bits no los ejecuta fuera de DOSBox.
 
+## Calculadora de ejemplo (`calc.txt`)
+
+`entrada/calc.txt` es un segundo programa PF2025: pide dos números, muestra un menú de operaciones y al final imprime todos los resultados dentro de un marco de 60 columnas centrado en la pantalla de 80.
+
+```powershell
+compilar_exe.bat calc
+```
+
+Genera `salida/calc.dep|tab|tok|sem|ast.json|ic|cuad|int|trip|asm`, ensambla y enlaza `salida/CALC.EXE` y lo ejecuta en DOSBox. Sin argumento, `compilar_exe.bat` sigue compilando `progfte.txt`.
+
+Salida real del ejecutable en DOSBox (`salida/calc.log`, imagen en `build/calc_salida.png`):
+
+```text
+          +=============== CALCULADORA BASICA PF2025 ================+
+          +----------------------------------------------------------+
+          |          Primer numero              :  12
+          +----------------------------------------------------------+
+          |          Segundo numero             : 4
+          +----------------------------------------------------------+
+          +------------------ MENU DE OPERACIONES -------------------+
+          |                1) Suma                                   |
+          |                2) Resta                                  |
+          |                3) Multiplicacion                         |
+          |                4) Division                               |
+          |          Seleccione una opcion      : 1
+          +----------------------- RESULTADOS -----------------------+
+          |          Operacion elegida ........ : Suma               |
+          |          Suma ..................... : 16                 |
+          |          Resta .................... : 8                  |
+          |          Multiplicacion ........... : 48                 |
+          |          Division ................. : 3                  |
+          +==========================================================+
+```
+
+### Marco con valores en la misma línea
+
+`impcad`/`impdig` terminan la línea, así que un valor imprimido después de un encabezado caería en el renglón siguiente. Para que quede dentro del marco, el generador detecta los literales que terminan en `": "` (encabezado de una fila) y:
+
+- emite `IMP_CAD_LIT_FILA`, que imprime el texto **sin** salto de línea (la fila queda abierta para el dato o para lo que teclee el usuario con `leerdig`/`leercad`);
+- si el siguiente valor es un `impdig`/`impBool`, emite `IMP_DIG_FILA`/`IMP_BOOL_FILA`, que imprimen el valor, rellenan con espacios hasta la columna 69 y escriben el borde derecho `|`.
+
+La columna sale de `GeneradorCodigoObjeto.COL_BORDE_MARCO` (margen de 10 + 59 = 69). El conteo de columnas lo lleva la variable `_COL_ACT` del runtime, porque `INT 10h` no es fiable cuando la salida está redirigida a un archivo.
+
 ## Archivos
 
 | Archivo | Contenido |
 |---|---|
 | `src/analizador_lexico.py` | Analizador y generación de resultados |
 | `entrada/progfte.txt` | Programa de referencia |
+| `entrada/calc.txt` | Calculadora de ejemplo (marco centrado, menú y resultados) |
 | `salida/progfte.dep` | Vista del código sin comentarios y con espacios normalizados |
 | `salida/progfte.tab` | Tabla léxica: lexema, token y referencia |
 | `salida/progfte.tok` | Tokens y errores unificados |
@@ -43,7 +87,7 @@ Requisitos: Python en el PATH y DOSBox 0.74-3 instalado en `C:\Program Files (x8
 | `docs/generar_pdf.py` | Generador del informe; requiere ReportLab |
 | `output/pdf/Documentacion_PF2025.pdf` | Informe sin portada |
 
-Los archivos de salida son generados automáticamente. El ejemplo conserva **292 tokens, 64 símbolos, 6 variables y 3 errores**: lectura incompatible en el renglón 13, división por cero en el 29 y operandos incompatibles en el 75.
+Los archivos de salida son generados automáticamente. Con la entrada vigente el ejemplo conserva **306 tokens, 65 símbolos, 6 variables y 1 error**: lectura incompatible en el renglón 14 (`leerdig` sobre una variable `cad`).
 
 ## Lenguaje
 

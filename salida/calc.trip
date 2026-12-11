@@ -1,0 +1,102 @@
+==============================================================================
+                  TABLA DE TRIPLOS - PF2025
+==============================================================================
+Formato: (indice)  op  arg1  arg2
+Los temporales se referencian por el indice del triplo que los produce.
+Programa: CalculadoraBasica
+Total de triplos: 91
+
+No.  instruccion  op     arg1                                                                      arg2
+------------------------------------------------------------------------------
+0    (0)          param  "          +=============== CALCULADORA BASICA PF2025 ================+"  -
+1    (1)          call   impcad                                                                    1
+2    (2)          param  "          +----------------------------------------------------------+"  -
+3    (3)          call   impcad                                                                    1
+4    (4)          param  "          |          Primer numero              : "                      -
+5    (5)          call   impcad                                                                    1
+6    (6)          param  num1                                                                      -
+7    (7)          call   leerdig                                                                   1
+8    (8)          param  "          +----------------------------------------------------------+"  -
+9    (9)          call   impcad                                                                    1
+10   (10)         param  "          |          Segundo numero             : "                      -
+11   (11)         call   impcad                                                                    1
+12   (12)         param  num2                                                                      -
+13   (13)         call   leerdig                                                                   1
+14   (14)         param  "          +----------------------------------------------------------+"  -
+15   (15)         call   impcad                                                                    1
+16   (16)         param  "          +------------------ MENU DE OPERACIONES -------------------+"  -
+17   (17)         call   impcad                                                                    1
+18   (18)         param  "          |                1) Suma                                   |"  -
+19   (19)         call   impcad                                                                    1
+20   (20)         param  "          |                2) Resta                                  |"  -
+21   (21)         call   impcad                                                                    1
+22   (22)         param  "          |                3) Multiplicacion                         |"  -
+23   (23)         call   impcad                                                                    1
+24   (24)         param  "          |                4) Division                               |"  -
+25   (25)         call   impcad                                                                    1
+26   (26)         param  "          |          Seleccione una opcion      : "                      -
+27   (27)         call   impcad                                                                    1
+28   (28)         param  opcion                                                                    -
+29   (29)         call   leerdig                                                                   1
+30   (30)         if<    opcion                                                                    1 goto (34)
+31   (31)         goto   -                                                                         (32)
+32   (32)         if>    opcion                                                                    4 goto (34)
+33   (33)         goto   -                                                                         (41)
+34   (34)         param  "          +----------------------------------------------------------+"  -
+35   (35)         call   impcad                                                                    1
+36   (36)         param  "          |          Opcion no valida (1-4)     : "                      -
+37   (37)         call   impcad                                                                    1
+38   (38)         param  opcion                                                                    -
+39   (39)         call   leerdig                                                                   1
+40   (40)         goto   -                                                                         (30)
+41   (41)         +      num1                                                                      num2
+42   (42)         =      (41)                                                                      -
+43   (43)         -      num1                                                                      num2
+44   (44)         =      (43)                                                                      -
+45   (45)         *      num1                                                                      num2
+46   (46)         =      (45)                                                                      -
+47   (47)         =      0                                                                         -
+48   (48)         param  "          +----------------------- RESULTADOS -----------------------+"  -
+49   (49)         call   impcad                                                                    1
+50   (50)         if==   opcion                                                                    1 goto (52)
+51   (51)         goto   -                                                                         (54)
+52   (52)         param  "          |          Operacion elegida ........ : Suma               |"  -
+53   (53)         call   impcad                                                                    1
+54   (54)         if==   opcion                                                                    2 goto (56)
+55   (55)         goto   -                                                                         (58)
+56   (56)         param  "          |          Operacion elegida ........ : Resta              |"  -
+57   (57)         call   impcad                                                                    1
+58   (58)         if==   opcion                                                                    3 goto (60)
+59   (59)         goto   -                                                                         (62)
+60   (60)         param  "          |          Operacion elegida ........ : Multiplicacion     |"  -
+61   (61)         call   impcad                                                                    1
+62   (62)         if==   opcion                                                                    4 goto (64)
+63   (63)         goto   -                                                                         (66)
+64   (64)         param  "          |          Operacion elegida ........ : Division           |"  -
+65   (65)         call   impcad                                                                    1
+66   (66)         param  "          |          Suma ..................... : "                      -
+67   (67)         call   impcad                                                                    1
+68   (68)         param  suma                                                                      -
+69   (69)         call   impdig                                                                    1
+70   (70)         param  "          |          Resta .................... : "                      -
+71   (71)         call   impcad                                                                    1
+72   (72)         param  resta                                                                     -
+73   (73)         call   impdig                                                                    1
+74   (74)         param  "          |          Multiplicacion ........... : "                      -
+75   (75)         call   impcad                                                                    1
+76   (76)         param  multiplicacion                                                            -
+77   (77)         call   impdig                                                                    1
+78   (78)         if==   num2                                                                      0 goto (80)
+79   (79)         goto   -                                                                         (83)
+80   (80)         param  "          |          Division ................. : no definida (b=0)  |"  -
+81   (81)         call   impcad                                                                    1
+82   (82)         goto   -                                                                         (89)
+83   (83)         /      num1                                                                      num2
+84   (84)         =      (83)                                                                      -
+85   (85)         param  "          |          Division ................. : "                      -
+86   (86)         call   impcad                                                                    1
+87   (87)         param  division                                                                  -
+88   (88)         call   impdig                                                                    1
+89   (89)         param  "          +==========================================================+"  -
+90   (90)         call   impcad                                                                    1
+==============================================================================

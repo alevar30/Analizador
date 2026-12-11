@@ -1,0 +1,35 @@
+==============================================================================
+          REPORTE DE OPTIMIZACION DE CODIGO INTERMEDIO - PF2025
+==============================================================================
+Programa : CalculadoraBasica
+Archivo  : calc.opt
+==============================================================================
+
+1. RESUMEN DE METRICAS (ANTES vs DESPUES)
+------------------------------------------------------------------------------
+Metrica                             Original     Optimizado   Mejora      
+------------------------------------------------------------------------------
+Instrucciones totales               106          93           -12.3%      
+Instrucciones ejecutables           91           84           -7.7%       
+Etiquetas de salto                  15           9            -40.0%      
+Temporales utilizados               4            4            -           
+Total optimizaciones aplicadas      -            14           -           
+
+2. BITACORA DETALLADA DE TRANSFORMACIONES APLICADAS
+------------------------------------------------------------------------------
+  1. [Pasada 1] Mirilla (Salto redundante): Eliminacion de salto a etiqueta contigua L2
+  2. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if> sobre salto a if<= goto L4
+  3. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if== sobre salto a if!= goto L6
+  4. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L5
+  5. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if== sobre salto a if!= goto L8
+  6. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L7
+  7. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if== sobre salto a if!= goto L10
+  8. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L9
+  9. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if== sobre salto a if!= goto L12
+ 10. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L11
+ 11. [Pasada 1] Mirilla (Reversion de salto): Transformacion de if-if== sobre salto a if!= goto L14
+ 12. [Pasada 1] Mirilla (Etiqueta muerta): Eliminacion de etiqueta no referenciada L13
+ 13. [Pasada 1] Mirilla (Etiqueta huerfana): Eliminacion de etiqueta no referenciada: L2
+ 14. [Pasada 2] Local (Propagacion de copia): Reemplazo division por t4 en param
+
+==============================================================================

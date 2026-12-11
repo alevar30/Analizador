@@ -24,9 +24,36 @@ El script hace todo en un solo paso:
 2. Copia `macros/macros.lib` a `salida/macros/` para resolver el `INCLUDE`.
 3. Abre DOSBox, ensambla con TASM (`tools/TASM.EXE`), enlaza con TLINK (`tools/TLINK.EXE`) y ejecuta `salida/progfte.exe`.
 
+Sin argumento compila `entrada/progfte.txt`. Para otro fuente se pasa el nombre:
+
+```powershell
+compilar_exe.bat calc
+```
+
+o, para la calculadora, doble clic en `compilar_calc.bat` (es el mismo comando).
+
 Requisitos: Python en el PATH y DOSBox 0.74-3 instalado en `C:\Program Files (x86)\DOSBox-0.74-3\DOSBox.exe` (si cambia, edita `DOSBOXPATH` al inicio del `.bat`).
 
 `MASM.EXE` / `LINK` no son necesarios: son programas de 16 bits y Windows de 64 bits no los ejecuta fuera de DOSBox.
+
+### Compilar a mano dentro de DOSBox
+
+`compilar_exe.bat` hace esto; para reproducirlo manualmente, **la línea `path d:\` es obligatoria** (sin ella DOS responde `Illegal command: tasm`):
+
+```dos
+mount c C:\Users\Vargas\Documents\Analizador
+mount d C:\Users\Vargas\Documents\Analizador\tools
+path d:\
+c:
+cd salida
+tasm calc.asm
+tlink calc
+calc.exe
+```
+
+El `tasm` resuelve el `INCLUDE macros\macros.lib` porque el `.bat` copia la librería a `salida\macros\`; si compilas a mano desde cero, crea esa carpeta y copia `macros\macros.lib` dentro. `TLINK` busca `DPMI16BI.OVL` en `tools\`, por eso también necesita el `path d:\`.
+
+Los nombres deben caber en 8.3 (`calc`, `progfte`), porque TASM corre dentro de DOS.
 
 ## Calculadora de ejemplo (`calc.txt`)
 
@@ -35,6 +62,8 @@ Requisitos: Python en el PATH y DOSBox 0.74-3 instalado en `C:\Program Files (x8
 ```powershell
 compilar_exe.bat calc
 ```
+
+o doble clic en `compilar_calc.bat`.
 
 Genera `salida/calc.dep|tab|tok|sem|ast.json|ic|cuad|int|trip|asm`, ensambla y enlaza `salida/CALC.EXE` y lo ejecuta en DOSBox. Sin argumento, `compilar_exe.bat` sigue compilando `progfte.txt`.
 

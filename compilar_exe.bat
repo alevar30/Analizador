@@ -5,7 +5,8 @@ rem                     ejecuta como .exe
 rem ---------------------------------------------------------------------------
 rem  Uso:
 rem      compilar_exe.bat                  -> usa entrada\progfte.txt
-rem      compilar_exe.bat calculadora      -> usa entrada\calculadora.txt
+rem      compilar_exe.bat calc             -> usa entrada\calc.txt (calculadora)
+rem      compilar_calc.bat                 -> atajo de doble clic para la calculadora
 rem
 rem  Pasos:
 rem   1) Ejecuta el analizador (genera salida\<programa>.* y el .asm).
@@ -110,6 +111,10 @@ if not exist "salida\macros" mkdir "salida\macros"
 copy /y "macros\macros.lib" "salida\macros\macros.lib" >nul
 if not exist "build" mkdir "build"
 
+rem Cerrar DOSBox abiertos: si un .exe anterior sigue corriendo, TLINK no puede
+rem sobrescribirlo y el ensamblado falla con mensajes poco claros.
+taskkill /IM DOSBox.exe /F >nul 2>&1
+
 (
     echo [sdl]
     echo autolock=false
@@ -128,28 +133,26 @@ if not exist "build" mkdir "build"
     echo c:
     echo cd salida
     echo cls
-    echo echo [3/3] Ensamblando %PROGRAMA%.asm con TASM...
+    echo echo ============ Analizador PF2025 : %PROGRAMA% ============
+    echo echo.
+    echo echo Ensamblando %PROGRAMA%.asm con TASM...
     echo tasm %PROGRAMA%.asm
-    echo if errorlevel 1 goto error
+    echo echo.
     echo echo Enlazando con TLINK...
     echo tlink %PROGRAMA%
-    echo if errorlevel 1 goto error
     echo echo.
     echo echo ============== Ejecutando %PROGRAMA%.exe ==============
     echo cls
     echo %PROGRAMA%.exe
     echo echo.
-    echo echo ====================================================
-    echo echo Programa terminado. Cierra esta ventana para salir.
-    echo goto fin
-    echo :error
-    echo echo.
-    echo echo *** Hubo errores al ensamblar o enlazar ***
-    echo :fin
+    echo echo ==========================================================
+    echo echo Programa terminado. Presiona una tecla para cerrar DOSBox.
+    echo pause ^> nul
+    echo exit
 ) > "build\dosbox_build.conf"
 
 echo [3/3] Abriendo DOSBox...
-start "" "%DOSBOXPATH%" -conf "%PROY%\build\dosbox_build.conf"
+start "" "%DOSBOXPATH%" -noconsole -conf "%PROY%\build\dosbox_build.conf"
 goto :eof
 
 :sin_fuente

@@ -1,0 +1,1093 @@
+{
+  "clase": "Programa",
+  "lexema": "pf2025",
+  "renglon": 1,
+  "columna": 1,
+  "tipo": null,
+  "nombre": "PromediosPF2025",
+  "declaraciones": [
+    {
+      "clase": "Declaracion",
+      "lexema": "alumnos",
+      "renglon": 9,
+      "columna": 9,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "i",
+      "renglon": 9,
+      "columna": 18,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "nota",
+      "renglon": 9,
+      "columna": 21,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "suma",
+      "renglon": 9,
+      "columna": 27,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "promedio",
+      "renglon": 9,
+      "columna": 33,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "mayor",
+      "renglon": 10,
+      "columna": 9,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "menor",
+      "renglon": 10,
+      "columna": 16,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "aprobados",
+      "renglon": 10,
+      "columna": 23,
+      "tipo": "ent",
+      "ambito": "global"
+    },
+    {
+      "clase": "Declaracion",
+      "lexema": "reprobados",
+      "renglon": 10,
+      "columna": 34,
+      "tipo": "ent",
+      "ambito": "global"
+    }
+  ],
+  "cuerpo": [
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 13,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +=============== PROMEDIO DE CALIFICACIONES ===============+\"",
+        "renglon": 13,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 14,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +----------------------------------------------------------+\"",
+        "renglon": 14,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 15,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Cuantos alumnos (1-99)     : \"",
+        "renglon": 15,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "leerdig",
+      "renglon": 16,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "alumnos",
+        "renglon": 16,
+        "columna": 13,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Mientras",
+      "lexema": "mientras",
+      "renglon": 18,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "o",
+        "renglon": 18,
+        "columna": 26,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Binario",
+            "lexema": "<",
+            "renglon": 18,
+            "columna": 22,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "alumnos",
+                "renglon": 18,
+                "columna": 14,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Literal",
+                "lexema": "1",
+                "renglon": 18,
+                "columna": 24,
+                "tipo": "ent",
+                "valor": 1
+              }
+            ],
+            "valor": null
+          },
+          {
+            "clase": "Binario",
+            "lexema": ">",
+            "renglon": 18,
+            "columna": 36,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "alumnos",
+                "renglon": 18,
+                "columna": 28,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Literal",
+                "lexema": "99",
+                "renglon": 18,
+                "columna": 38,
+                "tipo": "ent",
+                "valor": 99
+              }
+            ],
+            "valor": null
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 19,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Cantidad invalida (1-99)   : \"",
+            "renglon": 19,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "leerdig",
+          "renglon": 20,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Variable",
+            "lexema": "alumnos",
+            "renglon": 20,
+            "columna": 17,
+            "tipo": "ent",
+            "valor": null
+          }
+        }
+      ],
+      "alternativo": []
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "i",
+      "renglon": 23,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Literal",
+        "lexema": "1",
+        "renglon": 23,
+        "columna": 10,
+        "tipo": "ent",
+        "valor": 1
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "suma",
+      "renglon": 24,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Literal",
+        "lexema": "0",
+        "renglon": 24,
+        "columna": 13,
+        "tipo": "ent",
+        "valor": 0
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "aprobados",
+      "renglon": 25,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Literal",
+        "lexema": "0",
+        "renglon": 25,
+        "columna": 18,
+        "tipo": "ent",
+        "valor": 0
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "reprobados",
+      "renglon": 26,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Literal",
+        "lexema": "0",
+        "renglon": 26,
+        "columna": 19,
+        "tipo": "ent",
+        "valor": 0
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "mayor",
+      "renglon": 27,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Literal",
+        "lexema": "0",
+        "renglon": 27,
+        "columna": 14,
+        "tipo": "ent",
+        "valor": 0
+      }
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "menor",
+      "renglon": 28,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Literal",
+        "lexema": "100",
+        "renglon": 28,
+        "columna": 14,
+        "tipo": "ent",
+        "valor": 100
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 30,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +----------------------------------------------------------+\"",
+        "renglon": 30,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Mientras",
+      "lexema": "mientras",
+      "renglon": 31,
+      "columna": 5,
+      "tipo": null,
+      "condicion": {
+        "clase": "Binario",
+        "lexema": "<=",
+        "renglon": 31,
+        "columna": 16,
+        "tipo": "bool",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "i",
+            "renglon": 31,
+            "columna": 14,
+            "tipo": "ent",
+            "valor": 1
+          },
+          {
+            "clase": "Variable",
+            "lexema": "alumnos",
+            "renglon": 31,
+            "columna": 19,
+            "tipo": "ent",
+            "valor": null
+          }
+        ],
+        "valor": null
+      },
+      "cuerpo": [
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 32,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Alumno                     : \"",
+            "renglon": 32,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "impdig",
+          "renglon": 33,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Variable",
+            "lexema": "i",
+            "renglon": 33,
+            "columna": 16,
+            "tipo": "ent",
+            "valor": 1
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "impcad",
+          "renglon": 34,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Literal",
+            "lexema": "\"          |          Nota del alumno            : \"",
+            "renglon": 34,
+            "columna": 16,
+            "tipo": "cad",
+            "valor": null
+          }
+        },
+        {
+          "clase": "Llamada",
+          "lexema": "leerdig",
+          "renglon": 35,
+          "columna": 9,
+          "tipo": null,
+          "argumento": {
+            "clase": "Variable",
+            "lexema": "nota",
+            "renglon": 35,
+            "columna": 17,
+            "tipo": "ent",
+            "valor": null
+          }
+        },
+        {
+          "clase": "Mientras",
+          "lexema": "mientras",
+          "renglon": 37,
+          "columna": 9,
+          "tipo": null,
+          "condicion": {
+            "clase": "Binario",
+            "lexema": "o",
+            "renglon": 37,
+            "columna": 27,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Binario",
+                "lexema": "<",
+                "renglon": 37,
+                "columna": 23,
+                "tipo": "bool",
+                "hijos": [
+                  {
+                    "clase": "Variable",
+                    "lexema": "nota",
+                    "renglon": 37,
+                    "columna": 18,
+                    "tipo": "ent",
+                    "valor": null
+                  },
+                  {
+                    "clase": "Literal",
+                    "lexema": "0",
+                    "renglon": 37,
+                    "columna": 25,
+                    "tipo": "ent",
+                    "valor": 0
+                  }
+                ],
+                "valor": null
+              },
+              {
+                "clase": "Binario",
+                "lexema": ">",
+                "renglon": 37,
+                "columna": 34,
+                "tipo": "bool",
+                "hijos": [
+                  {
+                    "clase": "Variable",
+                    "lexema": "nota",
+                    "renglon": 37,
+                    "columna": 29,
+                    "tipo": "ent",
+                    "valor": null
+                  },
+                  {
+                    "clase": "Literal",
+                    "lexema": "100",
+                    "renglon": 37,
+                    "columna": 36,
+                    "tipo": "ent",
+                    "valor": 100
+                  }
+                ],
+                "valor": null
+              }
+            ],
+            "valor": null
+          },
+          "cuerpo": [
+            {
+              "clase": "Llamada",
+              "lexema": "impcad",
+              "renglon": 38,
+              "columna": 13,
+              "tipo": null,
+              "argumento": {
+                "clase": "Literal",
+                "lexema": "\"          |          Nota invalida (0-100)      : \"",
+                "renglon": 38,
+                "columna": 20,
+                "tipo": "cad",
+                "valor": null
+              }
+            },
+            {
+              "clase": "Llamada",
+              "lexema": "leerdig",
+              "renglon": 39,
+              "columna": 13,
+              "tipo": null,
+              "argumento": {
+                "clase": "Variable",
+                "lexema": "nota",
+                "renglon": 39,
+                "columna": 21,
+                "tipo": "ent",
+                "valor": null
+              }
+            }
+          ],
+          "alternativo": []
+        },
+        {
+          "clase": "Asignacion",
+          "lexema": "suma",
+          "renglon": 42,
+          "columna": 9,
+          "tipo": "ent",
+          "expresion": {
+            "clase": "Binario",
+            "lexema": "+",
+            "renglon": 42,
+            "columna": 22,
+            "tipo": "ent",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "suma",
+                "renglon": 42,
+                "columna": 17,
+                "tipo": "ent",
+                "valor": 0
+              },
+              {
+                "clase": "Variable",
+                "lexema": "nota",
+                "renglon": 42,
+                "columna": 24,
+                "tipo": "ent",
+                "valor": null
+              }
+            ],
+            "valor": null
+          }
+        },
+        {
+          "clase": "Si",
+          "lexema": "si",
+          "renglon": 43,
+          "columna": 9,
+          "tipo": null,
+          "condicion": {
+            "clase": "Binario",
+            "lexema": ">",
+            "renglon": 43,
+            "columna": 17,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "nota",
+                "renglon": 43,
+                "columna": 12,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Variable",
+                "lexema": "mayor",
+                "renglon": 43,
+                "columna": 19,
+                "tipo": "ent",
+                "valor": 0
+              }
+            ],
+            "valor": null
+          },
+          "cuerpo": [
+            {
+              "clase": "Asignacion",
+              "lexema": "mayor",
+              "renglon": 44,
+              "columna": 13,
+              "tipo": "ent",
+              "expresion": {
+                "clase": "Variable",
+                "lexema": "nota",
+                "renglon": 44,
+                "columna": 22,
+                "tipo": "ent",
+                "valor": null
+              }
+            }
+          ],
+          "alternativo": []
+        },
+        {
+          "clase": "Si",
+          "lexema": "si",
+          "renglon": 46,
+          "columna": 9,
+          "tipo": null,
+          "condicion": {
+            "clase": "Binario",
+            "lexema": "<",
+            "renglon": 46,
+            "columna": 17,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "nota",
+                "renglon": 46,
+                "columna": 12,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Variable",
+                "lexema": "menor",
+                "renglon": 46,
+                "columna": 19,
+                "tipo": "ent",
+                "valor": 100
+              }
+            ],
+            "valor": null
+          },
+          "cuerpo": [
+            {
+              "clase": "Asignacion",
+              "lexema": "menor",
+              "renglon": 47,
+              "columna": 13,
+              "tipo": "ent",
+              "expresion": {
+                "clase": "Variable",
+                "lexema": "nota",
+                "renglon": 47,
+                "columna": 22,
+                "tipo": "ent",
+                "valor": null
+              }
+            }
+          ],
+          "alternativo": []
+        },
+        {
+          "clase": "Si",
+          "lexema": "si",
+          "renglon": 49,
+          "columna": 9,
+          "tipo": null,
+          "condicion": {
+            "clase": "Binario",
+            "lexema": ">=",
+            "renglon": 49,
+            "columna": 17,
+            "tipo": "bool",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "nota",
+                "renglon": 49,
+                "columna": 12,
+                "tipo": "ent",
+                "valor": null
+              },
+              {
+                "clase": "Literal",
+                "lexema": "70",
+                "renglon": 49,
+                "columna": 20,
+                "tipo": "ent",
+                "valor": 70
+              }
+            ],
+            "valor": null
+          },
+          "cuerpo": [
+            {
+              "clase": "Asignacion",
+              "lexema": "aprobados",
+              "renglon": 50,
+              "columna": 13,
+              "tipo": "ent",
+              "expresion": {
+                "clase": "Binario",
+                "lexema": "+",
+                "renglon": 50,
+                "columna": 36,
+                "tipo": "ent",
+                "hijos": [
+                  {
+                    "clase": "Variable",
+                    "lexema": "aprobados",
+                    "renglon": 50,
+                    "columna": 26,
+                    "tipo": "ent",
+                    "valor": 0
+                  },
+                  {
+                    "clase": "Literal",
+                    "lexema": "1",
+                    "renglon": 50,
+                    "columna": 38,
+                    "tipo": "ent",
+                    "valor": 1
+                  }
+                ],
+                "valor": 1
+              }
+            }
+          ],
+          "alternativo": [
+            {
+              "clase": "Asignacion",
+              "lexema": "reprobados",
+              "renglon": 52,
+              "columna": 13,
+              "tipo": "ent",
+              "expresion": {
+                "clase": "Binario",
+                "lexema": "+",
+                "renglon": 52,
+                "columna": 38,
+                "tipo": "ent",
+                "hijos": [
+                  {
+                    "clase": "Variable",
+                    "lexema": "reprobados",
+                    "renglon": 52,
+                    "columna": 27,
+                    "tipo": "ent",
+                    "valor": 0
+                  },
+                  {
+                    "clase": "Literal",
+                    "lexema": "1",
+                    "renglon": 52,
+                    "columna": 40,
+                    "tipo": "ent",
+                    "valor": 1
+                  }
+                ],
+                "valor": 1
+              }
+            }
+          ]
+        },
+        {
+          "clase": "Asignacion",
+          "lexema": "i",
+          "renglon": 54,
+          "columna": 9,
+          "tipo": "ent",
+          "expresion": {
+            "clase": "Binario",
+            "lexema": "+",
+            "renglon": 54,
+            "columna": 16,
+            "tipo": "ent",
+            "hijos": [
+              {
+                "clase": "Variable",
+                "lexema": "i",
+                "renglon": 54,
+                "columna": 14,
+                "tipo": "ent",
+                "valor": 1
+              },
+              {
+                "clase": "Literal",
+                "lexema": "1",
+                "renglon": 54,
+                "columna": 18,
+                "tipo": "ent",
+                "valor": 1
+              }
+            ],
+            "valor": 2
+          }
+        }
+      ],
+      "alternativo": []
+    },
+    {
+      "clase": "Asignacion",
+      "lexema": "promedio",
+      "renglon": 57,
+      "columna": 5,
+      "tipo": "ent",
+      "expresion": {
+        "clase": "Binario",
+        "lexema": "/",
+        "renglon": 57,
+        "columna": 22,
+        "tipo": "ent",
+        "hijos": [
+          {
+            "clase": "Variable",
+            "lexema": "suma",
+            "renglon": 57,
+            "columna": 17,
+            "tipo": "ent",
+            "valor": null
+          },
+          {
+            "clase": "Variable",
+            "lexema": "alumnos",
+            "renglon": 57,
+            "columna": 24,
+            "tipo": "ent",
+            "valor": null
+          }
+        ],
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 59,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +----------------------- RESULTADOS -----------------------+\"",
+        "renglon": 59,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 60,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Alumnos .................. : \"",
+        "renglon": 60,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 61,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "alumnos",
+        "renglon": 61,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 62,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Suma de notas ............ : \"",
+        "renglon": 62,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 63,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "suma",
+        "renglon": 63,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 64,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Promedio (entero) ........ : \"",
+        "renglon": 64,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 65,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "promedio",
+        "renglon": 65,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 66,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Nota mayor ............... : \"",
+        "renglon": 66,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 67,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "mayor",
+        "renglon": 67,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 68,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Nota menor ............... : \"",
+        "renglon": 68,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 69,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "menor",
+        "renglon": 69,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 70,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Aprobados ................ : \"",
+        "renglon": 70,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 71,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "aprobados",
+        "renglon": 71,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 72,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          |          Reprobados ............... : \"",
+        "renglon": 72,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impdig",
+      "renglon": 73,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Variable",
+        "lexema": "reprobados",
+        "renglon": 73,
+        "columna": 12,
+        "tipo": "ent",
+        "valor": null
+      }
+    },
+    {
+      "clase": "Llamada",
+      "lexema": "impcad",
+      "renglon": 75,
+      "columna": 5,
+      "tipo": null,
+      "argumento": {
+        "clase": "Literal",
+        "lexema": "\"          +==========================================================+\"",
+        "renglon": 75,
+        "columna": 12,
+        "tipo": "cad",
+        "valor": null
+      }
+    }
+  ]
+}

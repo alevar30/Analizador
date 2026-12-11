@@ -1,0 +1,298 @@
+======================================================================
+     LISTA DE LEXEMAS Y TOKENS - ANALIZADOR LEXICO PF2025
+======================================================================
+
+--- TOKENS RECONOCIDOS ---
+----------------------------------------------------------------------
+Renglon: 1, Lexema: pf2025, Token: 100 PROG
+Renglon: 1, Lexema: PromediosPF2025, Token: 600 id
+Renglon: 8, Lexema: decl, Token: 101 DECL
+Renglon: 9, Lexema: Ent, Token: 108 ENT
+Renglon: 9, Lexema: alumnos, Token: 601 id
+Renglon: 9, Lexema: ,, Token: 501 COMA
+Renglon: 9, Lexema: i, Token: 602 id
+Renglon: 9, Lexema: ,, Token: 501 COMA
+Renglon: 9, Lexema: nota, Token: 603 id
+Renglon: 9, Lexema: ,, Token: 501 COMA
+Renglon: 9, Lexema: suma, Token: 604 id
+Renglon: 9, Lexema: ,, Token: 501 COMA
+Renglon: 9, Lexema: promedio, Token: 605 id
+Renglon: 9, Lexema: ;, Token: 500 PC
+Renglon: 10, Lexema: Ent, Token: 108 ENT
+Renglon: 10, Lexema: mayor, Token: 606 id
+Renglon: 10, Lexema: ,, Token: 501 COMA
+Renglon: 10, Lexema: menor, Token: 607 id
+Renglon: 10, Lexema: ,, Token: 501 COMA
+Renglon: 10, Lexema: aprobados, Token: 608 id
+Renglon: 10, Lexema: ,, Token: 501 COMA
+Renglon: 10, Lexema: reprobados, Token: 609 id
+Renglon: 10, Lexema: ;, Token: 500 PC
+Renglon: 12, Lexema: inicio, Token: 102 INICIO
+Renglon: 13, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 13, Lexema: (, Token: 502 PAREN
+Renglon: 13, Lexema: "          +=============== PROMEDIO DE CALIFICACIONES ===============+", Token: 800 CAD_LIT
+Renglon: 13, Lexema: ), Token: 503 TESIS
+Renglon: 13, Lexema: ;, Token: 500 PC
+Renglon: 14, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 14, Lexema: (, Token: 502 PAREN
+Renglon: 14, Lexema: "          +----------------------------------------------------------+", Token: 801 CAD_LIT
+Renglon: 14, Lexema: ), Token: 503 TESIS
+Renglon: 14, Lexema: ;, Token: 500 PC
+Renglon: 15, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 15, Lexema: (, Token: 502 PAREN
+Renglon: 15, Lexema: "          |          Cuantos alumnos (1-99)     : ", Token: 802 CAD_LIT
+Renglon: 15, Lexema: ), Token: 503 TESIS
+Renglon: 15, Lexema: ;, Token: 500 PC
+Renglon: 16, Lexema: leerdig, Token: 111 LEERDIG
+Renglon: 16, Lexema: (, Token: 502 PAREN
+Renglon: 16, Lexema: alumnos, Token: 601 id
+Renglon: 16, Lexema: ), Token: 503 TESIS
+Renglon: 16, Lexema: ;, Token: 500 PC
+Renglon: 18, Lexema: mientras, Token: 121 MIENTRAS
+Renglon: 18, Lexema: alumnos, Token: 601 id
+Renglon: 18, Lexema: <, Token: 510 MENOR
+Renglon: 18, Lexema: 1, Token: 700 CENT
+Renglon: 18, Lexema: o, Token: 119 O
+Renglon: 18, Lexema: alumnos, Token: 601 id
+Renglon: 18, Lexema: >, Token: 509 MAYOR
+Renglon: 18, Lexema: 99, Token: 701 CENT
+Renglon: 18, Lexema: hacer, Token: 122 HACER
+Renglon: 19, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 19, Lexema: (, Token: 502 PAREN
+Renglon: 19, Lexema: "          |          Cantidad invalida (1-99)   : ", Token: 803 CAD_LIT
+Renglon: 19, Lexema: ), Token: 503 TESIS
+Renglon: 19, Lexema: ;, Token: 500 PC
+Renglon: 20, Lexema: leerdig, Token: 111 LEERDIG
+Renglon: 20, Lexema: (, Token: 502 PAREN
+Renglon: 20, Lexema: alumnos, Token: 601 id
+Renglon: 20, Lexema: ), Token: 503 TESIS
+Renglon: 20, Lexema: ;, Token: 500 PC
+Renglon: 21, Lexema: finmientras, Token: 123 FINMIENTRAS
+Renglon: 21, Lexema: ;, Token: 500 PC
+Renglon: 23, Lexema: i, Token: 602 id
+Renglon: 23, Lexema: :=, Token: 504 ASIG
+Renglon: 23, Lexema: 1, Token: 700 CENT
+Renglon: 23, Lexema: ;, Token: 500 PC
+Renglon: 24, Lexema: suma, Token: 604 id
+Renglon: 24, Lexema: :=, Token: 504 ASIG
+Renglon: 24, Lexema: 0, Token: 702 CENT
+Renglon: 24, Lexema: ;, Token: 500 PC
+Renglon: 25, Lexema: aprobados, Token: 608 id
+Renglon: 25, Lexema: :=, Token: 504 ASIG
+Renglon: 25, Lexema: 0, Token: 702 CENT
+Renglon: 25, Lexema: ;, Token: 500 PC
+Renglon: 26, Lexema: reprobados, Token: 609 id
+Renglon: 26, Lexema: :=, Token: 504 ASIG
+Renglon: 26, Lexema: 0, Token: 702 CENT
+Renglon: 26, Lexema: ;, Token: 500 PC
+Renglon: 27, Lexema: mayor, Token: 606 id
+Renglon: 27, Lexema: :=, Token: 504 ASIG
+Renglon: 27, Lexema: 0, Token: 702 CENT
+Renglon: 27, Lexema: ;, Token: 500 PC
+Renglon: 28, Lexema: menor, Token: 607 id
+Renglon: 28, Lexema: :=, Token: 504 ASIG
+Renglon: 28, Lexema: 100, Token: 703 CENT
+Renglon: 28, Lexema: ;, Token: 500 PC
+Renglon: 30, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 30, Lexema: (, Token: 502 PAREN
+Renglon: 30, Lexema: "          +----------------------------------------------------------+", Token: 801 CAD_LIT
+Renglon: 30, Lexema: ), Token: 503 TESIS
+Renglon: 30, Lexema: ;, Token: 500 PC
+Renglon: 31, Lexema: mientras, Token: 121 MIENTRAS
+Renglon: 31, Lexema: i, Token: 602 id
+Renglon: 31, Lexema: <=, Token: 512 MENIG
+Renglon: 31, Lexema: alumnos, Token: 601 id
+Renglon: 31, Lexema: hacer, Token: 122 HACER
+Renglon: 32, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 32, Lexema: (, Token: 502 PAREN
+Renglon: 32, Lexema: "          |          Alumno                     : ", Token: 804 CAD_LIT
+Renglon: 32, Lexema: ), Token: 503 TESIS
+Renglon: 32, Lexema: ;, Token: 500 PC
+Renglon: 33, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 33, Lexema: (, Token: 502 PAREN
+Renglon: 33, Lexema: i, Token: 602 id
+Renglon: 33, Lexema: ), Token: 503 TESIS
+Renglon: 33, Lexema: ;, Token: 500 PC
+Renglon: 34, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 34, Lexema: (, Token: 502 PAREN
+Renglon: 34, Lexema: "          |          Nota del alumno            : ", Token: 805 CAD_LIT
+Renglon: 34, Lexema: ), Token: 503 TESIS
+Renglon: 34, Lexema: ;, Token: 500 PC
+Renglon: 35, Lexema: leerdig, Token: 111 LEERDIG
+Renglon: 35, Lexema: (, Token: 502 PAREN
+Renglon: 35, Lexema: nota, Token: 603 id
+Renglon: 35, Lexema: ), Token: 503 TESIS
+Renglon: 35, Lexema: ;, Token: 500 PC
+Renglon: 37, Lexema: mientras, Token: 121 MIENTRAS
+Renglon: 37, Lexema: nota, Token: 603 id
+Renglon: 37, Lexema: <, Token: 510 MENOR
+Renglon: 37, Lexema: 0, Token: 702 CENT
+Renglon: 37, Lexema: o, Token: 119 O
+Renglon: 37, Lexema: nota, Token: 603 id
+Renglon: 37, Lexema: >, Token: 509 MAYOR
+Renglon: 37, Lexema: 100, Token: 703 CENT
+Renglon: 37, Lexema: hacer, Token: 122 HACER
+Renglon: 38, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 38, Lexema: (, Token: 502 PAREN
+Renglon: 38, Lexema: "          |          Nota invalida (0-100)      : ", Token: 806 CAD_LIT
+Renglon: 38, Lexema: ), Token: 503 TESIS
+Renglon: 38, Lexema: ;, Token: 500 PC
+Renglon: 39, Lexema: leerdig, Token: 111 LEERDIG
+Renglon: 39, Lexema: (, Token: 502 PAREN
+Renglon: 39, Lexema: nota, Token: 603 id
+Renglon: 39, Lexema: ), Token: 503 TESIS
+Renglon: 39, Lexema: ;, Token: 500 PC
+Renglon: 40, Lexema: finmientras, Token: 123 FINMIENTRAS
+Renglon: 40, Lexema: ;, Token: 500 PC
+Renglon: 42, Lexema: suma, Token: 604 id
+Renglon: 42, Lexema: :=, Token: 504 ASIG
+Renglon: 42, Lexema: suma, Token: 604 id
+Renglon: 42, Lexema: +, Token: 505 MAS
+Renglon: 42, Lexema: nota, Token: 603 id
+Renglon: 42, Lexema: ;, Token: 500 PC
+Renglon: 43, Lexema: si, Token: 104 SI
+Renglon: 43, Lexema: nota, Token: 603 id
+Renglon: 43, Lexema: >, Token: 509 MAYOR
+Renglon: 43, Lexema: mayor, Token: 606 id
+Renglon: 43, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 44, Lexema: mayor, Token: 606 id
+Renglon: 44, Lexema: :=, Token: 504 ASIG
+Renglon: 44, Lexema: nota, Token: 603 id
+Renglon: 44, Lexema: ;, Token: 500 PC
+Renglon: 45, Lexema: finsi, Token: 107 FINSI
+Renglon: 45, Lexema: ;, Token: 500 PC
+Renglon: 46, Lexema: si, Token: 104 SI
+Renglon: 46, Lexema: nota, Token: 603 id
+Renglon: 46, Lexema: <, Token: 510 MENOR
+Renglon: 46, Lexema: menor, Token: 607 id
+Renglon: 46, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 47, Lexema: menor, Token: 607 id
+Renglon: 47, Lexema: :=, Token: 504 ASIG
+Renglon: 47, Lexema: nota, Token: 603 id
+Renglon: 47, Lexema: ;, Token: 500 PC
+Renglon: 48, Lexema: finsi, Token: 107 FINSI
+Renglon: 48, Lexema: ;, Token: 500 PC
+Renglon: 49, Lexema: si, Token: 104 SI
+Renglon: 49, Lexema: nota, Token: 603 id
+Renglon: 49, Lexema: >=, Token: 511 MAYIG
+Renglon: 49, Lexema: 70, Token: 704 CENT
+Renglon: 49, Lexema: entonces, Token: 105 ENTONCES
+Renglon: 50, Lexema: aprobados, Token: 608 id
+Renglon: 50, Lexema: :=, Token: 504 ASIG
+Renglon: 50, Lexema: aprobados, Token: 608 id
+Renglon: 50, Lexema: +, Token: 505 MAS
+Renglon: 50, Lexema: 1, Token: 700 CENT
+Renglon: 50, Lexema: ;, Token: 500 PC
+Renglon: 51, Lexema: sino, Token: 106 SINO
+Renglon: 52, Lexema: reprobados, Token: 609 id
+Renglon: 52, Lexema: :=, Token: 504 ASIG
+Renglon: 52, Lexema: reprobados, Token: 609 id
+Renglon: 52, Lexema: +, Token: 505 MAS
+Renglon: 52, Lexema: 1, Token: 700 CENT
+Renglon: 52, Lexema: ;, Token: 500 PC
+Renglon: 53, Lexema: finsi, Token: 107 FINSI
+Renglon: 53, Lexema: ;, Token: 500 PC
+Renglon: 54, Lexema: i, Token: 602 id
+Renglon: 54, Lexema: :=, Token: 504 ASIG
+Renglon: 54, Lexema: i, Token: 602 id
+Renglon: 54, Lexema: +, Token: 505 MAS
+Renglon: 54, Lexema: 1, Token: 700 CENT
+Renglon: 54, Lexema: ;, Token: 500 PC
+Renglon: 55, Lexema: finmientras, Token: 123 FINMIENTRAS
+Renglon: 55, Lexema: ;, Token: 500 PC
+Renglon: 57, Lexema: promedio, Token: 605 id
+Renglon: 57, Lexema: :=, Token: 504 ASIG
+Renglon: 57, Lexema: suma, Token: 604 id
+Renglon: 57, Lexema: /, Token: 508 DIV
+Renglon: 57, Lexema: alumnos, Token: 601 id
+Renglon: 57, Lexema: ;, Token: 500 PC
+Renglon: 59, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 59, Lexema: (, Token: 502 PAREN
+Renglon: 59, Lexema: "          +----------------------- RESULTADOS -----------------------+", Token: 807 CAD_LIT
+Renglon: 59, Lexema: ), Token: 503 TESIS
+Renglon: 59, Lexema: ;, Token: 500 PC
+Renglon: 60, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 60, Lexema: (, Token: 502 PAREN
+Renglon: 60, Lexema: "          |          Alumnos .................. : ", Token: 808 CAD_LIT
+Renglon: 60, Lexema: ), Token: 503 TESIS
+Renglon: 60, Lexema: ;, Token: 500 PC
+Renglon: 61, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 61, Lexema: (, Token: 502 PAREN
+Renglon: 61, Lexema: alumnos, Token: 601 id
+Renglon: 61, Lexema: ), Token: 503 TESIS
+Renglon: 61, Lexema: ;, Token: 500 PC
+Renglon: 62, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 62, Lexema: (, Token: 502 PAREN
+Renglon: 62, Lexema: "          |          Suma de notas ............ : ", Token: 809 CAD_LIT
+Renglon: 62, Lexema: ), Token: 503 TESIS
+Renglon: 62, Lexema: ;, Token: 500 PC
+Renglon: 63, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 63, Lexema: (, Token: 502 PAREN
+Renglon: 63, Lexema: suma, Token: 604 id
+Renglon: 63, Lexema: ), Token: 503 TESIS
+Renglon: 63, Lexema: ;, Token: 500 PC
+Renglon: 64, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 64, Lexema: (, Token: 502 PAREN
+Renglon: 64, Lexema: "          |          Promedio (entero) ........ : ", Token: 810 CAD_LIT
+Renglon: 64, Lexema: ), Token: 503 TESIS
+Renglon: 64, Lexema: ;, Token: 500 PC
+Renglon: 65, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 65, Lexema: (, Token: 502 PAREN
+Renglon: 65, Lexema: promedio, Token: 605 id
+Renglon: 65, Lexema: ), Token: 503 TESIS
+Renglon: 65, Lexema: ;, Token: 500 PC
+Renglon: 66, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 66, Lexema: (, Token: 502 PAREN
+Renglon: 66, Lexema: "          |          Nota mayor ............... : ", Token: 811 CAD_LIT
+Renglon: 66, Lexema: ), Token: 503 TESIS
+Renglon: 66, Lexema: ;, Token: 500 PC
+Renglon: 67, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 67, Lexema: (, Token: 502 PAREN
+Renglon: 67, Lexema: mayor, Token: 606 id
+Renglon: 67, Lexema: ), Token: 503 TESIS
+Renglon: 67, Lexema: ;, Token: 500 PC
+Renglon: 68, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 68, Lexema: (, Token: 502 PAREN
+Renglon: 68, Lexema: "          |          Nota menor ............... : ", Token: 812 CAD_LIT
+Renglon: 68, Lexema: ), Token: 503 TESIS
+Renglon: 68, Lexema: ;, Token: 500 PC
+Renglon: 69, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 69, Lexema: (, Token: 502 PAREN
+Renglon: 69, Lexema: menor, Token: 607 id
+Renglon: 69, Lexema: ), Token: 503 TESIS
+Renglon: 69, Lexema: ;, Token: 500 PC
+Renglon: 70, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 70, Lexema: (, Token: 502 PAREN
+Renglon: 70, Lexema: "          |          Aprobados ................ : ", Token: 813 CAD_LIT
+Renglon: 70, Lexema: ), Token: 503 TESIS
+Renglon: 70, Lexema: ;, Token: 500 PC
+Renglon: 71, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 71, Lexema: (, Token: 502 PAREN
+Renglon: 71, Lexema: aprobados, Token: 608 id
+Renglon: 71, Lexema: ), Token: 503 TESIS
+Renglon: 71, Lexema: ;, Token: 500 PC
+Renglon: 72, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 72, Lexema: (, Token: 502 PAREN
+Renglon: 72, Lexema: "          |          Reprobados ............... : ", Token: 814 CAD_LIT
+Renglon: 72, Lexema: ), Token: 503 TESIS
+Renglon: 72, Lexema: ;, Token: 500 PC
+Renglon: 73, Lexema: impdig, Token: 113 IMPDIG
+Renglon: 73, Lexema: (, Token: 502 PAREN
+Renglon: 73, Lexema: reprobados, Token: 609 id
+Renglon: 73, Lexema: ), Token: 503 TESIS
+Renglon: 73, Lexema: ;, Token: 500 PC
+Renglon: 75, Lexema: impcad, Token: 114 IMPCAD
+Renglon: 75, Lexema: (, Token: 502 PAREN
+Renglon: 75, Lexema: "          +==========================================================+", Token: 815 CAD_LIT
+Renglon: 75, Lexema: ), Token: 503 TESIS
+Renglon: 75, Lexema: ;, Token: 500 PC
+Renglon: 77, Lexema: fin, Token: 103 FIN
+
+======================================================================
+--- ERRORES ---
+----------------------------------------------------------------------
+No se encontraron errores.
+
+======================================================================
+Total de tokens: 283
+Total de errores: 0

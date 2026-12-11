@@ -153,7 +153,7 @@ taskkill /IM DOSBox.exe /F >nul 2>&1
 
 echo [3/3] Abriendo DOSBox...
 start "" "%DOSBOXPATH%" -noconsole -conf "%PROY%\build\dosbox_build.conf"
-goto :eof
+exit /b 0
 
 :sin_fuente
 echo [ERROR] No existe el archivo fuente: entrada\%PROGRAMA%.txt

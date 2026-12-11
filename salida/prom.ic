@@ -1,0 +1,124 @@
+==============================================================================
+      CODIGO INTERMEDIO DE TRES DIRECCIONES (TAC) - PF2025
+==============================================================================
+Programa: PromediosPF2025
+Instrucciones: 114
+
+Reng.   No.  Instruccion
+------------------------------------------------------------------------------
+   13     1  param "          +=============== PROMEDIO DE CALIFICACIONES ===============+"
+   13     2  call impcad, 1
+   14     3  param "          +----------------------------------------------------------+"
+   14     4  call impcad, 1
+   15     5  param "          |          Cuantos alumnos (1-99)     : "
+   15     6  call impcad, 1
+   16     7  param alumnos
+   16     8  call leerdig, 1
+   18     9  L1:
+   18    10  if alumnos < 1 goto L3
+   18    11  goto L2
+   18    12  L2:
+   18    13  if alumnos > 99 goto L3
+   18    14  goto L4
+   18    15  L3:
+   19    16  param "          |          Cantidad invalida (1-99)   : "
+   19    17  call impcad, 1
+   20    18  param alumnos
+   20    19  call leerdig, 1
+   18    20  goto L1
+   18    21  L4:
+   23    22  i = 1
+   24    23  suma = 0
+   25    24  aprobados = 0
+   26    25  reprobados = 0
+   27    26  mayor = 0
+   28    27  menor = 100
+   30    28  param "          +----------------------------------------------------------+"
+   30    29  call impcad, 1
+   31    30  L5:
+   31    31  if i <= alumnos goto L6
+   31    32  goto L18
+   31    33  L6:
+   32    34  param "          |          Alumno                     : "
+   32    35  call impcad, 1
+   33    36  param i
+   33    37  call impdig, 1
+   34    38  param "          |          Nota del alumno            : "
+   34    39  call impcad, 1
+   35    40  param nota
+   35    41  call leerdig, 1
+   37    42  L7:
+   37    43  if nota < 0 goto L9
+   37    44  goto L8
+   37    45  L8:
+   37    46  if nota > 100 goto L9
+   37    47  goto L10
+   37    48  L9:
+   38    49  param "          |          Nota invalida (0-100)      : "
+   38    50  call impcad, 1
+   39    51  param nota
+   39    52  call leerdig, 1
+   37    53  goto L7
+   37    54  L10:
+   42    55  t1 = suma + nota
+   42    56  suma = t1
+   43    57  if nota > mayor goto L11
+   43    58  goto L12
+   43    59  L11:
+   44    60  mayor = nota
+   43    61  L12:
+   46    62  if nota < menor goto L13
+   46    63  goto L14
+   46    64  L13:
+   47    65  menor = nota
+   46    66  L14:
+   49    67  if nota >= 70 goto L15
+   49    68  goto L16
+   49    69  L15:
+   50    70  t2 = aprobados + 1
+   50    71  aprobados = t2
+   49    72  goto L17
+   49    73  L16:
+   52    74  t3 = reprobados + 1
+   52    75  reprobados = t3
+   49    76  L17:
+   54    77  t4 = i + 1
+   54    78  i = t4
+   31    79  goto L5
+   31    80  L18:
+   57    81  t5 = suma / alumnos
+   57    82  promedio = t5
+   59    83  param "          +----------------------- RESULTADOS -----------------------+"
+   59    84  call impcad, 1
+   60    85  param "          |          Alumnos .................. : "
+   60    86  call impcad, 1
+   61    87  param alumnos
+   61    88  call impdig, 1
+   62    89  param "          |          Suma de notas ............ : "
+   62    90  call impcad, 1
+   63    91  param suma
+   63    92  call impdig, 1
+   64    93  param "          |          Promedio (entero) ........ : "
+   64    94  call impcad, 1
+   65    95  param promedio
+   65    96  call impdig, 1
+   66    97  param "          |          Nota mayor ............... : "
+   66    98  call impcad, 1
+   67    99  param mayor
+   67   100  call impdig, 1
+   68   101  param "          |          Nota menor ............... : "
+   68   102  call impcad, 1
+   69   103  param menor
+   69   104  call impdig, 1
+   70   105  param "          |          Aprobados ................ : "
+   70   106  call impcad, 1
+   71   107  param aprobados
+   71   108  call impdig, 1
+   72   109  param "          |          Reprobados ............... : "
+   72   110  call impcad, 1
+   73   111  param reprobados
+   73   112  call impdig, 1
+   75   113  param "          +==========================================================+"
+   75   114  call impcad, 1
+==============================================================================
+Temporales: 5; etiquetas: 18

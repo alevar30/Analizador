@@ -1,0 +1,107 @@
+==============================================================================
+                  TABLA DE TRIPLOS - PF2025
+==============================================================================
+Formato: (indice)  op  arg1  arg2
+Los temporales se referencian por el indice del triplo que los produce.
+Programa: PromediosPF2025
+Total de triplos: 96
+
+No.  instruccion  op     arg1                                                                      arg2
+------------------------------------------------------------------------------
+0    (0)          param  "          +=============== PROMEDIO DE CALIFICACIONES ===============+"  -
+1    (1)          call   impcad                                                                    1
+2    (2)          param  "          +----------------------------------------------------------+"  -
+3    (3)          call   impcad                                                                    1
+4    (4)          param  "          |          Cuantos alumnos (1-99)     : "                      -
+5    (5)          call   impcad                                                                    1
+6    (6)          param  alumnos                                                                   -
+7    (7)          call   leerdig                                                                   1
+8    (8)          if<    alumnos                                                                   1 goto (12)
+9    (9)          goto   -                                                                         (10)
+10   (10)         if>    alumnos                                                                   99 goto (12)
+11   (11)         goto   -                                                                         (17)
+12   (12)         param  "          |          Cantidad invalida (1-99)   : "                      -
+13   (13)         call   impcad                                                                    1
+14   (14)         param  alumnos                                                                   -
+15   (15)         call   leerdig                                                                   1
+16   (16)         goto   -                                                                         (8)
+17   (17)         =      1                                                                         -
+18   (18)         =      0                                                                         -
+19   (19)         =      0                                                                         -
+20   (20)         =      0                                                                         -
+21   (21)         =      0                                                                         -
+22   (22)         =      100                                                                       -
+23   (23)         param  "          +----------------------------------------------------------+"  -
+24   (24)         call   impcad                                                                    1
+25   (25)         if<=   i                                                                         alumnos goto (27)
+26   (26)         goto   -                                                                         (62)
+27   (27)         param  "          |          Alumno                     : "                      -
+28   (28)         call   impcad                                                                    1
+29   (29)         param  i                                                                         -
+30   (30)         call   impdig                                                                    1
+31   (31)         param  "          |          Nota del alumno            : "                      -
+32   (32)         call   impcad                                                                    1
+33   (33)         param  nota                                                                      -
+34   (34)         call   leerdig                                                                   1
+35   (35)         if<    nota                                                                      0 goto (39)
+36   (36)         goto   -                                                                         (37)
+37   (37)         if>    nota                                                                      100 goto (39)
+38   (38)         goto   -                                                                         (44)
+39   (39)         param  "          |          Nota invalida (0-100)      : "                      -
+40   (40)         call   impcad                                                                    1
+41   (41)         param  nota                                                                      -
+42   (42)         call   leerdig                                                                   1
+43   (43)         goto   -                                                                         (35)
+44   (44)         +      suma                                                                      nota
+45   (45)         =      (44)                                                                      -
+46   (46)         if>    nota                                                                      mayor goto (48)
+47   (47)         goto   -                                                                         (49)
+48   (48)         =      nota                                                                      -
+49   (49)         if<    nota                                                                      menor goto (51)
+50   (50)         goto   -                                                                         (52)
+51   (51)         =      nota                                                                      -
+52   (52)         if>=   nota                                                                      70 goto (54)
+53   (53)         goto   -                                                                         (57)
+54   (54)         +      aprobados                                                                 1
+55   (55)         =      (54)                                                                      -
+56   (56)         goto   -                                                                         (59)
+57   (57)         +      reprobados                                                                1
+58   (58)         =      (57)                                                                      -
+59   (59)         +      i                                                                         1
+60   (60)         =      (59)                                                                      -
+61   (61)         goto   -                                                                         (25)
+62   (62)         /      suma                                                                      alumnos
+63   (63)         =      (62)                                                                      -
+64   (64)         param  "          +----------------------- RESULTADOS -----------------------+"  -
+65   (65)         call   impcad                                                                    1
+66   (66)         param  "          |          Alumnos .................. : "                      -
+67   (67)         call   impcad                                                                    1
+68   (68)         param  alumnos                                                                   -
+69   (69)         call   impdig                                                                    1
+70   (70)         param  "          |          Suma de notas ............ : "                      -
+71   (71)         call   impcad                                                                    1
+72   (72)         param  suma                                                                      -
+73   (73)         call   impdig                                                                    1
+74   (74)         param  "          |          Promedio (entero) ........ : "                      -
+75   (75)         call   impcad                                                                    1
+76   (76)         param  promedio                                                                  -
+77   (77)         call   impdig                                                                    1
+78   (78)         param  "          |          Nota mayor ............... : "                      -
+79   (79)         call   impcad                                                                    1
+80   (80)         param  mayor                                                                     -
+81   (81)         call   impdig                                                                    1
+82   (82)         param  "          |          Nota menor ............... : "                      -
+83   (83)         call   impcad                                                                    1
+84   (84)         param  menor                                                                     -
+85   (85)         call   impdig                                                                    1
+86   (86)         param  "          |          Aprobados ................ : "                      -
+87   (87)         call   impcad                                                                    1
+88   (88)         param  aprobados                                                                 -
+89   (89)         call   impdig                                                                    1
+90   (90)         param  "          |          Reprobados ............... : "                      -
+91   (91)         call   impcad                                                                    1
+92   (92)         param  reprobados                                                                -
+93   (93)         call   impdig                                                                    1
+94   (94)         param  "          +==========================================================+"  -
+95   (95)         call   impcad                                                                    1
+==============================================================================

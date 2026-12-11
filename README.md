@@ -28,6 +28,7 @@ Sin argumento compila `entrada/progfte.txt`. Para otro fuente se pasa el nombre:
 
 ```powershell
 compilar_exe.bat calc
+compilar_exe.bat prom
 ```
 
 o, para la calculadora, doble clic en `compilar_calc.bat` (es el mismo comando).
@@ -53,7 +54,7 @@ calc.exe
 
 El `tasm` resuelve el `INCLUDE macros\macros.lib` porque el `.bat` copia la librería a `salida\macros\`; si compilas a mano desde cero, crea esa carpeta y copia `macros\macros.lib` dentro. `TLINK` busca `DPMI16BI.OVL` en `tools\`, por eso también necesita el `path d:\`.
 
-Los nombres deben caber en 8.3 (`calc`, `progfte`), porque TASM corre dentro de DOS.
+Los nombres deben caber en 8.3 (`calc`, `prom`, `progfte`), porque TASM corre dentro de DOS.
 
 ## Calculadora de ejemplo (`calc.txt`)
 
@@ -100,6 +101,44 @@ Salida real del ejecutable en DOSBox (`salida/calc.log`, imagen en `build/calc_s
 
 La columna sale de `GeneradorCodigoObjeto.COL_BORDE_MARCO` (margen de 10 + 59 = 69). El conteo de columnas lo lleva la variable `_COL_ACT` del runtime, porque `INT 10h` no es fiable cuando la salida está redirigida a un archivo.
 
+## Promedio de x alumnos (`prom.txt`)
+
+`entrada/prom.txt` es un tercer programa PF2025: pregunta cuántos alumnos se van a promediar (valida el rango 1–99), pide cada nota entera de 0 a 100 y vuelve a pedirla si está fuera de rango. Antes de cada nota muestra el número de alumno (`Alumno : N`), así se ve el avance. Al final muestra, dentro del mismo marco de 60 columnas centrado, cuántos alumnos fueron, la suma de notas, el promedio entero, la nota mayor, la menor y cuántos aprobaron (>= 70) y reprobaron.
+
+```powershell
+compilar_exe.bat prom
+```
+
+Genera `salida/prom.dep|tab|tok|sem|ast.json|ic|cuad|int|trip|asm`, ensambla y enlaza `salida/PROM.EXE` y lo ejecuta en DOSBox. El promedio es división entera (`suma / alumnos`), por eso se valida antes que `alumnos >= 1`.
+
+Salida con 3 alumnos y notas 85, 62 y 91 (se comprobó que `0` y `150` se rechazan y vuelven a pedir el dato):
+
+```text
+          +=============== PROMEDIO DE CALIFICACIONES ===============+
+          +----------------------------------------------------------+
+          |          Cuantos alumnos (1-99)     : 0
+          |          Cantidad invalida (1-99)   : 3
+          +----------------------------------------------------------+
+          |          Alumno                     : 1                  |
+          |          Nota del alumno            : 150
+          |          Nota invalida (0-100)      : 85
+          |          Alumno                     : 2                  |
+          |          Nota del alumno            : 62
+          |          Alumno                     : 3                  |
+          |          Nota del alumno            : 91
+          +----------------------- RESULTADOS -----------------------+
+          |          Alumnos .................. : 3                  |
+          |          Suma de notas ............ : 238                |
+          |          Promedio (entero) ........ : 79                 |
+          |          Nota mayor ............... : 91                 |
+          |          Nota menor ............... : 62                 |
+          |          Aprobados ................ : 2                  |
+          |          Reprobados ............... : 1                  |
+          +==========================================================+
+```
+
+Las filas de captura (`leerdig`) quedan abiertas por la derecha a propósito: el número se teclea en esa misma línea y el Enter del usuario avanza el cursor. Las filas de resultado se cierran con `|` en la columna 70.
+
 ## Archivos
 
 | Archivo | Contenido |
@@ -107,6 +146,7 @@ La columna sale de `GeneradorCodigoObjeto.COL_BORDE_MARCO` (margen de 10 + 59 = 
 | `src/analizador_lexico.py` | Analizador y generación de resultados |
 | `entrada/progfte.txt` | Programa de referencia |
 | `entrada/calc.txt` | Calculadora de ejemplo (marco centrado, menú y resultados) |
+| `entrada/prom.txt` | Promedio de x alumnos (marco centrado, validación y resultados) |
 | `salida/progfte.dep` | Vista del código sin comentarios y con espacios normalizados |
 | `salida/progfte.tab` | Tabla léxica: lexema, token y referencia |
 | `salida/progfte.tok` | Tokens y errores unificados |

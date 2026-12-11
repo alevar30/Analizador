@@ -1,0 +1,111 @@
+==============================================================================
+   CODIGO INTERMEDIO DE TRES DIRECCIONES (TAC) OPTIMIZADO - PF2025
+==============================================================================
+Programa: PromediosPF2025
+Instrucciones optimizadas: 100 (antes: 114, reduccion: 12.3%)
+
+Reng.   No.  Instruccion
+------------------------------------------------------------------------------
+   13     1  param "          +=============== PROMEDIO DE CALIFICACIONES ===============+"
+   13     2  call impcad, 1
+   14     3  param "          +----------------------------------------------------------+"
+   14     4  call impcad, 1
+   15     5  param "          |          Cuantos alumnos (1-99)     : "
+   15     6  call impcad, 1
+   16     7  param alumnos
+   16     8  call leerdig, 1
+   18     9  L1:
+   18    10  if alumnos < 1 goto L3
+   18    11  if alumnos <= 99 goto L4
+   18    12  L3:
+   19    13  param "          |          Cantidad invalida (1-99)   : "
+   19    14  call impcad, 1
+   20    15  param alumnos
+   20    16  call leerdig, 1
+   18    17  goto L1
+   18    18  L4:
+   23    19  i = 1
+   24    20  suma = 0
+   25    21  aprobados = 0
+   26    22  reprobados = 0
+   27    23  mayor = 0
+   28    24  menor = 100
+   30    25  param "          +----------------------------------------------------------+"
+   30    26  call impcad, 1
+   31    27  L5:
+   31    28  if i > alumnos goto L18
+   32    29  param "          |          Alumno                     : "
+   32    30  call impcad, 1
+   33    31  param i
+   33    32  call impdig, 1
+   34    33  param "          |          Nota del alumno            : "
+   34    34  call impcad, 1
+   35    35  param nota
+   35    36  call leerdig, 1
+   37    37  L7:
+   37    38  if nota < 0 goto L9
+   37    39  if nota <= 100 goto L10
+   37    40  L9:
+   38    41  param "          |          Nota invalida (0-100)      : "
+   38    42  call impcad, 1
+   39    43  param nota
+   39    44  call leerdig, 1
+   37    45  goto L7
+   37    46  L10:
+   42    47  t1 = suma + nota
+   42    48  suma = t1
+   43    49  if nota <= mayor goto L12
+   44    50  mayor = nota
+   43    51  L12:
+   46    52  if nota >= menor goto L14
+   47    53  menor = nota
+   46    54  L14:
+   49    55  if nota < 70 goto L16
+   50    56  t2 = aprobados + 1
+   50    57  aprobados = t2
+   49    58  goto L17
+   49    59  L16:
+   52    60  t3 = reprobados + 1
+   52    61  reprobados = t3
+   49    62  L17:
+   54    63  t4 = i + 1
+   54    64  i = t4
+   31    65  goto L5
+   31    66  L18:
+   57    67  t5 = suma / alumnos
+   57    68  promedio = t5
+   59    69  param "          +----------------------- RESULTADOS -----------------------+"
+   59    70  call impcad, 1
+   60    71  param "          |          Alumnos .................. : "
+   60    72  call impcad, 1
+   61    73  param alumnos
+   61    74  call impdig, 1
+   62    75  param "          |          Suma de notas ............ : "
+   62    76  call impcad, 1
+   63    77  param suma
+   63    78  call impdig, 1
+   64    79  param "          |          Promedio (entero) ........ : "
+   64    80  call impcad, 1
+   65    81  param t5
+   65    82  call impdig, 1
+   66    83  param "          |          Nota mayor ............... : "
+   66    84  call impcad, 1
+   67    85  param mayor
+   67    86  call impdig, 1
+   68    87  param "          |          Nota menor ............... : "
+   68    88  call impcad, 1
+   69    89  param menor
+   69    90  call impdig, 1
+   70    91  param "          |          Aprobados ................ : "
+   70    92  call impcad, 1
+   71    93  param aprobados
+   71    94  call impdig, 1
+   72    95  param "          |          Reprobados ............... : "
+   72    96  call impcad, 1
+   73    97  param reprobados
+   73    98  call impdig, 1
+   75    99  param "          +==========================================================+"
+   75   100  call impcad, 1
+==============================================================================
+Temporales: 5; etiquetas: 12
+Optimizaciones aplicadas: 15

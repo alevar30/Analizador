@@ -1,0 +1,77 @@
+pf2025 PromediosPF2025
+
+/* Promedio de calificaciones de x alumnos.
+   Pide cuantas calificaciones se van a capturar, acumula la suma y al
+   final muestra alumnos, suma, promedio, nota mayor/menor y aprobados.
+   Notas enteras de 0 a 100; el promedio es division entera. */
+
+decl
+    Ent alumnos, i, nota, suma, promedio;
+    Ent mayor, menor, aprobados, reprobados;
+
+inicio
+    impcad("          +=============== PROMEDIO DE CALIFICACIONES ===============+");
+    impcad("          +----------------------------------------------------------+");
+    impcad("          |          Cuantos alumnos (1-99)     : ");
+    leerdig(alumnos);
+
+    mientras alumnos < 1 o alumnos > 99 hacer
+        impcad("          |          Cantidad invalida (1-99)   : ");
+        leerdig(alumnos);
+    finmientras;
+
+    i := 1;
+    suma := 0;
+    aprobados := 0;
+    reprobados := 0;
+    mayor := 0;
+    menor := 100;
+
+    impcad("          +----------------------------------------------------------+");
+    mientras i <= alumnos hacer
+        impcad("          |          Alumno                     : ");
+        impdig(i);
+        impcad("          |          Nota del alumno            : ");
+        leerdig(nota);
+
+        mientras nota < 0 o nota > 100 hacer
+            impcad("          |          Nota invalida (0-100)      : ");
+            leerdig(nota);
+        finmientras;
+
+        suma := suma + nota;
+        si nota > mayor entonces
+            mayor := nota;
+        finsi;
+        si nota < menor entonces
+            menor := nota;
+        finsi;
+        si nota >= 70 entonces
+            aprobados := aprobados + 1;
+        sino
+            reprobados := reprobados + 1;
+        finsi;
+        i := i + 1;
+    finmientras;
+
+    promedio := suma / alumnos;
+
+    impcad("          +----------------------- RESULTADOS -----------------------+");
+    impcad("          |          Alumnos .................. : ");
+    impdig(alumnos);
+    impcad("          |          Suma de notas ............ : ");
+    impdig(suma);
+    impcad("          |          Promedio (entero) ........ : ");
+    impdig(promedio);
+    impcad("          |          Nota mayor ............... : ");
+    impdig(mayor);
+    impcad("          |          Nota menor ............... : ");
+    impdig(menor);
+    impcad("          |          Aprobados ................ : ");
+    impdig(aprobados);
+    impcad("          |          Reprobados ............... : ");
+    impdig(reprobados);
+
+    impcad("          +==========================================================+");
+
+fin

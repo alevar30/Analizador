@@ -1,0 +1,338 @@
+==============================================================================
+                CODIGO INTERMEDIO - PROGRAMA PF2025
+==============================================================================
+Programa : PromediosPF2025
+Archivo  : prom.int
+==============================================================================
+
+1. RESUMEN DE LA GENERACION
+------------------------------------------------------------------------------
+   Total de cuadruplos/instrucciones : 114
+   Instrucciones ejecutables         : 96
+   Pseudoinstrucciones (etiquetas)  : 18
+   Temporales generados             : 5
+   Etiquetas generadas              : 18
+   Direcciones (total)              : 56
+     - Nombres (variables)          : 12
+     - Constantes                   : 21
+     - Temporales                   : 5
+     - Etiquetas                    : 18
+
+2. TABLA DE DIRECCIONES
+------------------------------------------------------------------------------
+No.  DIRECCION                                                                 TIPO
+1    impcad                                                                    nombre
+2    alumnos                                                                   nombre
+3    leerdig                                                                   nombre
+4    i                                                                         nombre
+5    suma                                                                      nombre
+6    aprobados                                                                 nombre
+7    reprobados                                                                nombre
+8    mayor                                                                     nombre
+9    menor                                                                     nombre
+10   impdig                                                                    nombre
+11   nota                                                                      nombre
+12   promedio                                                                  nombre
+13   "          +=============== PROMEDIO DE CALIFICACIONES ===============+"  constante
+14   "          +----------------------------------------------------------+"  constante
+15   "          |          Cuantos alumnos (1-99)     : "                      constante
+16   1                                                                         constante
+17   99                                                                        constante
+18   "          |          Cantidad invalida (1-99)   : "                      constante
+19   0                                                                         constante
+20   100                                                                       constante
+21   "          |          Alumno                     : "                      constante
+22   "          |          Nota del alumno            : "                      constante
+23   "          |          Nota invalida (0-100)      : "                      constante
+24   70                                                                        constante
+25   "          +----------------------- RESULTADOS -----------------------+"  constante
+26   "          |          Alumnos .................. : "                      constante
+27   "          |          Suma de notas ............ : "                      constante
+28   "          |          Promedio (entero) ........ : "                      constante
+29   "          |          Nota mayor ............... : "                      constante
+30   "          |          Nota menor ............... : "                      constante
+31   "          |          Aprobados ................ : "                      constante
+32   "          |          Reprobados ............... : "                      constante
+33   "          +==========================================================+"  constante
+34   t1                                                                        temporal
+35   t2                                                                        temporal
+36   t3                                                                        temporal
+37   t4                                                                        temporal
+38   t5                                                                        temporal
+39   L1                                                                        etiqueta
+40   L2                                                                        etiqueta
+41   L3                                                                        etiqueta
+42   L4                                                                        etiqueta
+43   L5                                                                        etiqueta
+44   L6                                                                        etiqueta
+45   L7                                                                        etiqueta
+46   L8                                                                        etiqueta
+47   L9                                                                        etiqueta
+48   L10                                                                       etiqueta
+49   L11                                                                       etiqueta
+50   L12                                                                       etiqueta
+51   L13                                                                       etiqueta
+52   L14                                                                       etiqueta
+53   L15                                                                       etiqueta
+54   L16                                                                       etiqueta
+55   L17                                                                       etiqueta
+56   L18                                                                       etiqueta
+
+3. CODIGO DE TRES DIRECCIONES (TAC)
+------------------------------------------------------------------------------
+RENGLON   NUM  INSTRUCCION
+------------------------------------------------------------------------------
+     13     1  param "          +=============== PROMEDIO DE CALIFICACIONES ===============+"
+     13     2  call impcad, 1
+     14     3  param "          +----------------------------------------------------------+"
+     14     4  call impcad, 1
+     15     5  param "          |          Cuantos alumnos (1-99)     : "
+     15     6  call impcad, 1
+     16     7  param alumnos
+     16     8  call leerdig, 1
+     18     9  L1:
+     18    10  if alumnos < 1 goto L3
+     18    11  goto L2
+     18    12  L2:
+     18    13  if alumnos > 99 goto L3
+     18    14  goto L4
+     18    15  L3:
+     19    16  param "          |          Cantidad invalida (1-99)   : "
+     19    17  call impcad, 1
+     20    18  param alumnos
+     20    19  call leerdig, 1
+     18    20  goto L1
+     18    21  L4:
+     23    22  i = 1
+     24    23  suma = 0
+     25    24  aprobados = 0
+     26    25  reprobados = 0
+     27    26  mayor = 0
+     28    27  menor = 100
+     30    28  param "          +----------------------------------------------------------+"
+     30    29  call impcad, 1
+     31    30  L5:
+     31    31  if i <= alumnos goto L6
+     31    32  goto L18
+     31    33  L6:
+     32    34  param "          |          Alumno                     : "
+     32    35  call impcad, 1
+     33    36  param i
+     33    37  call impdig, 1
+     34    38  param "          |          Nota del alumno            : "
+     34    39  call impcad, 1
+     35    40  param nota
+     35    41  call leerdig, 1
+     37    42  L7:
+     37    43  if nota < 0 goto L9
+     37    44  goto L8
+     37    45  L8:
+     37    46  if nota > 100 goto L9
+     37    47  goto L10
+     37    48  L9:
+     38    49  param "          |          Nota invalida (0-100)      : "
+     38    50  call impcad, 1
+     39    51  param nota
+     39    52  call leerdig, 1
+     37    53  goto L7
+     37    54  L10:
+     42    55  t1 = suma + nota
+     42    56  suma = t1
+     43    57  if nota > mayor goto L11
+     43    58  goto L12
+     43    59  L11:
+     44    60  mayor = nota
+     43    61  L12:
+     46    62  if nota < menor goto L13
+     46    63  goto L14
+     46    64  L13:
+     47    65  menor = nota
+     46    66  L14:
+     49    67  if nota >= 70 goto L15
+     49    68  goto L16
+     49    69  L15:
+     50    70  t2 = aprobados + 1
+     50    71  aprobados = t2
+     49    72  goto L17
+     49    73  L16:
+     52    74  t3 = reprobados + 1
+     52    75  reprobados = t3
+     49    76  L17:
+     54    77  t4 = i + 1
+     54    78  i = t4
+     31    79  goto L5
+     31    80  L18:
+     57    81  t5 = suma / alumnos
+     57    82  promedio = t5
+     59    83  param "          +----------------------- RESULTADOS -----------------------+"
+     59    84  call impcad, 1
+     60    85  param "          |          Alumnos .................. : "
+     60    86  call impcad, 1
+     61    87  param alumnos
+     61    88  call impdig, 1
+     62    89  param "          |          Suma de notas ............ : "
+     62    90  call impcad, 1
+     63    91  param suma
+     63    92  call impdig, 1
+     64    93  param "          |          Promedio (entero) ........ : "
+     64    94  call impcad, 1
+     65    95  param promedio
+     65    96  call impdig, 1
+     66    97  param "          |          Nota mayor ............... : "
+     66    98  call impcad, 1
+     67    99  param mayor
+     67   100  call impdig, 1
+     68   101  param "          |          Nota menor ............... : "
+     68   102  call impcad, 1
+     69   103  param menor
+     69   104  call impdig, 1
+     70   105  param "          |          Aprobados ................ : "
+     70   106  call impcad, 1
+     71   107  param aprobados
+     71   108  call impdig, 1
+     72   109  param "          |          Reprobados ............... : "
+     72   110  call impcad, 1
+     73   111  param reprobados
+     73   112  call impdig, 1
+     75   113  param "          +==========================================================+"
+     75   114  call impcad, 1
+
+4. TABLA DE CUADRUPLOS (OP, ARG1, ARG2, RESULTADO)
+------------------------------------------------------------------------------
+No.  Op     Arg1                                                                      Arg2     Resultado   Renglon
+1    param  "          +=============== PROMEDIO DE CALIFICACIONES ===============+"  -        -           13
+2    call   impcad                                                                    1        -           13
+3    param  "          +----------------------------------------------------------+"  -        -           14
+4    call   impcad                                                                    1        -           14
+5    param  "          |          Cuantos alumnos (1-99)     : "                      -        -           15
+6    call   impcad                                                                    1        -           15
+7    param  alumnos                                                                   -        -           16
+8    call   leerdig                                                                   1        -           16
+9    label  -                                                                         -        L1          18
+10   if<    alumnos                                                                   1        L3          18
+11   goto   -                                                                         -        L2          18
+12   label  -                                                                         -        L2          18
+13   if>    alumnos                                                                   99       L3          18
+14   goto   -                                                                         -        L4          18
+15   label  -                                                                         -        L3          18
+16   param  "          |          Cantidad invalida (1-99)   : "                      -        -           19
+17   call   impcad                                                                    1        -           19
+18   param  alumnos                                                                   -        -           20
+19   call   leerdig                                                                   1        -           20
+20   goto   -                                                                         -        L1          18
+21   label  -                                                                         -        L4          18
+22   =      1                                                                         -        i           23
+23   =      0                                                                         -        suma        24
+24   =      0                                                                         -        aprobados   25
+25   =      0                                                                         -        reprobados  26
+26   =      0                                                                         -        mayor       27
+27   =      100                                                                       -        menor       28
+28   param  "          +----------------------------------------------------------+"  -        -           30
+29   call   impcad                                                                    1        -           30
+30   label  -                                                                         -        L5          31
+31   if<=   i                                                                         alumnos  L6          31
+32   goto   -                                                                         -        L18         31
+33   label  -                                                                         -        L6          31
+34   param  "          |          Alumno                     : "                      -        -           32
+35   call   impcad                                                                    1        -           32
+36   param  i                                                                         -        -           33
+37   call   impdig                                                                    1        -           33
+38   param  "          |          Nota del alumno            : "                      -        -           34
+39   call   impcad                                                                    1        -           34
+40   param  nota                                                                      -        -           35
+41   call   leerdig                                                                   1        -           35
+42   label  -                                                                         -        L7          37
+43   if<    nota                                                                      0        L9          37
+44   goto   -                                                                         -        L8          37
+45   label  -                                                                         -        L8          37
+46   if>    nota                                                                      100      L9          37
+47   goto   -                                                                         -        L10         37
+48   label  -                                                                         -        L9          37
+49   param  "          |          Nota invalida (0-100)      : "                      -        -           38
+50   call   impcad                                                                    1        -           38
+51   param  nota                                                                      -        -           39
+52   call   leerdig                                                                   1        -           39
+53   goto   -                                                                         -        L7          37
+54   label  -                                                                         -        L10         37
+55   +      suma                                                                      nota     t1          42
+56   =      t1                                                                        -        suma        42
+57   if>    nota                                                                      mayor    L11         43
+58   goto   -                                                                         -        L12         43
+59   label  -                                                                         -        L11         43
+60   =      nota                                                                      -        mayor       44
+61   label  -                                                                         -        L12         43
+62   if<    nota                                                                      menor    L13         46
+63   goto   -                                                                         -        L14         46
+64   label  -                                                                         -        L13         46
+65   =      nota                                                                      -        menor       47
+66   label  -                                                                         -        L14         46
+67   if>=   nota                                                                      70       L15         49
+68   goto   -                                                                         -        L16         49
+69   label  -                                                                         -        L15         49
+70   +      aprobados                                                                 1        t2          50
+71   =      t2                                                                        -        aprobados   50
+72   goto   -                                                                         -        L17         49
+73   label  -                                                                         -        L16         49
+74   +      reprobados                                                                1        t3          52
+75   =      t3                                                                        -        reprobados  52
+76   label  -                                                                         -        L17         49
+77   +      i                                                                         1        t4          54
+78   =      t4                                                                        -        i           54
+79   goto   -                                                                         -        L5          31
+80   label  -                                                                         -        L18         31
+81   /      suma                                                                      alumnos  t5          57
+82   =      t5                                                                        -        promedio    57
+83   param  "          +----------------------- RESULTADOS -----------------------+"  -        -           59
+84   call   impcad                                                                    1        -           59
+85   param  "          |          Alumnos .................. : "                      -        -           60
+86   call   impcad                                                                    1        -           60
+87   param  alumnos                                                                   -        -           61
+88   call   impdig                                                                    1        -           61
+89   param  "          |          Suma de notas ............ : "                      -        -           62
+90   call   impcad                                                                    1        -           62
+91   param  suma                                                                      -        -           63
+92   call   impdig                                                                    1        -           63
+93   param  "          |          Promedio (entero) ........ : "                      -        -           64
+94   call   impcad                                                                    1        -           64
+95   param  promedio                                                                  -        -           65
+96   call   impdig                                                                    1        -           65
+97   param  "          |          Nota mayor ............... : "                      -        -           66
+98   call   impcad                                                                    1        -           66
+99   param  mayor                                                                     -        -           67
+100  call   impdig                                                                    1        -           67
+101  param  "          |          Nota menor ............... : "                      -        -           68
+102  call   impcad                                                                    1        -           68
+103  param  menor                                                                     -        -           69
+104  call   impdig                                                                    1        -           69
+105  param  "          |          Aprobados ................ : "                      -        -           70
+106  call   impcad                                                                    1        -           70
+107  param  aprobados                                                                 -        -           71
+108  call   impdig                                                                    1        -           71
+109  param  "          |          Reprobados ............... : "                      -        -           72
+110  call   impcad                                                                    1        -           72
+111  param  reprobados                                                                -        -           73
+112  call   impdig                                                                    1        -           73
+113  param  "          +==========================================================+"  -        -           75
+114  call   impcad                                                                    1        -           75
+
+5. TIPOS DE INSTRUCCIONES GENERADOS
+------------------------------------------------------------------------------
+   - x = y op z        : Asignacion binaria
+   - x = op y          : Asignacion unaria (uminus)
+   - x = y              : Asignacion por copia
+   - goto L             : Salto incondicional
+   - if x goto L       : Salto condicional
+   - ifFalse x goto L  : Salto condicional (negacion)
+   - if x relop y goto L: Salto condicional relacional
+   - param x / call f,n: Llamadas a funciones de E/S
+   - L:                 : Etiqueta de destino
+
+6. OBSERVACIONES
+------------------------------------------------------------------------------
+   - Se generaron 5 temporales para guardar valores intermedios.
+   - Se generaron 18 etiquetas para representar el flujo de control.
+   - Las direcciones son: nombres, constantes, temporales y etiquetas.
+   - Las instrucciones se representan como cuadruplos (op, arg1, arg2, resultado).
+   - Se aplica corto circuito en 'y' y 'o'.
+   - No se aplica eliminacion de subexpresiones comunes.
+==============================================================================

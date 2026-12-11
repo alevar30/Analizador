@@ -8,53 +8,43 @@ INCLUDE macros\macros.lib
 
 .DATA
     ; --- Variables globales ---
-    V_alumnos        DW 0          ; alumnos (ent)
+    V_unidades       DW 0          ; unidades (ent)
     V_i              DW 0          ; i (ent)
     V_nota           DW 0          ; nota (ent)
     V_suma           DW 0          ; suma (ent)
     V_promedio       DW 0          ; promedio (ent)
-    V_mayor          DW 0          ; mayor (ent)
-    V_menor          DW 0          ; menor (ent)
-    V_aprobados      DW 0          ; aprobados (ent)
-    V_reprobados     DW 0          ; reprobados (ent)
     ; --- Temporales de codigo intermedio ---
     T_t1             DW 0          ; t1
     T_t2             DW 0          ; t2
     T_t3             DW 0          ; t3
-    T_t4             DW 0          ; t4
-    T_t5             DW 0          ; t5
     ; --- Literales de cadena ---
-    S_0              DB '          +=============== PROMEDIO DE CALIFICACIONES ===============+'
+    S_0              DB '          +================= PROMEDIO DE UN ALUMNO ==================+'
                      DB 0
     S_1              DB '          +----------------------------------------------------------+'
                      DB 0
-    S_2              DB '          |          Cuantos alumnos (1-99)     : '
+    S_2              DB '          |          Unidades a evaluar (1-99)  : '
                      DB 0
     S_3              DB '          |          Cantidad invalida (1-99)   : '
                      DB 0
-    S_4              DB '          |          Alumno                     : '
+    S_4              DB '          |          Unidad                     : '
                      DB 0
-    S_5              DB '          |          Nota del alumno            : '
+    S_5              DB '          |          Calificacion (0-100)       : '
                      DB 0
     S_6              DB '          |          Nota invalida (0-100)      : '
                      DB 0
     S_7              DB '          +----------------------- RESULTADOS -----------------------+'
                      DB 0
-    S_8              DB '          |          Alumnos .................. : '
+    S_8              DB '          |          Unidades evaluadas ....... : '
                      DB 0
-    S_9              DB '          |          Suma de notas ............ : '
+    S_9              DB '          |          Suma de calificaciones ... : '
                      DB 0
-    S_10             DB '          |          Promedio (entero) ........ : '
+    S_10             DB '          |          Promedio ................. : '
                      DB 0
-    S_11             DB '          |          Nota mayor ............... : '
+    S_11             DB '          |          Estado ................... : APROBADO           |'
                      DB 0
-    S_12             DB '          |          Nota menor ............... : '
+    S_12             DB '          |          Estado ................... : REPROBADO          |'
                      DB 0
-    S_13             DB '          |          Aprobados ................ : '
-                     DB 0
-    S_14             DB '          |          Reprobados ............... : '
-                     DB 0
-    S_15             DB '          +==========================================================+'
+    S_13             DB '          +==========================================================+'
                      DB 0
     ; --- Datos auxiliares de E/S (DOS INT 21h) ---
     _COL_ACT         DW 0          ; columna actual del cursor
@@ -67,242 +57,177 @@ INCLUDE macros\macros.lib
 MAIN PROC
     MOV AX, @DATA
     MOV DS, AX
-    ; [13] param "          +=============== PROMEDIO DE CALIFICACIONES ===============+"
-    ; [13] call impcad, 1
+    ; [12] param "          +================= PROMEDIO DE UN ALUMNO ==================+"
+    ; [12] call impcad, 1
     IMP_CAD_LIT S_0
-    ; [14] param "          +----------------------------------------------------------+"
-    ; [14] call impcad, 1
+    ; [13] param "          +----------------------------------------------------------+"
+    ; [13] call impcad, 1
     IMP_CAD_LIT S_1
-    ; [15] param "          |          Cuantos alumnos (1-99)     : "
-    ; [15] call impcad, 1
+    ; [14] param "          |          Unidades a evaluar (1-99)  : "
+    ; [14] call impcad, 1
     IMP_CAD_LIT_FILA S_2
-    ; [16] param alumnos
-    ; [16] call leerdig, 1
+    ; [15] param unidades
+    ; [15] call leerdig, 1
     LEER_DIG
-    MOV V_alumnos, AX
-    ; [18] L1:
+    MOV V_unidades, AX
+    ; [17] L1:
 L_L1:
-    ; [18] if alumnos < 1 goto L3
-    MOV AX, V_alumnos
+    ; [17] if unidades < 1 goto L3
+    MOV AX, V_unidades
     CMP AX, 1
     JGE PASO_1
     JMP L_L3
 PASO_1:
-    ; [18] if alumnos <= 99 goto L4
-    MOV AX, V_alumnos
+    ; [17] if unidades <= 99 goto L4
+    MOV AX, V_unidades
     CMP AX, 99
     JG PASO_2
     JMP L_L4
 PASO_2:
-    ; [18] L3:
+    ; [17] L3:
 L_L3:
-    ; [19] param "          |          Cantidad invalida (1-99)   : "
-    ; [19] call impcad, 1
+    ; [18] param "          |          Cantidad invalida (1-99)   : "
+    ; [18] call impcad, 1
     IMP_CAD_LIT_FILA S_3
-    ; [20] param alumnos
-    ; [20] call leerdig, 1
+    ; [19] param unidades
+    ; [19] call leerdig, 1
     LEER_DIG
-    MOV V_alumnos, AX
-    ; [18] goto L1
+    MOV V_unidades, AX
+    ; [17] goto L1
     JMP L_L1
-    ; [18] L4:
+    ; [17] L4:
 L_L4:
-    ; [23] i = 1
+    ; [22] i = 1
     MOV AX, 1
     MOV V_i, AX
-    ; [24] suma = 0
+    ; [23] suma = 0
     MOV AX, 0
     MOV V_suma, AX
-    ; [25] aprobados = 0
-    MOV V_aprobados, AX
-    ; [26] reprobados = 0
-    MOV V_reprobados, AX
-    ; [27] mayor = 0
-    MOV V_mayor, AX
-    ; [28] menor = 100
-    MOV AX, 100
-    MOV V_menor, AX
-    ; [30] param "          +----------------------------------------------------------+"
-    ; [30] call impcad, 1
+    ; [25] param "          +----------------------------------------------------------+"
+    ; [25] call impcad, 1
     IMP_CAD_LIT S_1
-    ; [31] L5:
+    ; [26] L5:
 L_L5:
-    ; [31] if i > alumnos goto L18
+    ; [26] if i > unidades goto L11
     MOV AX, V_i
-    CMP AX, V_alumnos
+    CMP AX, V_unidades
     JLE PASO_3
-    JMP L_L18
+    JMP L_L11
 PASO_3:
-    ; [32] param "          |          Alumno                     : "
-    ; [32] call impcad, 1
+    ; [27] param "          |          Unidad                     : "
+    ; [27] call impcad, 1
     IMP_CAD_LIT_FILA S_4
-    ; [33] param i
-    ; [33] call impdig, 1
+    ; [28] param i
+    ; [28] call impdig, 1
     MOV AX, V_i
     IMP_DIG_FILA 69
-    ; [34] param "          |          Nota del alumno            : "
-    ; [34] call impcad, 1
+    ; [29] param "          |          Calificacion (0-100)       : "
+    ; [29] call impcad, 1
     IMP_CAD_LIT_FILA S_5
-    ; [35] param nota
-    ; [35] call leerdig, 1
+    ; [30] param nota
+    ; [30] call leerdig, 1
     LEER_DIG
     MOV V_nota, AX
-    ; [37] L7:
+    ; [32] L7:
 L_L7:
-    ; [37] if nota < 0 goto L9
+    ; [32] if nota < 0 goto L9
     MOV AX, V_nota
     CMP AX, 0
     JGE PASO_4
     JMP L_L9
 PASO_4:
-    ; [37] if nota <= 100 goto L10
+    ; [32] if nota <= 100 goto L10
     MOV AX, V_nota
     CMP AX, 100
     JG PASO_5
     JMP L_L10
 PASO_5:
-    ; [37] L9:
+    ; [32] L9:
 L_L9:
-    ; [38] param "          |          Nota invalida (0-100)      : "
-    ; [38] call impcad, 1
+    ; [33] param "          |          Nota invalida (0-100)      : "
+    ; [33] call impcad, 1
     IMP_CAD_LIT_FILA S_6
-    ; [39] param nota
-    ; [39] call leerdig, 1
+    ; [34] param nota
+    ; [34] call leerdig, 1
     LEER_DIG
     MOV V_nota, AX
-    ; [37] goto L7
+    ; [32] goto L7
     JMP L_L7
-    ; [37] L10:
+    ; [32] L10:
 L_L10:
-    ; [42] t1 = suma + nota
+    ; [37] t1 = suma + nota
     MOV AX, V_suma
     ADD AX, V_nota
     MOV T_t1, AX
-    ; [42] suma = t1
+    ; [37] suma = t1
     MOV V_suma, AX
-    ; [43] if nota <= mayor goto L12
-    MOV AX, V_nota
-    CMP AX, V_mayor
-    JG PASO_6
-    JMP L_L12
-PASO_6:
-    ; [44] mayor = nota
-    MOV AX, V_nota
-    MOV V_mayor, AX
-    ; [43] L12:
-L_L12:
-    ; [46] if nota >= menor goto L14
-    MOV AX, V_nota
-    CMP AX, V_menor
-    JL PASO_7
-    JMP L_L14
-PASO_7:
-    ; [47] menor = nota
-    MOV AX, V_nota
-    MOV V_menor, AX
-    ; [46] L14:
-L_L14:
-    ; [49] if nota < 70 goto L16
-    MOV AX, V_nota
-    CMP AX, 70
-    JGE PASO_8
-    JMP L_L16
-PASO_8:
-    ; [50] t2 = aprobados + 1
-    MOV AX, V_aprobados
-    ADD AX, 1
-    MOV T_t2, AX
-    ; [50] aprobados = t2
-    MOV V_aprobados, AX
-    ; [49] goto L17
-    JMP L_L17
-    ; [49] L16:
-L_L16:
-    ; [52] t3 = reprobados + 1
-    MOV AX, V_reprobados
-    ADD AX, 1
-    MOV T_t3, AX
-    ; [52] reprobados = t3
-    MOV V_reprobados, AX
-    ; [49] L17:
-L_L17:
-    ; [54] t4 = i + 1
+    ; [38] t2 = i + 1
     MOV AX, V_i
     ADD AX, 1
-    MOV T_t4, AX
-    ; [54] i = t4
+    MOV T_t2, AX
+    ; [38] i = t2
     MOV V_i, AX
-    ; [31] goto L5
+    ; [26] goto L5
     JMP L_L5
-    ; [31] L18:
-L_L18:
-    ; [57] t5 = suma / alumnos
+    ; [26] L11:
+L_L11:
+    ; [41] t3 = suma / unidades
     MOV AX, V_suma
-    MOV BX, V_alumnos
+    MOV BX, V_unidades
     CMP BX, 0
-    JNE DIVOK_9
+    JNE DIVOK_6
     JMP _ERR_DIV_CERO
-DIVOK_9:
+DIVOK_6:
     CWD
     IDIV BX
-    MOV T_t5, AX
-    ; [57] promedio = t5
+    MOV T_t3, AX
+    ; [41] promedio = t3
     MOV V_promedio, AX
-    ; [59] param "          +----------------------- RESULTADOS -----------------------+"
-    ; [59] call impcad, 1
+    ; [43] param "          +----------------------- RESULTADOS -----------------------+"
+    ; [43] call impcad, 1
     IMP_CAD_LIT S_7
-    ; [60] param "          |          Alumnos .................. : "
-    ; [60] call impcad, 1
+    ; [44] param "          |          Unidades evaluadas ....... : "
+    ; [44] call impcad, 1
     IMP_CAD_LIT_FILA S_8
-    ; [61] param alumnos
-    ; [61] call impdig, 1
-    MOV AX, V_alumnos
+    ; [45] param unidades
+    ; [45] call impdig, 1
+    MOV AX, V_unidades
     IMP_DIG_FILA 69
-    ; [62] param "          |          Suma de notas ............ : "
-    ; [62] call impcad, 1
+    ; [46] param "          |          Suma de calificaciones ... : "
+    ; [46] call impcad, 1
     IMP_CAD_LIT_FILA S_9
-    ; [63] param suma
-    ; [63] call impdig, 1
+    ; [47] param suma
+    ; [47] call impdig, 1
     MOV AX, V_suma
     IMP_DIG_FILA 69
-    ; [64] param "          |          Promedio (entero) ........ : "
-    ; [64] call impcad, 1
+    ; [48] param "          |          Promedio ................. : "
+    ; [48] call impcad, 1
     IMP_CAD_LIT_FILA S_10
-    ; [65] param t5
-    ; [65] call impdig, 1
-    MOV AX, T_t5
+    ; [49] param t3
+    ; [49] call impdig, 1
+    MOV AX, T_t3
     IMP_DIG_FILA 69
-    ; [66] param "          |          Nota mayor ............... : "
-    ; [66] call impcad, 1
-    IMP_CAD_LIT_FILA S_11
-    ; [67] param mayor
-    ; [67] call impdig, 1
-    MOV AX, V_mayor
-    IMP_DIG_FILA 69
-    ; [68] param "          |          Nota menor ............... : "
-    ; [68] call impcad, 1
-    IMP_CAD_LIT_FILA S_12
-    ; [69] param menor
-    ; [69] call impdig, 1
-    MOV AX, V_menor
-    IMP_DIG_FILA 69
-    ; [70] param "          |          Aprobados ................ : "
-    ; [70] call impcad, 1
-    IMP_CAD_LIT_FILA S_13
-    ; [71] param aprobados
-    ; [71] call impdig, 1
-    MOV AX, V_aprobados
-    IMP_DIG_FILA 69
-    ; [72] param "          |          Reprobados ............... : "
-    ; [72] call impcad, 1
-    IMP_CAD_LIT_FILA S_14
-    ; [73] param reprobados
-    ; [73] call impdig, 1
-    MOV AX, V_reprobados
-    IMP_DIG_FILA 69
-    ; [75] param "          +==========================================================+"
-    ; [75] call impcad, 1
-    IMP_CAD_LIT S_15
+    ; [51] if t3 < 70 goto L13
+    MOV AX, T_t3
+    CMP AX, 70
+    JGE PASO_7
+    JMP L_L13
+PASO_7:
+    ; [52] param "          |          Estado ................... : APROBADO           |"
+    ; [52] call impcad, 1
+    IMP_CAD_LIT S_11
+    ; [51] goto L14
+    JMP L_L14
+    ; [51] L13:
+L_L13:
+    ; [54] param "          |          Estado ................... : REPROBADO          |"
+    ; [54] call impcad, 1
+    IMP_CAD_LIT S_12
+    ; [51] L14:
+L_L14:
+    ; [57] param "          +==========================================================+"
+    ; [57] call impcad, 1
+    IMP_CAD_LIT S_13
     ; Fin del programa PF2025
     MOV AX, 4C00h
     INT 21h

@@ -101,39 +101,36 @@ Salida real del ejecutable en DOSBox (`salida/calc.log`, imagen en `build/calc_s
 
 La columna sale de `GeneradorCodigoObjeto.COL_BORDE_MARCO` (margen de 10 + 59 = 69). El conteo de columnas lo lleva la variable `_COL_ACT` del runtime, porque `INT 10h` no es fiable cuando la salida está redirigida a un archivo.
 
-## Promedio de x alumnos (`prom.txt`)
+## Promedio de un alumno por unidades (`prom.txt`)
 
-`entrada/prom.txt` es un tercer programa PF2025: pregunta cuántos alumnos se van a promediar (valida el rango 1–99), pide cada nota entera de 0 a 100 y vuelve a pedirla si está fuera de rango. Antes de cada nota muestra el número de alumno (`Alumno : N`), así se ve el avance. Al final muestra, dentro del mismo marco de 60 columnas centrado, cuántos alumnos fueron, la suma de notas, el promedio entero, la nota mayor, la menor y cuántos aprobaron (>= 70) y reprobaron.
+`entrada/prom.txt` es un tercer programa PF2025: promedia **un solo alumno**. Pregunta cuántas unidades se van a evaluar (valida el rango 1–99), captura la calificación de cada unidad una por una (0–100, con recaptura si está fuera de rango) y al final muestra dentro del mismo marco de 60 columnas centrado las unidades evaluadas, la suma, el promedio entero y el estado: `APROBADO` si el promedio es >= 70, `REPROBADO` si es menor.
 
 ```powershell
 compilar_exe.bat prom
 ```
 
-Genera `salida/prom.dep|tab|tok|sem|ast.json|ic|cuad|int|trip|asm`, ensambla y enlaza `salida/PROM.EXE` y lo ejecuta en DOSBox. El promedio es división entera (`suma / alumnos`), por eso se valida antes que `alumnos >= 1`.
+Genera `salida/prom.dep|tab|tok|sem|ast.json|ic|cuad|int|trip|asm`, ensambla y enlaza `salida/PROM.EXE` y lo ejecuta en DOSBox. El promedio es división entera (`suma / unidades`), por eso se valida antes que `unidades >= 1`.
 
-Salida con 3 alumnos y notas 85, 62 y 91 (se comprobó que `0` y `150` se rechazan y vuelven a pedir el dato):
+Salida con 3 unidades y calificaciones 85, 62 y 91 (se comprobó que `0` y `150` se rechazan y vuelven a pedir el dato):
 
 ```text
-          +=============== PROMEDIO DE CALIFICACIONES ===============+
+          +================= PROMEDIO DE UN ALUMNO ==================+
           +----------------------------------------------------------+
-          |          Cuantos alumnos (1-99)     : 0
+          |          Unidades a evaluar (1-99)  : 0
           |          Cantidad invalida (1-99)   : 3
           +----------------------------------------------------------+
-          |          Alumno                     : 1                  |
-          |          Nota del alumno            : 150
+          |          Unidad                     : 1                  |
+          |          Calificacion (0-100)       : 150
           |          Nota invalida (0-100)      : 85
-          |          Alumno                     : 2                  |
-          |          Nota del alumno            : 62
-          |          Alumno                     : 3                  |
-          |          Nota del alumno            : 91
+          |          Unidad                     : 2                  |
+          |          Calificacion (0-100)       : 62
+          |          Unidad                     : 3                  |
+          |          Calificacion (0-100)       : 91
           +----------------------- RESULTADOS -----------------------+
-          |          Alumnos .................. : 3                  |
-          |          Suma de notas ............ : 238                |
-          |          Promedio (entero) ........ : 79                 |
-          |          Nota mayor ............... : 91                 |
-          |          Nota menor ............... : 62                 |
-          |          Aprobados ................ : 2                  |
-          |          Reprobados ............... : 1                  |
+          |          Unidades evaluadas ....... : 3                  |
+          |          Suma de calificaciones ... : 238                |
+          |          Promedio ................. : 79                 |
+          |          Estado ................... : APROBADO           |
           +==========================================================+
 ```
 
@@ -146,7 +143,7 @@ Las filas de captura (`leerdig`) quedan abiertas por la derecha a propósito: el
 | `src/analizador_lexico.py` | Analizador y generación de resultados |
 | `entrada/progfte.txt` | Programa de referencia |
 | `entrada/calc.txt` | Calculadora de ejemplo (marco centrado, menú y resultados) |
-| `entrada/prom.txt` | Promedio de x alumnos (marco centrado, validación y resultados) |
+| `entrada/prom.txt` | Promedio de un alumno por unidades (marco centrado, aprobado/reprobado) |
 | `salida/progfte.dep` | Vista del código sin comentarios y con espacios normalizados |
 | `salida/progfte.tab` | Tabla léxica: lexema, token y referencia |
 | `salida/progfte.tok` | Tokens y errores unificados |

@@ -1,37 +1,32 @@
-pf2025 PromediosPF2025
+pf2025 PromedioUnidades
 
-/* Promedio de calificaciones de x alumnos.
-   Pide cuantas calificaciones se van a capturar, acumula la suma y al
-   final muestra alumnos, suma, promedio, nota mayor/menor y aprobados.
-   Notas enteras de 0 a 100; el promedio es division entera. */
+/* Promedio de UN alumno:
+   pide cuantas unidades se van a evaluar, captura la calificacion de cada
+   unidad, calcula el promedio y dice si aprueba (promedio >= 70).
+   Calificaciones enteras de 0 a 100; el promedio es division entera. */
 
 decl
-    Ent alumnos, i, nota, suma, promedio;
-    Ent mayor, menor, aprobados, reprobados;
+    Ent unidades, i, nota, suma, promedio;
 
 inicio
-    impcad("          +=============== PROMEDIO DE CALIFICACIONES ===============+");
+    impcad("          +================= PROMEDIO DE UN ALUMNO ==================+");
     impcad("          +----------------------------------------------------------+");
-    impcad("          |          Cuantos alumnos (1-99)     : ");
-    leerdig(alumnos);
+    impcad("          |          Unidades a evaluar (1-99)  : ");
+    leerdig(unidades);
 
-    mientras alumnos < 1 o alumnos > 99 hacer
+    mientras unidades < 1 o unidades > 99 hacer
         impcad("          |          Cantidad invalida (1-99)   : ");
-        leerdig(alumnos);
+        leerdig(unidades);
     finmientras;
 
     i := 1;
     suma := 0;
-    aprobados := 0;
-    reprobados := 0;
-    mayor := 0;
-    menor := 100;
 
     impcad("          +----------------------------------------------------------+");
-    mientras i <= alumnos hacer
-        impcad("          |          Alumno                     : ");
+    mientras i <= unidades hacer
+        impcad("          |          Unidad                     : ");
         impdig(i);
-        impcad("          |          Nota del alumno            : ");
+        impcad("          |          Calificacion (0-100)       : ");
         leerdig(nota);
 
         mientras nota < 0 o nota > 100 hacer
@@ -40,37 +35,24 @@ inicio
         finmientras;
 
         suma := suma + nota;
-        si nota > mayor entonces
-            mayor := nota;
-        finsi;
-        si nota < menor entonces
-            menor := nota;
-        finsi;
-        si nota >= 70 entonces
-            aprobados := aprobados + 1;
-        sino
-            reprobados := reprobados + 1;
-        finsi;
         i := i + 1;
     finmientras;
 
-    promedio := suma / alumnos;
+    promedio := suma / unidades;
 
     impcad("          +----------------------- RESULTADOS -----------------------+");
-    impcad("          |          Alumnos .................. : ");
-    impdig(alumnos);
-    impcad("          |          Suma de notas ............ : ");
+    impcad("          |          Unidades evaluadas ....... : ");
+    impdig(unidades);
+    impcad("          |          Suma de calificaciones ... : ");
     impdig(suma);
-    impcad("          |          Promedio (entero) ........ : ");
+    impcad("          |          Promedio ................. : ");
     impdig(promedio);
-    impcad("          |          Nota mayor ............... : ");
-    impdig(mayor);
-    impcad("          |          Nota menor ............... : ");
-    impdig(menor);
-    impcad("          |          Aprobados ................ : ");
-    impdig(aprobados);
-    impcad("          |          Reprobados ............... : ");
-    impdig(reprobados);
+
+    si promedio >= 70 entonces
+        impcad("          |          Estado ................... : APROBADO           |");
+    sino
+        impcad("          |          Estado ................... : REPROBADO          |");
+    finsi;
 
     impcad("          +==========================================================+");
 

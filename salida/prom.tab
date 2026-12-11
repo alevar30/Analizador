@@ -4,62 +4,56 @@
 No     LEXEMA                    TOKEN           REF   
 ------------------------------------------------------------
 1      pf2025                    PROG            100   
-2      PromediosPF2025           id              600   
+2      PromedioUnidades          id              600   
 3      decl                      DECL            101   
 4      Ent                       ENT             108   
-5      alumnos                   id              601   
+5      unidades                  id              601   
 6      ,                         COMA            501   
 7      i                         id              602   
 8      nota                      id              603   
 9      suma                      id              604   
 10     promedio                  id              605   
 11     ;                         PC              500   
-12     mayor                     id              606   
-13     menor                     id              607   
-14     aprobados                 id              608   
-15     reprobados                id              609   
-16     inicio                    INICIO          102   
-17     impcad                    IMPCAD          114   
-18     (                         PAREN           502   
-19     "          +=============== PROMEDIO DE CALIFICACIONES ===============+" CAD_LIT         800   
-20     )                         TESIS           503   
-21     "          +----------------------------------------------------------+" CAD_LIT         801   
-22     "          |          Cuantos alumnos (1-99)     : " CAD_LIT         802   
-23     leerdig                   LEERDIG         111   
-24     mientras                  MIENTRAS        121   
-25     <                         MENOR           510   
-26     1                         CENT            700   
-27     o                         O               119   
-28     >                         MAYOR           509   
-29     99                        CENT            701   
-30     hacer                     HACER           122   
-31     "          |          Cantidad invalida (1-99)   : " CAD_LIT         803   
-32     finmientras               FINMIENTRAS     123   
-33     :=                        ASIG            504   
-34     0                         CENT            702   
+12     inicio                    INICIO          102   
+13     impcad                    IMPCAD          114   
+14     (                         PAREN           502   
+15     "          +================= PROMEDIO DE UN ALUMNO ==================+" CAD_LIT         800   
+16     )                         TESIS           503   
+17     "          +----------------------------------------------------------+" CAD_LIT         801   
+18     "          |          Unidades a evaluar (1-99)  : " CAD_LIT         802   
+19     leerdig                   LEERDIG         111   
+20     mientras                  MIENTRAS        121   
+21     <                         MENOR           510   
+22     1                         CENT            700   
+23     o                         O               119   
+24     >                         MAYOR           509   
+25     99                        CENT            701   
+26     hacer                     HACER           122   
+27     "          |          Cantidad invalida (1-99)   : " CAD_LIT         803   
+28     finmientras               FINMIENTRAS     123   
+29     :=                        ASIG            504   
+30     0                         CENT            702   
+31     <=                        MENIG           512   
+32     "          |          Unidad                     : " CAD_LIT         804   
+33     impdig                    IMPDIG          113   
+34     "          |          Calificacion (0-100)       : " CAD_LIT         805   
 35     100                       CENT            703   
-36     <=                        MENIG           512   
-37     "          |          Alumno                     : " CAD_LIT         804   
-38     impdig                    IMPDIG          113   
-39     "          |          Nota del alumno            : " CAD_LIT         805   
-40     "          |          Nota invalida (0-100)      : " CAD_LIT         806   
-41     +                         MAS             505   
-42     si                        SI              104   
-43     entonces                  ENTONCES        105   
-44     finsi                     FINSI           107   
-45     >=                        MAYIG           511   
-46     70                        CENT            704   
-47     sino                      SINO            106   
-48     /                         DIV             508   
-49     "          +----------------------- RESULTADOS -----------------------+" CAD_LIT         807   
-50     "          |          Alumnos .................. : " CAD_LIT         808   
-51     "          |          Suma de notas ............ : " CAD_LIT         809   
-52     "          |          Promedio (entero) ........ : " CAD_LIT         810   
-53     "          |          Nota mayor ............... : " CAD_LIT         811   
-54     "          |          Nota menor ............... : " CAD_LIT         812   
-55     "          |          Aprobados ................ : " CAD_LIT         813   
-56     "          |          Reprobados ............... : " CAD_LIT         814   
-57     "          +==========================================================+" CAD_LIT         815   
-58     fin                       FIN             103   
+36     "          |          Nota invalida (0-100)      : " CAD_LIT         806   
+37     +                         MAS             505   
+38     /                         DIV             508   
+39     "          +----------------------- RESULTADOS -----------------------+" CAD_LIT         807   
+40     "          |          Unidades evaluadas ....... : " CAD_LIT         808   
+41     "          |          Suma de calificaciones ... : " CAD_LIT         809   
+42     "          |          Promedio ................. : " CAD_LIT         810   
+43     si                        SI              104   
+44     >=                        MAYIG           511   
+45     70                        CENT            704   
+46     entonces                  ENTONCES        105   
+47     "          |          Estado ................... : APROBADO           |" CAD_LIT         811   
+48     sino                      SINO            106   
+49     "          |          Estado ................... : REPROBADO          |" CAD_LIT         812   
+50     finsi                     FINSI           107   
+51     "          +==========================================================+" CAD_LIT         813   
+52     fin                       FIN             103   
 ============================================================
-Total de simbolos: 58
+Total de simbolos: 52

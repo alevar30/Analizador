@@ -1,16 +1,12 @@
 ANALISIS SEMANTICO PF2025
 
 --- TABLA DE SIMBOLOS SEMANTICA ---
-Variable: alumnos, Tipo: ent, Ambito: global, Declaracion: 9:9, Valor: desconocido
-Variable: i, Tipo: ent, Ambito: global, Declaracion: 9:18, Valor: desconocido
-Variable: nota, Tipo: ent, Ambito: global, Declaracion: 9:21, Valor: desconocido
-Variable: suma, Tipo: ent, Ambito: global, Declaracion: 9:27, Valor: desconocido
-Variable: promedio, Tipo: ent, Ambito: global, Declaracion: 9:33, Valor: desconocido
-Variable: mayor, Tipo: ent, Ambito: global, Declaracion: 10:9, Valor: desconocido
-Variable: menor, Tipo: ent, Ambito: global, Declaracion: 10:16, Valor: desconocido
-Variable: aprobados, Tipo: ent, Ambito: global, Declaracion: 10:23, Valor: desconocido
-Variable: reprobados, Tipo: ent, Ambito: global, Declaracion: 10:34, Valor: desconocido
-Total de variables declaradas: 9
+Variable: unidades, Tipo: ent, Ambito: global, Declaracion: 9:9, Valor: desconocido
+Variable: i, Tipo: ent, Ambito: global, Declaracion: 9:19, Valor: desconocido
+Variable: nota, Tipo: ent, Ambito: global, Declaracion: 9:22, Valor: desconocido
+Variable: suma, Tipo: ent, Ambito: global, Declaracion: 9:28, Valor: desconocido
+Variable: promedio, Tipo: ent, Ambito: global, Declaracion: 9:34, Valor: desconocido
+Total de variables declaradas: 5
 
 --- ERRORES ---
 No se encontraron errores.
